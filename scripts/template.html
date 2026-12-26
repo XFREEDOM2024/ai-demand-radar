@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 细分需求雷达库</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --sub: #f1f3f6;
+      --border: #e5e7eb;
+      --text: #111827;
+      --muted: #4b5563;
+      --light: #6b7280;
+      --primary: #2563eb;
+      --primary-h: #1d4ed8;
+      --primary-s: #eff6ff;
+      --green: #059669;
+      --green-s: #ecfdf5;
+      --amber: #d97706;
+      --amber-s: #fffbeb;
+      --rose: #e11d48;
+      --rose-s: #fff1f2;
+      --purple: #7c3aed;
+      --purple-s: #f5f3ff;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --r: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 22px 18px 56px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 23px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 999px; background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18); display: inline-block;
+    }
+    header p { margin: 5px 0 0; color: var(--muted); font-size: 13.5px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, input { font-family: inherit; font-size: 13px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--sub); }
+    .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-h); }
+    .btn.active { background: var(--primary-s); border-color: #93c5fd; color: var(--primary); font-weight: 600; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin-bottom: 15px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 12px 15px; box-shadow: var(--shadow); }
+    .stat-l { font-size: 12px; color: var(--light); margin-bottom: 3px; }
+    .stat-v { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .stat-s { font-size: 11.5px; color: var(--muted); }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sbox { flex: 1 1 260px; position: relative; }
+    .sbox input {
+      width: 100%; padding: 9px 12px 9px 34px; border: 1px solid var(--border);
+      border-radius: 8px; background: var(--bg); color: var(--text); outline: none;
+    }
+    .sbox input:focus { border-color: var(--primary); background: #fff; }
+    .sicon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--light); pointer-events: none; }
+
+    .filter-group {
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+      padding-top: 8px; border-top: 1px dashed #eef0f3;
+    }
+    .fg-label { font-size: 12px; font-weight: 600; color: var(--light); min-width: 58px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--sub); color: var(--muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer;
+      transition: all 0.12s ease; user-select: none;
+    }
+    .chip:hover { border-color: #94a3b8; color: var(--text); }
+    .chip.sel { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 11px; font-size: 13px; color: var(--muted); flex-wrap: wrap; gap: 8px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 13px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
+      padding: 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px;
+      cursor: pointer; transition: transform 0.12s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+    .ctop { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .idb {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; font-weight: 600;
+      color: var(--muted); background: var(--sub); padding: 2px 7px; border-radius: 6px;
+    }
+    .star { border: none; background: transparent; cursor: pointer; font-size: 17px; color: #cbd5e1; padding: 2px 5px; line-height: 1; }
+    .star.on { color: #f59e0b; }
+    .card h3 { margin: 0; font-size: 15px; font-weight: 650; line-height: 1.4; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
+    .t-cn { background: #eff6ff; color: #1d4ed8; }
+    .t-ov { background: #f3f4f6; color: #374151; }
+    .t-blank { background: var(--rose-s); color: var(--rose); }
+    .t-heavy { background: var(--amber-s); color: var(--amber); }
+    .t-glue { background: var(--purple-s); color: var(--purple); }
+    .t-pat { background: var(--green-s); color: var(--green); }
+    .t-form { background: var(--sub); color: var(--muted); }
+    .cdesc {
+      margin: 0; font-size: 13px; color: var(--muted);
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cfoot {
+      margin-top: auto; padding-top: 9px; border-top: 1px solid #f1f5f9;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--light);
+    }
+    .twrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    th { background: #f8fafc; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: #f8fafc; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.36);
+      display: none; justify-content: flex-end; z-index: 100;
+    }
+    .backdrop.open { display: flex; }
+    .drawer {
+      width: min(540px, 100vw); height: 100%; background: #fff;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); padding: 22px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+    }
+    .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .dhead h2 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; }
+    .blk { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+    .blkt { font-size: 11.5px; font-weight: 700; color: var(--light); margin-bottom: 5px; }
+    .blk p { margin: 0; font-size: 13.5px; }
+    .srcs { display: flex; flex-direction: column; gap: 6px; }
+    .srcs a { color: var(--primary); text-decoration: none; font-size: 13px; word-break: break-all; }
+    .srcs a:hover { text-decoration: underline; }
+    .empty { text-align: center; padding: 44px 20px; color: var(--light); background: #fff; border: 1px dashed var(--border); border-radius: var(--r); }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #111827; color: #fff; padding: 8px 16px; border-radius: 999px;
+      font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 200;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1><span class="dot"></span>AI 细分需求雷达库</h1>
+      <p>跨行业挖掘「几乎空白 / 太贵太重 / 缝隙搬砖」的真实长尾痛点 · 点击下方标签即可实时筛选</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnOnlyStar">☆ 仅看收藏 (0)</button>
+      <button type="button" class="btn" id="btnCsv">导出 CSV</button>
+      <button type="button" class="btn" id="btnJson">导出 JSON</button>
+    </div>
+  </header>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="panel">
+    <div class="search-row">
+      <div class="sbox">
+        <span class="sicon">🔍</span>
+        <input type="text" id="q" placeholder="搜索痛点、行业、角色、关键词（如：标书、回单、生鲜、微信）..." />
+      </div>
+      <button type="button" class="btn" id="btnClearQ">清空</button>
+    </div>
+    <div class="filter-group" id="fgMarket"></div>
+    <div class="filter-group" id="fgGap"></div>
+    <div class="filter-group" id="fgPattern"></div>
+    <div class="filter-group" id="fgDiff"></div>
+    <div class="filter-group" id="fgScore"></div>
+    <div class="filter-group" id="fgSort"></div>
+  </section>
+
+  <div class="meta">
+    <div id="summary"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="btn active" id="vCards">卡片视图</button>
+      <button type="button" class="btn" id="vTable">表格视图</button>
+      <button type="button" class="btn" id="btnReset">重置全部</button>
+    </div>
+  </div>
+
+  <main id="content"></main>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <aside class="drawer">
+    <div class="dhead">
+      <div><span class="idb" id="dId"></span><h2 id="dTitle"></h2></div>
+      <button type="button" class="btn" id="btnClose">关闭</button>
+    </div>
+    <div class="tags" id="dTags"></div>
+    <div class="blk"><div class="blkt">行业与目标角色</div><p id="dRole"></p></div>
+    <div class="blk"><div class="blkt">真实痛点与现状</div><p id="dPain"></p></div>
+    <div class="blk"><div class="blkt">供给反查结论</div><p id="dSupply"></p></div>
+    <div class="blk" style="background:var(--primary-s);border-color:#bfdbfe"><div class="blkt" style="color:var(--primary)">AI 切入方式</div><p id="dAi"></p></div>
+    <div class="blk" style="background:var(--green-s);border-color:#a7f3d0"><div class="blkt" style="color:var(--green)">如何拓展客户（获客路径）</div><p id="dAcq"></p></div>
+    <div class="blk"><div class="blkt">变现与实现评估</div><p id="dMeta"></p></div>
+    <div class="blk"><div class="blkt">来源链接</div><div class="srcs" id="dSrc"></div></div>
+    <div style="display:flex;gap:8px;margin-top:auto">
+      <button type="button" class="btn primary" id="dStar" style="flex:1">☆ 收藏该需求</button>
+      <button type="button" class="btn" id="dCopy">复制要点</button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = __DEMANDS_DATA_JSON__;
+
+const STORAGE_KEY = "ai_demand_radar_star_v2";
+const memStore = {};
+function safeGet(k) {
+  try { return window.localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+}
+function safeSet(k, v) {
+  memStore[k] = v;
+  try { window.localStorage.setItem(k, v); } catch (e) {}
+}
+
+let initialStars = [];
+try { initialStars = JSON.parse(safeGet(STORAGE_KEY) || "[]"); } catch (e) { initialStars = []; }
+const starred = new Set(Array.isArray(initialStars) ? initialStars : []);
+
+const state = {
+  q: "",
+  market: "",
+  gap: "",
+  pattern: "",
+  diff: "",
+  minScore: 0,
+  sort: "score",
+  onlyStar: false,
+  mode: "cards"
+};
+let curItem = null;
+
+const dRank = { "低": 1, "中": 2, "高": 3 };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const gCls = (g) => g === "几乎空白" ? "t-blank" : g === "太贵太重" ? "t-heavy" : "t-glue";
+
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function renderStats() {
+  const t = DATA.length;
+  const cn = DATA.filter((x) => x.market === "国内").length;
+  const b = DATA.filter((x) => x.supplyGapType === "几乎空白").length;
+  const h = DATA.filter((x) => x.monetizationScore >= 5).length;
+  const e = DATA.filter((x) => x.monetizationScore >= 4 && x.difficulty === "低").length;
+  $("stats").innerHTML = `
+    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
+    <div class="stat"><div class="stat-l">几乎空白</div><div class="stat-v" style="color:var(--rose)">${b}</div><div class="stat-s">单点缺口明显</div></div>
+    <div class="stat"><div class="stat-l">5 分高付费</div><div class="stat-v" style="color:var(--amber)">${h}</div><div class="stat-s">怕罚钱 / 怕废标</div></div>
+    <div class="stat"><div class="stat-l">高价值低难度</div><div class="stat-v" style="color:var(--green)">${e}</div><div class="stat-s">变现 ≥4 且易做 MVP</div></div>
+  `;
+  $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
+  $("btnOnlyStar").classList.toggle("active", state.onlyStar);
+}
+
+function renderChipGroup(elId, label, options, key) {
+  const el = $(elId);
+  el.innerHTML = `<span class="fg-label">${esc(label)}</span>` + options.map((opt) => {
+    const active = String(state[key]) === String(opt.value);
+    return `<button type="button" class="chip ${active ? "sel" : ""}" data-key="${esc(key)}" data-val="${esc(opt.value)}">${esc(opt.label)}</button>`;
+  }).join("");
+  el.querySelectorAll("button.chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.key;
+      const v = btn.dataset.val;
+      state[k] = k === "minScore" ? Number(v) : v;
+      renderAllFilters();
+      renderList();
+    });
+  });
+}
+
+function renderAllFilters() {
+  renderChipGroup("fgMarket", "市场", [
+    { label: "全部", value: "" },
+    { label: "国内（主攻）", value: "国内" },
+    { label: "海外（参考）", value: "海外" }
+  ], "market");
+
+  renderChipGroup("fgGap", "缺口", [
+    { label: "全部", value: "" },
+    { label: "几乎空白", value: "几乎空白" },
+    { label: "太贵太重", value: "太贵太重" },
+    { label: "缝隙搬砖", value: "缝隙搬砖" }
+  ], "gap");
+
+  renderChipGroup("fgPattern", "规律", [
+    { label: "全部", value: "" },
+    { label: "输入端脏", value: "输入端脏" },
+    { label: "合规留痕", value: "合规留痕" },
+    { label: "输出端翻译", value: "输出端翻译" },
+    { label: "流程胶水", value: "流程胶水" },
+    { label: "单点创新", value: "单点创新" }
+  ], "pattern");
+
+  renderChipGroup("fgDiff", "难度", [
+    { label: "全部", value: "" },
+    { label: "低（易做 MVP）", value: "低" },
+    { label: "中", value: "中" },
+    { label: "高", value: "高" }
+  ], "diff");
+
+  renderChipGroup("fgScore", "变现分", [
+    { label: "全部", value: 0 },
+    { label: "5 分（极高）", value: 5 },
+    { label: "4 分及以上", value: 4 }
+  ], "minScore");
+
+  renderChipGroup("fgSort", "排序", [
+    { label: "变现优先", value: "score" },
+    { label: "难度低→高", value: "diff" },
+    { label: "按编号", value: "id" }
+  ], "sort");
+}
+
+function getFiltered() {
+  const q = state.q.trim().toLowerCase();
+  const list = DATA.filter((x) => {
+    if (state.onlyStar && !starred.has(x.id)) return false;
+    if (state.market && x.market !== state.market) return false;
+    if (state.gap && x.supplyGapType !== state.gap) return false;
+    if (state.pattern && x.gapPattern !== state.pattern) return false;
+    if (state.diff && x.difficulty !== state.diff) return false;
+    if (x.monetizationScore < state.minScore) return false;
+    if (q) {
+      const hay = [x.id, x.title, x.industry, x.role, x.painPoint, x.supplyStatus, x.aiSolution, x.acquisition, x.gapPattern, x.mvpForm, x.batch].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === "score") {
+    list.sort((a, b) => b.monetizationScore - a.monetizationScore || dRank[a.difficulty] - dRank[b.difficulty] || a.id.localeCompare(b.id));
+  } else if (state.sort === "diff") {
+    list.sort((a, b) => dRank[a.difficulty] - dRank[b.difficulty] || b.monetizationScore - a.monetizationScore || a.id.localeCompare(b.id));
+  } else {
+    list.sort((a, b) => a.id.localeCompare(b.id));
+  }
+  return list;
+}
+
+function toggleStar(id, e) {
+  if (e) e.stopPropagation();
+  if (starred.has(id)) starred.delete(id);
+  else starred.add(id);
+  safeSet(STORAGE_KEY, JSON.stringify([...starred]));
+  renderStats();
+  if (curItem && curItem.id === id) {
+    $("dStar").textContent = starred.has(id) ? "★ 已收藏（点击取消）" : "☆ 收藏该需求";
+  }
+  renderList();
+}
+
+function openDrawer(x) {
+  curItem = x;
+  $("dId").textContent = `${x.id} · ${x.batch}`;
+  $("dTitle").textContent = x.title;
+  $("dTags").innerHTML = `
+    <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
+    <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
+    <span class="tag t-pat">${esc(x.gapPattern)}</span>
+    <span class="tag t-form">${esc(x.mvpForm)}</span>
+  `;
+  $("dRole").textContent = `${x.industry} · ${x.role}`;
+  $("dPain").textContent = x.painPoint;
+  $("dSupply").textContent = x.supplyStatus;
+  $("dAi").textContent = x.aiSolution;
+  $("dAcq").textContent = x.acquisition || "待补充";
+  $("dMeta").textContent = `变现潜力：${x.monetizationScore} / 5　·　难度：${x.difficulty}　·　推荐形态：${x.mvpForm}`;
+  $("dSrc").innerHTML = x.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(s.label)}</a>`).join("");
+  $("dStar").textContent = starred.has(x.id) ? "★ 已收藏（点击取消）" : "☆ 收藏该需求";
+  $("backdrop").classList.add("open");
+}
+
+function renderList() {
+  const list = getFiltered();
+  $("summary").textContent = `当前筛选结果：${list.length} 条（总库 ${DATA.length} 条）`;
+  $("vCards").classList.toggle("active", state.mode === "cards");
+  $("vTable").classList.toggle("active", state.mode === "table");
+
+  if (!list.length) {
+    $("content").innerHTML = `<div class="empty">没有匹配的需求，请点击「重置全部」或放宽筛选标签。</div>`;
+    return;
+  }
+
+  if (state.mode === "cards") {
+    $("content").innerHTML = `<div class="grid">${list.map((x) => `
+      <article class="card" data-id="${esc(x.id)}">
+        <div class="ctop">
+          <span class="idb">${esc(x.id)} · ${esc(x.industry)}</span>
+          <button type="button" class="star ${starred.has(x.id) ? "on" : ""}" data-s="${esc(x.id)}" title="收藏">★</button>
+        </div>
+        <h3>${esc(x.title)}</h3>
+        <div class="tags">
+          <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
+          <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
+          <span class="tag t-pat">${esc(x.gapPattern)}</span>
+          <span class="tag t-form">${esc(x.mvpForm)}</span>
+        </div>
+        <p class="cdesc">${esc(x.painPoint)}</p>
+        ${x.acquisition ? `<p style="margin:0;font-size:12px;color:var(--green);background:var(--green-s);padding:5px 8px;border-radius:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"><strong>拓客：</strong>${esc(x.acquisition)}</p>` : ""}
+        <div class="cfoot">
+          <span>难度：<strong>${esc(x.difficulty)}</strong></span>
+          <span style="color:#f59e0b;font-weight:600">变现 ${"★".repeat(x.monetizationScore)}<span style="color:#e5e7eb">${"★".repeat(5 - x.monetizationScore)}</span></span>
+        </div>
+      </article>
+    `).join("")}</div>`;
+  } else {
+    $("content").innerHTML = `<div class="twrap"><table>
+      <thead><tr><th>ID</th><th>需求名称</th><th>市场</th><th>行业 / 角色</th><th>缺口</th><th>规律</th><th>变现</th><th>难度</th><th>形态</th></tr></thead>
+      <tbody>${list.map((x) => `
+        <tr data-id="${esc(x.id)}">
+          <td><span class="idb">${esc(x.id)}</span></td>
+          <td><strong>${esc(x.title)}</strong></td>
+          <td><span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span></td>
+          <td style="color:var(--muted)">${esc(x.industry)} / ${esc(x.role)}</td>
+          <td><span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span></td>
+          <td><span class="tag t-pat">${esc(x.gapPattern)}</span></td>
+          <td><strong>${x.monetizationScore}/5</strong></td>
+          <td>${esc(x.difficulty)}</td>
+          <td>${esc(x.mvpForm)}</td>
+        </tr>
+      `).join("")}</tbody>
+    </table></div>`;
+  }
+
+  $("content").querySelectorAll("[data-id]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const item = DATA.find((i) => i.id === el.dataset.id);
+      if (item) openDrawer(item);
+    });
+  });
+  $("content").querySelectorAll("[data-s]").forEach((btn) => {
+    btn.addEventListener("click", (e) => toggleStar(btn.dataset.s, e));
+  });
+}
+
+function downloadFile(name, content, mime) {
+  try {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(`已导出 ${name}`);
+  } catch (e) {
+    toast("当前预览环境禁止直接下载，请从项目文件打开");
+  }
+}
+
+$("q").addEventListener("input", (e) => { state.q = e.target.value; renderList(); });
+$("btnClearQ").addEventListener("click", () => { state.q = ""; $("q").value = ""; renderList(); });
+$("btnOnlyStar").addEventListener("click", () => { state.onlyStar = !state.onlyStar; renderStats(); renderList(); });
+$("vCards").addEventListener("click", () => { state.mode = "cards"; renderList(); });
+$("vTable").addEventListener("click", () => { state.mode = "table"; renderList(); });
+$("btnReset").addEventListener("click", () => {
+  state.q = ""; state.market = ""; state.gap = ""; state.pattern = "";
+  state.diff = ""; state.minScore = 0; state.sort = "score"; state.onlyStar = false;
+  $("q").value = "";
+  renderStats(); renderAllFilters(); renderList();
+  toast("已重置筛选");
+});
+$("btnClose").addEventListener("click", () => $("backdrop").classList.remove("open"));
+$("backdrop").addEventListener("click", (e) => { if (e.target === $("backdrop")) $("backdrop").classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("backdrop").classList.remove("open"); });
+$("dStar").addEventListener("click", () => { if (curItem) toggleStar(curItem.id); });
+$("dCopy").addEventListener("click", async () => {
+  if (!curItem) return;
+  const text = `[${curItem.id}] ${curItem.title}\n市场：${curItem.market} | ${curItem.industry}/${curItem.role}\n痛点：${curItem.painPoint}\n供给：${curItem.supplyGapType} - ${curItem.supplyStatus}\nAI方案：${curItem.aiSolution}\n获客拓展：${curItem.acquisition || "待补充"}\n评估：变现${curItem.monetizationScore}/5 · 难度${curItem.difficulty} · ${curItem.mvpForm}`;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("已复制到剪贴板");
+  } catch (e) {
+    toast("复制失败，请手动选中文本");
+  }
+});
+$("btnJson").addEventListener("click", () => {
+  downloadFile("ai-demands-filtered.json", JSON.stringify(getFiltered(), null, 2), "application/json;charset=utf-8");
+});
+$("btnCsv").addEventListener("click", () => {
+  const cols = ["id", "title", "market", "batch", "industry", "role", "supplyGapType", "gapPattern", "monetizationScore", "difficulty", "mvpForm", "painPoint", "supplyStatus", "aiSolution", "acquisition"];
+  const csv = "\uFEFF" + [cols.join(","), ...getFiltered().map((x) => cols.map((c) => `"${String(x[c] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
+  downloadFile("ai-demands-filtered.csv", csv, "text/csv;charset=utf-8");
+});
+
+renderStats();
+renderAllFilters();
+renderList();
+</script>
+</body>
+</html>

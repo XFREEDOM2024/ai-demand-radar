@@ -1,0 +1,1280 @@
+[
+  {
+    "id": "O-01",
+    "title": "免登录禁粘贴的写作过程回放链接",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "教育",
+    "role": "高中与大学教师",
+    "painPoint": "学生交论文总扯皮“我在别处写完粘过来的”，Turnitin/GPTZero 误判率高。老师想要发个链接即写、学生免登录、禁用粘贴、带干净写作过程时间戳回放的极简工具。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "反查全网，老师们目前只能退回“纸笔蓝本考试”，缺少轻量、免登录的纯过程取证工具。",
+    "aiSolution": "AI 辅助异常行为摘要（如打字节奏突变、大段重写高亮），核心是轻 SaaS 取证。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "r/Teachers (2026-04)",
+        "url": "https://www.reddit.com/r/Teachers/comments/1sjlhbx/at_my_wits_end_with_ai_cheating_how_are_you_all/"
+      }
+    ],
+    "acquisition": "渠道：Reddit r/Teachers、r/Professors、Facebook 教师群；钩子：发帖提供“免登录禁粘贴写作链接”免费内测（不打 AI 分只留过程）；转化：按学期向教师或学校订阅。"
+  },
+  {
+    "id": "O-02",
+    "title": "言语治疗 SSI-4 口吃录音预标注统计",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "医疗康复",
+    "role": "言语治疗师 (SLP)",
+    "painPoint": "评估口吃（SSI-4）时需要对 5 分钟以内录音反复听 3 遍慢速标注、数总音节和口吃次数、算百分比 %SS 和最长 3 次持续时间，要求允许人工微调且合规。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "只有老旧的 CSSS-2 和纯手填计算器（如 ConductScience），缺少音频导入 + 预标注 + 人工点选微调的现代轻量工具。",
+    "aiSolution": "语音多模态模型自动预标注音节与停顿，生成可供治疗师快速点选复核的 SSI-4 报告。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "桌面/网页工具",
+    "sources": [
+      {
+        "label": "r/slp (2023-05)",
+        "url": "https://www.reddit.com/r/slp/comments/13ikg10/stutter_analysis_tool/"
+      }
+    ],
+    "acquisition": "渠道：r/slp、Facebook SLP 临床交流群；钩子：发一段 30 秒演示视频对比人工数音节 vs 自动预标注+微调；转化：按月订阅（HIPAA 合规版）。"
+  },
+  {
+    "id": "O-03",
+    "title": "短期高约束设备排期自然语言求解器",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "工程/实验室",
+    "role": "短期项目经理",
+    "painPoint": "只有 5 天设备窗口期、35 个变长任务（0.5h–5h）、2 个团队并行但不能在相邻区域作业、部分任务抢同一把专用工具。用 MS Project 排期反而把任务拆碎。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "通用甘特图不支持“空间互斥+单件工具”这类非标约束，专业运筹优化工具（OR-Tools）对普通人门槛太高。",
+    "aiSolution": "自然语言输入约束条件 → AI 转译为 OR-Tools/Python 求解代码 → 一键出排期甘特图并支持拖拽微调。",
+    "gapPattern": "单点创新",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "r/projectmanagement (2025-12)",
+        "url": "https://www.reddit.com/r/projectmanagement/comments/1pcduj4/hourly_ressource_managment_for_short_project_what/"
+      }
+    ],
+    "acquisition": "渠道：r/projectmanagement、r/IndustrialEngineering、实验室/检修主管论坛；钩子：收集网友 3 个最难排期的案例免费跑出甘特图回复原帖；转化：按项目次费。"
+  },
+  {
+    "id": "O-04",
+    "title": "预算表格与说明文档 (Narrative) 语义联动",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "艺术/公益",
+    "role": "小型非营利组织 (NGO)",
+    "painPoint": "预算表在 Google Sheets 里改一个数字，就得手动去 Google Doc 报告说明里找出所有对应数字同步改，再人工通读核对是否前后打架。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "只有 Etsy 上卖的 $12–$26 静态表格模板，或 Planful/Cube/Solver 等企业级 FP&A 软件，中间层完全空白。",
+    "aiSolution": "表格-文档语义联动插件：自动同步数字，并用 AI 检测正文描述（如“同比增长/预算充足”）是否与新数字矛盾。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "Google Docs/Sheets 插件",
+    "sources": [
+      {
+        "label": "r/nonprofit (2024-12)",
+        "url": "https://www.reddit.com/r/nonprofit/comments/1hc63dp/software_for_better_integrating_budget/"
+      }
+    ],
+    "acquisition": "渠道：r/nonprofit、Google Workspace 插件市场 SEO；钩子：做 60 秒 GIF 演示“改表自动查正文数字矛盾”；转化：Freemium 插件月付。"
+  },
+  {
+    "id": "O-05",
+    "title": "小托管物业工时表转业主月报 PDF",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "物业管理",
+    "role": "管 5–15 套房的小型托管",
+    "painPoint": "维修工交来纸质/打卡工时表 → 人工录入按房产拆分的 Excel → 再录进账单系统 → 月底拼成业主分成月报 PDF。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "Buildium/AppFolio/Guesty 适合大团队，小托管要么嫌贵要么继续 Excel 硬扛。",
+    "aiSolution": "拍照/上传工时单 → AI 识别归属房产与工时 → 自动生成排版漂亮的业主分成月报 PDF。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "r/PropertyManagement (2026-11)",
+        "url": "https://www.reddit.com/r/PropertyManagement/comments/1xv1ime/automating_monthly_owner_payout_summaries_without/"
+      }
+    ],
+    "acquisition": "渠道：r/PropertyManagement、Airbnb 房东社群、BiggerPockets；钩子：免费送一套“业主月报 PDF 生成模板”；转化：按套数订阅。"
+  },
+  {
+    "id": "O-06",
+    "title": "小施工队极简材料+工时当场签收发票",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "建筑/维修",
+    "role": "小包工头/个体施工队",
+    "painPoint": "只需要按项目记材料费 + 可计费工时 + 当场平板签名出专业发票，不想要完整会计或 ERP 系统。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "JobTread/Adaptive/Premier 等动辄 $300–$1000/月且有高额实施费；QuickBooks 对只想出单的人又太重。",
+    "aiSolution": "语音口述工时 + 拍建材小票 → 自动归类项目成本并生成可现场签收的专业发票。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "移动端 H5/小程序",
+    "sources": [
+      {
+        "label": "r/Construction (2025-02)",
+        "url": "https://www.reddit.com/r/Construction/comments/1iqb442/construction_software_pricing_comparison_based_on/"
+      }
+    ],
+    "acquisition": "渠道：r/Construction、r/HVAC、YouTube 个体施工频道、五金建材店海报；钩子：强调“不绑会计系统、1 分钟拍照出签名发票”；转化：低价月费。"
+  },
+  {
+    "id": "O-07",
+    "title": "小型移民律所智能收件与填表闭环",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "法律",
+    "role": "3–10 人小型移民律所",
+    "painPoint": "核心流程只有 5 步：发问卷 → 收证件材料 → 核对信息 → 填 USCIS 官方表格 → 协作修改。很多小所还在用邮件收件经常丢件。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "Clio/WealthCounsel/LEAP 动辄 $200+/人/月，对单一业务线小所过于臃肿。",
+    "aiSolution": "智能收件箱 + 多模态证件提取核对（识别护照/证明缺漏与前后矛盾）→ 自动预填官方表格。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "垂直轻 SaaS",
+    "sources": [
+      {
+        "label": "r/LawFirm (2020-07 / 2026-12)",
+        "url": "https://www.reddit.com/r/LawFirm/comments/hsnrh3/is_there_no_good_case_management_software_for/"
+      }
+    ],
+    "acquisition": "渠道：r/LawFirm、移民律师协会社群、LinkedIn 私信小所合伙人；钩子：免费试用“客户护照/证件缺漏检查”单点功能；转化：按案量或席位付费。"
+  },
+  {
+    "id": "O-08",
+    "title": "多收入线自由职业半自动透明账本",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "财务/自由职业",
+    "role": "多渠道副业与个体户",
+    "painPoint": "多渠道零散收入（LLC、兼职、二手倒卖小额现金采购）+ 不定期账单到期日，不想全黑盒托管，也不想上重型财务软件。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "个人记账 App 不支持成本/发票；QuickBooks 又太重太贵。",
+    "aiSolution": "小票/银行流水/现金备注自然语言录入 → AI 自动拆解成本/收入线与到期提醒。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "网页/App",
+    "sources": [
+      {
+        "label": "r/Bookkeeping (2026-01)",
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1qf1br7/system_for_selfemployedmultiple_streamskeeping/"
+      }
+    ],
+    "acquisition": "渠道：r/Bookkeeping、r/SideHustle、Etsy 表格模板买家转化；钩子：先在 Etsy 卖低价表格模板引导升级到自动识别小票工具；转化：低价订阅。"
+  },
+  {
+    "id": "O-09",
+    "title": "小承运商非标 PO/BOL PDF 抓取查重",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "物流",
+    "role": "小型承运商调度",
+    "painPoint": "没权限接大客户的 EDI，每天手动登录门户下载 PO/BOL PDF（有时是扫描件），把重量、车号、PO 号搬进 Excel/TMS，还得防重复录入和数字看错。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "通用 OCR 易错且不懂物流版式；大厂 TMS 太重。",
+    "aiSolution": "多模板自适应 PDF/扫描件提取 + 置信度高亮校验 + PO 查重日志。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页/本地桌面工具",
+    "sources": [
+      {
+        "label": "r/logistics (2026-12)",
+        "url": "https://www.reddit.com/r/logistics/comments/1yi1ioy/program_for_transferring_info/"
+      }
+    ],
+    "acquisition": "渠道：r/logistics、r/FreightBrokers、Upwork 挂单接 PDF 转 Excel；钩子：先用 Upwork 接定制单赚第一笔钱并收集样本；转化：转月费 SaaS。"
+  },
+  {
+    "id": "O-10",
+    "title": "LinkedIn 轻量剪藏与客户 Market Map 报告",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "猎头/招聘",
+    "role": "Recruiting 猎头",
+    "painPoint": "LinkedIn Recruiter Lite 不支持导出 CSV，重度自动化插件又怕封号；猎头只能一页页手动复制到 Excel，再拼给客户的候选人进展报告。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "只有 Corporate 版+重型 ATS（如 Bullhorn/Clockwork）打通。",
+    "aiSolution": "轻量浏览器剪藏（非高频爬虫）→ AI 清洗生成统一格式的客户汇报 PDF/Slate。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "浏览器插件",
+    "sources": [
+      {
+        "label": "r/recruiting (2026-08)",
+        "url": "https://www.reddit.com/r/recruiting/comments/1vmfefw/any_simple_way_to_save_linkedin_candidate/"
+      }
+    ],
+    "acquisition": "渠道：r/recruiting、LinkedIn 独立猎头；钩子：Chrome 商店免费版限每天 20 个简历剪藏+生成 1 份漂亮 Market Map；转化：Pro 版月付。"
+  },
+  {
+    "id": "O-11",
+    "title": "Shopify 供应商目录 SKU 模糊匹配入库",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "电商",
+    "role": "独立站运营",
+    "painPoint": "每周上新品要人工分类；供应商目录里同一个货名字写法略微不同，要人工模糊核对 SKU；下完单还得手动点一堆按钮建 Transfer 入库。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "只有规则死板的 CSV 批量编辑插件，处理不了“供应商命名差异”。",
+    "aiSolution": "AI 商品语义模糊匹配 + 自动类目归类 + 生成标准入库单。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "Shopify 插件",
+    "sources": [
+      {
+        "label": "r/ecommerce (2023-03)",
+        "url": "https://www.reddit.com/r/ecommerce/comments/11vbbia/automating_repetitive_manual_tasks_in_my_shopify/"
+      }
+    ],
+    "acquisition": "渠道：Shopify App Store SEO（搜 SKU match / transfer）、r/ecommerce；钩子：免费诊断 50 个供应商 SKU 命名匹配率；转化：按店月付。"
+  },
+  {
+    "id": "O-12",
+    "title": "无 API 跨系统录屏生成本地搬砖脚本",
+    "market": "海外",
+    "batch": "海外跨行业",
+    "industry": "通用行政",
+    "role": "中小企业文职",
+    "painPoint": "大量跨系统无 API 场景：员工每天花 6–8 小时从 PDF、网页、多个 Excel 里复制粘贴凑出可导入的 CSV，甚至公司录视频教人手工搬砖。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "传统 RPA（如 UiPath）部署太重，小白不会配；Zapier/Make 接不了无 API 的老系统。",
+    "aiSolution": "录屏/自然语言描述 → AI 生成可本地运行的轻量搬砖脚本（Python/浏览器宏）。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "本地桌面工具",
+    "sources": [
+      {
+        "label": "r/automation (2026-06)",
+        "url": "https://www.reddit.com/r/automation/comments/1u4s5ez/automate_copy_paste_and_you_will_earn_money/"
+      }
+    ],
+    "acquisition": "渠道：r/automation、IndieHackers、Upwork 自动化需求单；钩子：录屏“把 8 小时复制粘贴变 5 分钟”短视频引流；转化：按脚本/工具买断。"
+  },
+  {
+    "id": "C-01",
+    "title": "标书/设计文件国标行标作废一键体检",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "招投标/设计院",
+    "role": "投标专员与工程师",
+    "painPoint": "标书或设计说明引用几十上百条国标/行标（GB、GB/T、JGJ、DL、HG），一旦引用了已作废标准，轻则扣分重则直接废标，人工逐条查眼花易漏。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "已有零散查新站（GOTAB、标准通 bzton），但多需先人工摘出标准号粘贴，缺少“直接丢整个 Word/PDF → 自动抽标号 → 标红作废并给替代版本”的一步闭环。",
+    "aiSolution": "正则+大模型提取引用条款与标准号，联网核验官方状态并生成带页码定位与替代版本的修订报告。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "CSDN (标准状态批量查询)",
+        "url": "https://www.csdn.net/detail/webblog_76313864/48677"
+      },
+      {
+        "label": "GOTAB 标准查新",
+        "url": "https://www.gotab.cn/changelog/bz.html"
+      }
+    ],
+    "acquisition": "渠道：知乎/CSDN/小红书搜“标书作废标准”，淘宝/闲鱼先挂“¥9.9 标书国标代查”；钩子：新用户免费体检 1 份或只暴露作废数量，付费解锁页码与替代号；转化：按次 ¥9.9–¥19.9 → 设计院年费 ¥699+。"
+  },
+  {
+    "id": "C-02",
+    "title": "造价咨询散装多格式变更资料归一",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "工程造价",
+    "role": "造价咨询工程师",
+    "painPoint": "项目结束时资料散成一团：招标控制价是几十页 PDF、投标报价是甲方 Excel、过程变更是扫描件，每次要花大量时间人工拼成一张标准清单。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "广联达等造价软件偏重预算编制，不管“散装多格式过程变更资料”的清洗归拢。",
+    "aiSolution": "多模态异构单据归一：自动识别 PDF/Excel/扫描件变更单，对齐清单编号与金额变动，输出汇总差异表。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "网页/桌面工具",
+    "sources": [
+      {
+        "label": "腾讯云开发者社区",
+        "url": "https://developer.cloud.tencent.com/article/2771641"
+      }
+    ],
+    "acquisition": "渠道：造价师微信群、小红书“造价资料整理”标签、B站造价 UP 主评论区；钩子：用一份脱敏变更单演示“10 分钟拼完 PDF+Excel+扫描件”；转化：按项目包次费或咨询公司年费。"
+  },
+  {
+    "id": "C-03",
+    "title": "工程图纸新旧版本视觉 Diff + 变更文字清单",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "建筑/机械工程",
+    "role": "施工与审图人员",
+    "painPoint": "设计变更通知一来，新旧图纸几十上百页 PDF/DWG，人工靠人眼逐页找改动（漏一个尺寸就可能现场返工）。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "已有 CAD 快速看图（偏测量/会员收费）、iLovePDF（通用文本比较），但缺能把图纸视觉差异转成“变更点清单”的轻工具。",
+    "aiSolution": "图纸视觉 Diff + AI 语义总结：高亮图元增删，并把改动翻译成“某轴线墙厚/钢筋标注变化”文字列表。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "高",
+    "mvpForm": "桌面/网页工具",
+    "sources": [
+      {
+        "label": "搜狐 (图纸比对微应用)",
+        "url": "https://www.sohu.com/a/1113419844_100237201"
+      },
+      {
+        "label": "腾讯云 (AI气泡图大师)",
+        "url": "https://developer.cloud.tencent.com/article/2775103"
+      }
+    ],
+    "acquisition": "渠道：CAD/建筑工程微信群、知乎土木/机电话题、淘宝代对比图纸服务引流；钩子：免费比对前 3 页图纸输出文字变更清单；转化：按套收费或设计院年框。"
+  },
+  {
+    "id": "C-04",
+    "title": "中小律所规则驱动的本地卷宗归档助手",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "法律",
+    "role": "中小律所律师与助理",
+    "painPoint": "结案后 3 个月内必须按本所专属的《归档办法》归档，把无文字层扫描版判决书、裁定书、证据等识别重命名、按“案号/类型/序号”编目录和封面。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "大所上重型 OA/知识库；中小所全靠助理人工改名和填目录。",
+    "aiSolution": "导入本所归档规范 → 本地 OCR 识别案号/文书类型/日期 → 自动重命名 + 生成卷内目录和封面。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "本地桌面软件",
+    "sources": [
+      {
+        "label": "腾讯云 (案卷归档)",
+        "url": "https://developer.cloud.tencent.com/article/2761073"
+      },
+      {
+        "label": "腾讯云 (扫描件命名归档)",
+        "url": "https://developer.cloud.tencent.com/article/2727113"
+      }
+    ],
+    "acquisition": "渠道：小红书/抖音“律师助理/卷宗归档”干货号、各地律协青年律师群；钩子：主打“本地离线不出所 + 免费导入你所归档办法生成规则”；转化：单机买断 ¥299–¥699/套。"
+  },
+  {
+    "id": "C-05",
+    "title": "强引源零编造的案卷证据矛盾核对器",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "法律",
+    "role": "诉讼律师",
+    "painPoint": "多份案卷（起诉状、笔录、鉴定意见、合同）之间排查日期、金额、陈述的矛盾点，人工翻阅极易遗漏，而直接丢通用大模型容易张冠李戴。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "通用大模型/法律 Prompt 缺少“强引源、逐条标页码、禁止编造、只输出矛盾排查表”的专用审阅工作台。",
+    "aiSolution": "带原文高亮溯源的证据矛盾核对器：强制输出【证据A位置｜证据B位置｜冲突点｜待核实清单】。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "网页/桌面工具",
+    "sources": [
+      {
+        "label": "百度智能云 (律所AI审卷)",
+        "url": "https://cloud.baidu.com/article/12658990"
+      }
+    ],
+    "acquisition": "渠道：法律实务公众号投稿、律师社群、小红书“开庭准备/质证提纲”；钩子：强调“每条冲突强制带原文页码、零幻觉”，免费试用 1 个小案；转化：按案收费或团队订阅。"
+  },
+  {
+    "id": "C-06",
+    "title": "非标多银行回单语义提取与智能勾稽对账",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "财税",
+    "role": "代账与企业会计",
+    "painPoint": "各家银行的“银行回单”格式五花八门（PDF/扫描/截图），需要不仅识别文字，还要读懂交易用途、往来方、拆分项，再跟 ERP 流水逐笔核对标注差异。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "实在智能等 RPA 厂商方案偏重/贵；自记账等面向极简创业者，不管复杂多账户回单语义对账。",
+    "aiSolution": "多银行回单语义提取 + 智能勾稽对账：自动匹配“一笔合付对多张发票/摘要不规范”的模糊对账。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "网页/本地桌面工具",
+    "sources": [
+      {
+        "label": "腾讯云 (读懂银行回单)",
+        "url": "https://developer.cloud.tencent.com/article/2761237"
+      },
+      {
+        "label": "实在智能 (银行对账)",
+        "url": "https://www.ai-indeed.com/encyclopedia/14392.html"
+      }
+    ],
+    "acquisition": "渠道：代账公司老板社群、财税微信群、小红书“会计月底对账”；钩子：先在闲鱼/淘宝接“银行回单批量转 Excel 代整理”，顺手转成工具月卡客户；转化：按户数年费。"
+  },
+  {
+    "id": "C-07",
+    "title": "中小医械/药店 GSP 飞检台账与效期预警",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "医疗器械/药店",
+    "role": "中小经营企业负责人",
+    "painPoint": "药监飞检查得严，中小经营企业台账靠纸质或散表：证照到期靠人记、近效期漏看、追溯码缺记录，飞检前通宵补台账签字。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "淘宝有 ¥388 老旧单机进销存，大厂有重型合规 ERP；缺能“拍进货票/证照 → 自动建台账 + 微信到期预警”的轻 SaaS。",
+    "aiSolution": "证照/随货同行单拍照识别 → 自动生成合规台账与近效期/证照到期微信推送提醒。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "搜狐 (医疗器械GSP合规)",
+        "url": "https://www.sohu.com/a/1112173032_123000422"
+      },
+      {
+        "label": "CIO在线 (飞检盯记录)",
+        "url": "https://m.ciopharma.com/article/explain/2250?from=column&column_id=12"
+      }
+    ],
+    "acquisition": "渠道：代办《医疗器械经营许可证》中介分销（给 30% 首年分成）、各地 GSP 质管员交流群、小红书发“飞检扣分清单”；钩子：¥199 飞检急救包（帮整理近 3 个月票据）转年费；转化：¥399–¥1,599/年。"
+  },
+  {
+    "id": "C-08",
+    "title": "非标多供应商报价单规格对齐与比价矩阵",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "工厂/制造业",
+    "role": "采购员",
+    "painPoint": "供应商发来的报价单五花八门（Excel、PDF、甚至微信图片报价），采购要人工把品名规格统一口径，填进三方比价表里比价。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "网上只有静态比价 Excel 模板，处理不了“非标图片/PDF 报价单的规格对齐”。",
+    "aiSolution": "微信/文件丢入多家报价单 → AI 自动抽取品名、规格、含税/未税单价并对齐生成比价矩阵。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "CSDN (采购订单痛点)",
+        "url": "https://blog.csdn.net/weixin_35756130/article/details/152295950"
+      },
+      {
+        "label": "搜狐 (采购比价单模板)",
+        "url": "https://www.sohu.com/a/902557701_121124012"
+      }
+    ],
+    "acquisition": "渠道：采购员微信群、知乎/小红书“三方比价表”；钩子：发“微信图片报价单一键转对齐比价 Excel”免费体验 3 次；转化：按次/月卡 ¥29–¥99。"
+  },
+  {
+    "id": "C-09",
+    "title": "外贸单证“四件套”交叉核验排错器",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "外贸/货代",
+    "role": "单证员与 SOHO",
+    "painPoint": "每天人工核对发票、装箱单、合同、报关资料四件套的字段一致性（品名、箱数、毛净重、HS 编码、金额），错一个字母都卡关。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "已有“报关易/智贸云”等偏 B 端重型制单系统，但小贸易商/SOHO 仍靠手工或淘宝代做。",
+    "aiSolution": "轻量单证“四件套”交叉核验工具：拖入多份文档，30 秒标出所有字段不一致和疑似错漏。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "百度智能云 (外贸AI实操)",
+        "url": "https://cloud.baidu.com/article/9859068"
+      },
+      {
+        "label": "腾讯云 (外贸物流AI)",
+        "url": "https://developer.cloud.tencent.com/article/2761757"
+      }
+    ],
+    "acquisition": "渠道：福步外贸论坛、外贸 SOHO 社群、小红书/抖音“外贸单证防错”；钩子：免费核验 1 套发票+装箱单+合同，标出不一致处；转化：单次/包月 ¥49。"
+  },
+  {
+    "id": "C-10",
+    "title": "复杂班制排班与考勤异常边界核对",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "连锁门店/外包HR",
+    "role": "区域经理与 HR",
+    "painPoint": "茶饮/零售/外包公司遇到跨天班、临时调班、请假、离线补卡时，Excel 公式算不准“班次边界”，月底 30 家店的排班和兼职算薪要核对到凌晨。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "i人事、喔趣等面向中大型连锁且按年/按人收费；小连锁/包工团队仍靠 Excel 硬凑。",
+    "aiSolution": "自然语言排班规则 + 考勤异常自动解释核对（识别跨天班边界与请假冲突，标出需店长确认项）。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页/小程序",
+    "sources": [
+      {
+        "label": "CSDN (驻场考勤痛点)",
+        "url": "https://blog.csdn.net/2503_94405967/article/details/161397610"
+      },
+      {
+        "label": "阿里云 (考勤核算痛点)",
+        "url": "https://developer.aliyun.com/article/1657399"
+      }
+    ],
+    "acquisition": "渠道：连锁餐饮/茶饮店长群、小红书“门店排班表”、劳务外包老板；钩子：免费帮忙诊断 1 家店上月 Excel 排班算错的工时；转化：按门店 ¥29–¥59/月。"
+  },
+  {
+    "id": "C-11",
+    "title": "工程资料员现场照片转报验草稿与缺项自查",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "建筑内业",
+    "role": "工程资料员",
+    "painPoint": "按地方城建档案验收规范做竣工组卷，表格分散、反复改日期和签字人、U盘拷来拷去容易版本错乱。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "筑业等加密狗软件体验老旧、按省份买锁贵，且不会处理现场非标照片/微信文字记录。",
+    "aiSolution": "现场照片/语音 → 自动套表生成报验记录草稿 + 竣工目录缺失项自查清单。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "小程序+电脑端",
+    "sources": [
+      {
+        "label": "搜狐 (竣工归档难题)",
+        "url": "https://www.sohu.com/a/1113675766_122016332"
+      }
+    ],
+    "acquisition": "渠道：工程资料员贴吧/QQ 群、小红书“竣工验收资料”、建材商渠道转介绍；钩子：先送“当地城建归档缺项自查清单”，再引导拍照生成草稿；转化：按项目 ¥99–¥299。"
+  },
+  {
+    "id": "C-12",
+    "title": "口语化微信群接龙解析与查漏小程序",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "社区团购/家校",
+    "role": "团长与家委",
+    "painPoint": "微信群接龙格式极乱（有人写“两斤苹果不要辣”，有人代报或改单），团长/家委要手动数总数、还要对照名单查漏谁没接龙。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "已有极简网页工具和“接龙管家”，验证了强刚需；但对带备注/改单/撤销/合并代报的复杂口语解析仍常出错。",
+    "aiSolution": "口语化接龙智能解析微信小程序：粘贴聊天记录 → 自动处理改单/加单/代报 → 输出分拣单与未接龙名单。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "接龙人数一键统计",
+        "url": "https://gongjuzaixian.com/jielong/"
+      },
+      {
+        "label": "网易 (接龙痛点)",
+        "url": "https://c.m.163.com/news/a/LD4R4COJ0556Q22I.html"
+      }
+    ],
+    "acquisition": "渠道：社区团购团长群、小学家委群、小红书宝妈圈；钩子：免费不限次解析普通接龙，复杂“改单/代报/查漏”收 ¥9.9 会员或接团购广告；转化：工具会员裂变。"
+  },
+  {
+    "id": "C-13",
+    "title": "口述表现+作业照片生成个性化家长反馈卡",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "教培/家教",
+    "role": "老师与托管机构",
+    "painPoint": "每周/每学期要给几十个家长发个性化课后反馈/学情报告，直接复制模板像敷衍，手写几十份太累。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "网上全是静态范文模板，缺少“口述几句学生表现 + 作业照片 → 一键生成不同语气反馈卡片”。",
+    "aiSolution": "语音/碎片化记录 → 批量生成个性化微信图文反馈卡，自动避开说教感、突出进步与下周建议。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "Class Spot (学习进度反馈)",
+        "url": "https://classpot.com/zh/blog/post/student-progress-report-template-online-tutors"
+      },
+      {
+        "label": "库库AI (家长反馈)",
+        "url": "https://kuku.baidu.com/landing/tscp_doc/864ddbdd57d333e9d2631f63e962b3c7"
+      }
+    ],
+    "acquisition": "渠道：教培机构校长群、小红书“老师家长反馈话术”、兼职家教群；钩子：免费生成 3 张精致学生反馈卡片（带机构水印可去水印付费）；转化：个人月卡/机构版。"
+  },
+  {
+    "id": "C-14",
+    "title": "外卖/抖店差评截图归因+申诉文案生成",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "餐饮/电商",
+    "role": "夫妻店与抖店中小商家",
+    "painPoint": "差评极度影响体验分（尤其抖店差评权重高），老板需要快速判断是不是恶意差评（生成申诉材料），以及写出像真人、不模板化的高情商回评。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "银豹/店客多/千问办公主要服务连锁或付费大客户，普通夫妻店缺乏极简“截图丢进去 → 分类+回评+申诉话术”工具。",
+    "aiSolution": "差评截图批量处理助手：识别图片 → 归因（骑手/口味/包装/恶意）→ 生成回评 + 合规申诉文案。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "运营大叔 (抖店差评)",
+        "url": "https://www.yydashu.com/doc/1568.html"
+      },
+      {
+        "label": "阿里云 (外卖差评诊断)",
+        "url": "https://help.aliyun.com/zh/qwenwork/cn-restaurant-core-delivery-expert"
+      }
+    ],
+    "acquisition": "渠道：抖音/快手餐饮运营直播间、美团/抖店商家交流群、外卖代运营合作；钩子：免费分析 3 条差评截图并给申诉文案；转化：小程序次卡/月卡 ¥19.9–¥49。"
+  },
+  {
+    "id": "C-15",
+    "title": "本地隐私优先的“固定周报清洗流水线”",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "职场通用办公",
+    "role": "销售与财务文职",
+    "painPoint": "每周/每月把分散在多个 Excel 里的客户表、成交表、回访台账合并去重、修脏数据（空行/文本型数字）、出汇总表给领导。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "腾讯 WorkBuddy 等桌面 Agent 刚切入，但普通人不会写闭环指令，也担心公司数据上传云端或反复烧 Token。",
+    "aiSolution": "第一次用自然语言配好清洗规则并生成本地脚本，以后每周拖文件进去 0 Token 离线跑出成品。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "本地桌面工具",
+    "sources": [
+      {
+        "label": "腾讯云 (批量表格自动化)",
+        "url": "https://cloud.tencent.com/developer/article/2702353"
+      }
+    ],
+    "acquisition": "渠道：小红书/B站“Excel 自动化周报”、V2EX/掘金；钩子：先帮 5 个文职免费定制本地脚本换口碑视频；转化：按流程定制 ¥99–¥399 + 通用工具买断。"
+  },
+  {
+    "id": "C-16",
+    "title": "电子发票自动归集并按公司定制模板填表",
+    "market": "国内",
+    "batch": "国内高频办公/B端",
+    "industry": "个人报销/财务",
+    "role": "打工族与自由职业者",
+    "painPoint": "每个月从邮箱把 PDF 电子发票一个个下下来，手动录入报销 Excel 表、分类汇总、查重（防止一张票报两次）。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "V2EX 长期有开发者自己造轮子，缺少“微信/邮箱归集 + 用途分类 + 按公司定制 Excel 报销模板精确填表”。",
+    "aiSolution": "上传多张发票 PDF + 公司空白报销单模板 → 自动查重、按规则分类并原样填充模板导出。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "网页/桌面工具",
+    "sources": [
+      {
+        "label": "V2EX (502477)",
+        "url": "https://v2ex.com/t/502477"
+      },
+      {
+        "label": "V2EX (698310)",
+        "url": "https://v2ex.com/t/698310"
+      }
+    ],
+    "acquisition": "渠道：V2EX、小红书“打工族月底报销”、企业行政群；钩子：免费查重汇总 20 张发票，按公司专属 Excel 模板填充收费；转化：¥9.9/月 或买断。"
+  },
+  {
+    "id": "L-01",
+    "title": "生鲜档口手写/方言语音报单识别与赊账对账",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "生鲜批发",
+    "role": "夫妻菜档与小配送商",
+    "painPoint": "凌晨餐厅发来手写照片或方言语音报单（叫法还跟商品库不一致），分拣称重有误差，同一棵青菜一客一价，还要扣筐、赊账，月底靠 Excel 对账熬到崩溃。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "蔬东坡、菜悟空等偏中大型 ERP；夫妻档口没人愿意每天凌晨手动把照片录进系统。",
+    "aiSolution": "微信收到手写照片/方言语音 → 自动对齐店内商品名与客户专价 → 生成开单、扣筐与月底赊账对账单。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "菜悟空 (一客一价与对账)",
+        "url": "https://caiwukong.com/articles/per-customer-pricing-and-credit-reconciliation.html"
+      },
+      {
+        "label": "蔬东坡 (手写拍照痛点)",
+        "url": "https://www.sdongpo.com/xueyuan/c-6793.html"
+      },
+      {
+        "label": "旺铺 (熟客赊账菜档)",
+        "url": "https://wangpu.agecms.com/insights/veg-ledger-trial"
+      }
+    ],
+    "acquisition": "渠道：凌晨 3–5 点直接扫本地 1 个二级蔬菜/粮油批发市场，找微信抄单的老板娘；钩子：现场免费试跑 3 天，帮她把 10 张手写单转成打印分拣单（不改厨师习惯）；转化：¥299/月 或 ¥1,980/年，靠同市场熟人裂变。"
+  },
+  {
+    "id": "L-02",
+    "title": "废品回收站“反向开票”五流台账拍照核对",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "废旧物资回收",
+    "role": "中小再生资源回收站",
+    "painPoint": "国家推行“反向开票”强监管后，面对大量个人散户收货，需要把自然人身份、现场验收、磅单、发收磅差、付款流水对齐成五流台账。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大型合规系统（开灵、91智能机）对中小回收站重且贵。",
+    "aiSolution": "手机拍磅单+货品+身份证 → AI 自动校验磅差异常并归档成可备查的反向开票五流台账。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "畅捷通社区 (发收磅差)",
+        "url": "https://service.chanjet.com/community/show/25929"
+      },
+      {
+        "label": "网易 (反向开票五流台账)",
+        "url": "https://www.163.com/dy/article/L922OB3O0556HL44.html"
+      },
+      {
+        "label": "搜狐 (91智能机)",
+        "url": "https://www.sohu.com/a/1116728447_121123899"
+      }
+    ],
+    "acquisition": "渠道：再生资源/废品回收协会微信群、地方财税代办中介（帮回收站办反向开票）、抖音“废品站反向开票”；钩子：免费提供 1 份“五流台账合规自查表”+ 拍 3 张磅单体验；转化：¥1,980–¥4,980/年。"
+  },
+  {
+    "id": "L-03",
+    "title": "业委会微信群记忆库与双渠道合规公示生成器",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "物业/社区治理",
+    "role": "业委会主任与秘书",
+    "painPoint": "公共收益收支、维修资金、决议等必须完整、按时、双渠道公示；讨论散在微信群里，新手业委会秘书不懂法定程序，业主天天重复质询甚至起诉。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "刚出现“大家共治”这类早期小程序，大多数小区还在靠 Excel + 微信群硬扛。",
+    "aiSolution": "丢入群聊/账单 → 自动生成合规公示海报、法定倒计时提醒和基于本小区档案的业主问答回复。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "解放日报 (一票一账)",
+        "url": "https://www.jfdaily.com/sgh/detail?id=4115992"
+      },
+      {
+        "label": "搜狐 (大家共治小程序)",
+        "url": "https://www.sohu.com/a/1113558706_122966988"
+      }
+    ],
+    "acquisition": "渠道：各地业委会交流群、小红书/抖音“业委会避坑/追讨公共收益”、物业律师转介绍；钩子：免费生成一份“本小区季度公共收益合规公示海报”；转化：按小区年费 ¥399–¥999。"
+  },
+  {
+    "id": "L-04",
+    "title": "装修报价单双向透明核验（不含项红线）",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "装修/商铺公装",
+    "role": "小工长与装修业主",
+    "painPoint": "签约前报价单晦涩，漏项/增项说不清，动工后动辄超预算两三万；工长出份带计算式的商铺/诊所报价单也要算半天。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "刚有 C 端独立工具（RenoPit、DecoCalc）试水，B 端小工长快速出“防扯皮透明报价单”仍空白。",
+    "aiSolution": "工长口述面积/要求 → 出带计算式与“不含项红线”的 Excel；业主侧上传报价单 → 标出漏项与追问清单。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页/小程序",
+    "sources": [
+      {
+        "label": "什么值得买 (AI审装修报价)",
+        "url": "https://post.m.smzdm.com/p/aom7z2g6/"
+      },
+      {
+        "label": "腾讯云 (诊所装修报价)",
+        "url": "https://developer.cloud.tencent.com/article/2719020"
+      },
+      {
+        "label": "SegmentFault (RenoPit)",
+        "url": "https://segmentfault.com/a/1190000048138164"
+      }
+    ],
+    "acquisition": "渠道：小红书/抖音“装修避坑”精准截流、公装设计师与小工长微信群；钩子：C 端免费审 1 份报价单标 3 个大坑引流，B 端卖工长“口述出透明报价单”工具；转化：C 端 ¥19.9/次，B 端 ¥199/年。"
+  },
+  {
+    "id": "L-05",
+    "title": "图文快印店微信接单印前预检与秒报价",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "印刷/图文快印",
+    "role": "街边图文店店员",
+    "painPoint": "客户在微信发来各种奇葩格式（Word/JPG/无出血 PDF），店员要人工检查尺寸、分辨率、出血、拼版张数并手动报价。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "Caldera PrimeCenter 等专业印前软件太贵太重，只服务大印刷厂。",
+    "aiSolution": "拖入客户文件 → 自动查出血/模糊/页数 → 输出最省纸拼版方案和微信可直接发送的报价单。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页/桌面小工具",
+    "sources": [
+      {
+        "label": "Caldera PrimeCenter",
+        "url": "https://www.caldera.com/zh/solutions/primecenter-software/large-printshops/"
+      }
+    ],
+    "acquisition": "渠道：直接扫大学城/写字楼周边图文快印店，或在百度地图搜本地快印店电话/微信；钩子：强调“不用买几万块印前软件，微信文件拖进去 5 秒查出血+报价”；转化：单机买断 ¥199–¥399 或月卡。"
+  },
+  {
+    "id": "L-06",
+    "title": "汽修厂免触控语音开单与车主白话确认页",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "汽修门店",
+    "role": "修理工与店长",
+    "painPoint": "技师手上满是油污不便点屏幕录工单；车主看不懂工时费和配件增项，容易觉得被坑而流失。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "车吉祥、汽修小助手已解决进销存开单，但“车间免触控录入”和“给车主的白话透明解释”体验仍差。",
+    "aiSolution": "技师口述故障与换件 → 自动生成维修工单 + 带白话说明与配件图的微信确认页。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "车吉祥 (油污操作痛点)",
+        "url": "https://www.chejixiang.com/Home/Article?id=10545"
+      },
+      {
+        "label": "搜狐 (汽修报价单)",
+        "url": "https://www.sohu.com/a/1104471477_123058334"
+      }
+    ],
+    "acquisition": "渠道：本地汽修厂老板群、抖音“汽修店获客/防客户跑单”、汽配城商家联合推广；钩子：现场让师傅戴油污手套语音开 1 单看车主白话确认页效果；转化：¥99/月/店。"
+  },
+  {
+    "id": "L-07",
+    "title": "小制衣厂无硬件拍照识手写菲票算计件",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "服装加工",
+    "role": "小作坊工头与老板娘",
+    "painPoint": "工序多、订单杂、返工混，手写工票（菲票）字迹潦草易重复计数，月底对计件工资天天扯皮。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "已有云飞、华遨等扫码计件系统，但很多小作坊抵触部署硬件扫码枪和整套系统。",
+    "aiSolution": "保留工人熟悉的纸质工票，工头每天手机拍一叠 → OCR+AI 自动归集个人产量、标出重号/返工。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "CSDN (手写工票隐患)",
+        "url": "https://www.csdn.net/detail/webblog_35628510/311273"
+      },
+      {
+        "label": "淘宝逛一逛 (制衣厂痛点)",
+        "url": "https://guangtao.taobao.com/topic-137030377"
+      }
+    ],
+    "acquisition": "渠道：产业带地推（汕头、东莞、广州海珠、杭州四季青周边小制衣厂）、抖音制衣老板娘圈；钩子：不买硬件扫码枪，免费帮拍一叠旧手写菲票算清返工重号；转化：¥699–¥1,299/年/厂。"
+  },
+  {
+    "id": "L-08",
+    "title": "民宿退房照片视觉验收与保洁派单助手",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "民宿/短租",
+    "role": "个人与小型房东",
+    "painPoint": "旺季退房到下一波入住窗口只有 2 小时，房东手动催保洁、核对密码、靠人眼检查保洁回传照片有没有漏打扫或客人损毁物品。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "大品牌 PMS 贵，小房东全靠微信群手动派单和看图验收。",
+    "aiSolution": "保洁按清单拍完上传 → AI 比对标准图检查遗漏项/损坏，并自动生成下一单微信通知。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 3,
+    "difficulty": "中",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "网易 (民宿退房清洁)",
+        "url": "https://www.163.com/dy/article/LE9D83880556MQPA.html"
+      },
+      {
+        "label": "新京报 (退房清洁纠纷)",
+        "url": "https://m.bjnews.com.cn/detail/1709105774169498.html"
+      }
+    ],
+    "acquisition": "渠道：小红书/豆瓣民宿房东群、当地民宿协会、保洁阿姨领队合作；钩子：免费试用 1 套房源“退房拍照标准对比清单”；转化：按房源 ¥19/间/月。"
+  },
+  {
+    "id": "L-09",
+    "title": "美业/健身透明小额电子合约与核销留痕",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "美容美发/健身",
+    "role": "预付卡门店老板",
+    "painPoint": "“职业闭店”引发信任危机，门店被迫从大额年卡转向小额短周期、透明合同，否则成交率暴跌且退费纠纷不断。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "美业 SaaS 侧重卡项核销营销，缺少面向消费者信任的极简透明合约与履约留痕。",
+    "aiSolution": "一键生成符合新规的“冷静期/退费清晰”短周期合约，每次核销微信同步剩余记录防扯皮。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "最高法 (预付卡典型案例)",
+        "url": "https://www.court.gov.cn/zixun/xiangqing/459331.html"
+      },
+      {
+        "label": "搜狐 (小额短周期趋势)",
+        "url": "https://www.sohu.com/a/1082682036_121948396"
+      }
+    ],
+    "acquisition": "渠道：本地美容院/私教工作室老板社群、美团/抖音到店运营服务商转介绍；钩子：用“防职业闭店信任危机+小额透明合约提升成交率”切入，免费出 1 套合约模板；转化：¥299–¥599/年/店。"
+  },
+  {
+    "id": "L-10",
+    "title": "小宠物医院问诊录音转病历与宠主护理卡",
+    "market": "国内",
+    "batch": "国内冷门线下/B端",
+    "industry": "宠物医疗",
+    "role": "小型动物诊所医生",
+    "painPoint": "很多小诊所还在卖纸质门诊记录本/疫苗本，医生没空录详尽电子病历，也很少给宠主发通俗易懂的居家护理嘱托和复诊提醒。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "C 端已有宠哈哈等提醒工具；小诊所端缺少零录入成本的病历与随访工具。",
+    "aiSolution": "诊间口述/录音自动生成结构化病历，并同步生成一张温情版微信护理卡片和疫苗倒计时。",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "搜狐 (宠物疫苗提醒)",
+        "url": "https://m.sohu.com/a/1118845237_122704557"
+      }
+    ],
+    "acquisition": "渠道：宠物医院院长交流群、兽医专业公众号/小红书、宠粮/疫苗代理商渠道合作；钩子：免费把 3 段诊间录音转成结构化病历+温情护理卡给院长看；转化：¥99–¥199/月/诊所。"
+  },
+  {
+    "id": "U-01",
+    "title": "专利代理交底书“防AI废话”验货与真实发明点追问",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "知识产权/专利代理",
+    "role": "专利代理师与知产工程师",
+    "painPoint": "越来越多发明人用通用 AI 代写技术交底书，表面华丽但缺真实技术细节，代理人审核极耗神，OA 答复错一个数字就导致二次 OA 补正。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "专加瓦、绿洲慧写等都在做“AI 生成交底书”，反而是“AI 交底书验货清单 + 真实发明点追问 + 敏感交底书本地数字校对”存在明显逆向空白。",
+    "aiSolution": "上传交底书 → 标出疑似空洞/虚构表述 → 自动生成发给发明人的分层次追问清单 + OA 数字一致性核查。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "本地/网页微工具",
+    "sources": [
+      {
+        "label": "CSDN (AI代写交底书乱象)",
+        "url": "https://www.csdn.net/detail/webblog_65272906/11173"
+      },
+      {
+        "label": "CSDN (OA答复痛点)",
+        "url": "https://bbs.csdn.net/weixin_42548708/article/details/100374800"
+      }
+    ],
+    "acquisition": "渠道：专利代理师微信群、知乎“专利审查/交底书”、IPRdaily 社群、代理机构流程主管 LinkedIn/脉脉；钩子：发“AI 代写交底书 10 大假大空特征自查表”+ 免费验货 1 份；转化：代理师个人月卡 ¥49 或所级年框 ¥1,980+。"
+  },
+  {
+    "id": "U-02",
+    "title": "中小会计师事务所“不出所”函证核对与底稿归档",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "审计/会计师事务所",
+    "role": "年审助理与注册会计师",
+    "painPoint": "年审季几十上百份试算平衡表、明细账、询证函回函命名五花八门，客户资料严禁上传公有云，全靠助理人工核对数字、填控制表、按索引归档。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "公有云 AI 工具进不了审计所，私有化方案（如三函代码）刚起步且客单价较高，中小所仍靠纯手工。",
+    "aiSolution": "本地离线/内网轻量工具：OCR 识别回函扫描件 → 与账面数核对标差异 → 自动生成函证控制表与底稿索引命名。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "本地桌面软件",
+    "sources": [
+      {
+        "label": "三函代码 (审计私有化)",
+        "url": "https://sanhanai.com/insights/audit-workpaper-on-prem"
+      },
+      {
+        "label": "云88 (审计底稿整理)",
+        "url": "https://www.yun88.com/news/12864.html"
+      }
+    ],
+    "acquisition": "渠道：会计师事务所项目经理群、CPA 备考/审计实务小红书、闲鱼先接离线底稿整理外包；钩子：强主打“100% 离线不出所，防客户资料上云违规”，提供脱敏函证样例实测；转化：按年审季打包 ¥1,980–¥5,980/所。"
+  },
+  {
+    "id": "U-03",
+    "title": "Temu/TikTok 跨境合规包装标签生成与核查",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "跨境电商/外贸工厂",
+    "role": "Temu 全托管与 TikTok 卖家",
+    "painPoint": "发货前必须贴符合平台和目的国规定的合规标签（欧盟责任人、制造商、法国环保 Triman 标、水洗标），字段多、尺寸杂、规则经常变，贴错直接扣货罚款。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "妙手 ERP 等大 ERP 只附带基础模板功能，中小卖家/工厂仍需人工反复排版核对法规字段。",
+    "aiSolution": "输入商品品类+目标国家+平台 → 自动检查缺失合规项 → 一键生成符合尺寸与图标规范的可打印标签 PDF。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "妙手ERP (跨境合规标签)",
+        "url": "https://erp.91miaoshou.com/blog/tag_55.html"
+      }
+    ],
+    "acquisition": "渠道：Temu/TikTok 卖家微信群、小红书“欧代/Triman 标签”、货代与贴标工厂转介绍；钩子：免费帮 1 个 SKU 检查欧盟/法国合规标签缺失项并出可打印样稿；转化：按 SKU 或月卡 ¥49–¥149。"
+  },
+  {
+    "id": "U-04",
+    "title": "CMA/CNAS 检测机构原始记录复核与报告合规自查",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "第三方检测/实验室",
+    "role": "授权签字人与质量管理员",
+    "painPoint": "出具检测报告前需严格对标 CNAS-CL01、RB/T 214 准则核查：设备校准周期是否过期、盖章标识是否超范围、原始数据与报告计算是否一致，评审常开不符合项。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "传统 LIMS 系统动辄数十万且重流程，缺少轻量级的“报告+原始记录”合规预审助手。",
+    "aiSolution": "上传报告与原始记录草稿 → 自动核查公式复算、标准现行状态、超范围标识与必含条款缺失。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "本地/网页工具",
+    "sources": [
+      {
+        "label": "CSDN (CNAS/CMA报告管理)",
+        "url": "https://blog.csdn.net/lixueyan1987/article/details/156749749"
+      },
+      {
+        "label": "德凯 (CNAS认证不符合项)",
+        "url": "https://www.dkcnas.cn/cnas-accreditation-full-guide.html"
+      }
+    ],
+    "acquisition": "渠道：食品/环境/建工检测机构质量负责人群、小红书/知乎“CMA/CNAS 评审迎检”、认可咨询顾问合作分成；钩子：提供“RB/T 214 常见不符合项自查包”+ 免费预审 1 份草稿报告；转化：机构年费 ¥2,980–¥9,800。"
+  },
+  {
+    "id": "U-05",
+    "title": "学校食堂/团餐索证索票与“五专”留样拍照建账",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "团餐/学校食堂",
+    "role": "食堂食品安全管理员",
+    "painPoint": "监管要求实名晨检、健康证有效期、每餐 100% 留样、供应商证照与出厂合格证索证索票、食品添加剂五专台账，全部靠手抄纸本极易漏记。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大型明厨亮灶政府平台操作繁琐，基层食堂管理员仍普遍纸笔记录，迎检前突击补本子。",
+    "aiSolution": "微信拍供应商票证/健康证/留样标签 → 自动建档校验 10% 账物对应 + 临期提醒 + 导出规范迎检台账包。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "高校食堂安全工作指南",
+        "url": "https://www.ycnxy.com/index.php?m=content&c=index&a=show&catid=260&id=732"
+      }
+    ],
+    "acquisition": "渠道：本地学校后勤/团餐公司群、食材配送商渠道合作、抖音“食堂食安台账”；钩子：帮食堂阿姨现场拍 5 张票证自动导出整套检查表格；转化：按食堂点位 ¥599–¥1,299/年。"
+  },
+  {
+    "id": "U-06",
+    "title": "CNC/钣金图纸与 3D 模型版本冲突及特殊要求核对",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "机加工/硬件制造",
+    "role": "结构工程师与报价员",
+    "painPoint": "打样报价常因“3D 模型是一个版本、2D 图纸是另一个版本、邮件里又加了一条特殊检验要求”导致报价延迟或批量做废。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "嘉立创/Xometry 只管自家平台下单自动报价，不管中小企业发外协前的“图纸+模型+邮件要求”一致性核对与三家比价。",
+    "aiSolution": "打包上传 2D 图纸 + 邮件要求文本 + 报价表 → 自动提取版本修订号、公差与特殊检验项，标出冲突点与三家报价差异。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页微工具",
+    "sources": [
+      {
+        "label": "CloudNC (CNC报价信息缺漏)",
+        "url": "https://www.cloudnc.com/zh/blog/how-to-quote-cnc-machining-jobs"
+      },
+      {
+        "label": "CSDN (钣金CNC比价)",
+        "url": "https://www.csdn.net/detail/webblog_12958483/70490"
+      }
+    ],
+    "acquisition": "渠道：硬件创业社群、深圳/苏州 CNC 机械工程师群、淘宝/1688 机加工店客服沟通；钩子：发“因图纸模型版本不一致导致的报废案例”，免费对比 1 套发外协资料包；转化：按次 ¥19.9 或团队月卡 ¥199。"
+  },
+  {
+    "id": "U-07",
+    "title": "小店消防器材 AI 拍照巡检与整改闭环 PDF 台账",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "消防安全/零售门店",
+    "role": "3–5 人小店老板与物业",
+    "painPoint": "监管突然上门抽查消防记录，平时拍照发微信群早被刷没了；纸质打钩容易形式主义，一旦要证明“隐患查出后确实改掉了”非常手忙脚乱。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "草料二维码、金数据已支持扫码填表，但缺“AI 识别灭火器压力表指针是否正常/通道是否遮挡 + 一键生成排版整齐可打印迎检 PDF 台账包”。",
+    "aiSolution": "微信拍灭火器压力表/消防通道 → 视觉模型初筛异常 → 绑定整改前后对比照 → 自动输出合规 PDF 台账。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "掘金 (小店消防线上台账)",
+        "url": "https://juejin.cn/post/7716491160890408998"
+      },
+      {
+        "label": "掘金 (整改工单闭环)",
+        "url": "https://juejin.cn/post/7703904286589075491"
+      }
+    ],
+    "acquisition": "渠道：本地物业经理、写字楼商户群、消防器材维保公司合作（买灭火器送台账工具引流）；钩子：免费导出一份“带整改前后对比图的迎检标准 PDF”；转化：单店 ¥99–¥199/年。"
+  },
+  {
+    "id": "U-08",
+    "title": "广告物料/电商主图“字体+商标+违禁词”一键排雷",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "广告设计/电商运营",
+    "role": "美工与电商设计工作室",
+    "painPoint": "一张商用海报或主图同时涉及字体版权（方正/汉仪）、图形商标、IP 形象和广告法违禁词四层雷区，踩中一次赔几千到几万。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "已有抠抠图/企业字体卫士等单点工具，淘宝上也大量存在人工代查修改服务，缺“出稿前 10 秒四层全查 + 免费商用平替字体推荐”。",
+    "aiSolution": "批量拖入海报/详情图 → 同时输出字体/Logo/IP/违禁词四维风险清单与免费可商用替代建议。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "网页/PS 插件",
+    "sources": [
+      {
+        "label": "IT之家 (四层侵权检测)",
+        "url": "https://www.ithome.com/1/021/992.htm"
+      },
+      {
+        "label": "抠抠图 (图片侵权检测)",
+        "url": "https://www.koukoutu.com/copyrightcheck"
+      }
+    ],
+    "acquisition": "渠道：电商美工微信群、小红书“字体侵权赔钱”、设计工作室与 TP 代运营合作；钩子：免费批量测 5 张主图出四层风险报告+平替免费字体清单；转化：月卡 ¥39–¥99 或工作室年费。"
+  },
+  {
+    "id": "U-09",
+    "title": "交通事故/工伤理赔散乱票据整理与赔偿清单核对",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "法律/保险理赔",
+    "role": "受害者家属与办案律师助理",
+    "painPoint": "几百张门诊发票、住院清单、拍片报告、交通票混成一团，人工按法定项目（医疗/误工/护理/营养）分类剔除医保报销、算总额极易出错。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "网上只有静态赔偿公式和科普文，缺“批量拍票据 → 自动分类去重+剔除冲突项 → 输出起诉/理赔用 Excel 证据清单与总额核算”。",
+    "aiSolution": "手机连拍或上传票据包 → OCR+LLM 识别金额/日期/类型 → 生成可直接交给保险公司或法院的明细表与缺件提示。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "什么值得买 (理赔票据清单)",
+        "url": "https://post.m.smzdm.com/p/aww3m464/"
+      },
+      {
+        "label": "搜狐 (起诉材料清单)",
+        "url": "https://www.sohu.com/a/1104044280_122389575"
+      }
+    ],
+    "acquisition": "渠道：抖音/小红书“交通事故理赔”评论区截流、专做人损的律师助理合作、医院病案室周边渠道；钩子：免费帮分类核对 10 张医疗票据；转化：按案次 ¥29.9–¥99，或导流给合作律所收佣金。"
+  },
+  {
+    "id": "U-10",
+    "title": "货运车队油卡/ETC/人工过路费与运单里程异常核对",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "物流货运",
+    "role": "中小车队老板与财务",
+    "painPoint": "司机跑长途既有油卡抵税票、又有 ETC 电子票和人工通道纸质票，财务需人工逐车核对“油量/里程/过路费是否异常（防私加/虚报）”。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大车队有 TMS 物联网硬件，几台到几十台车的小车队全靠财务肉眼核对票据和里程。",
+    "aiSolution": "批量上传油卡明细 + ETC/纸质票照 + 运单起止点 → 自动算百公里油耗与路由合理性，标红异常单据。",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "网页/小程序",
+    "sources": [
+      {
+        "label": "网易 (车队用油痛点)",
+        "url": "https://www.163.com/dy/article/GKQJ7V6R0538OJXI.html"
+      },
+      {
+        "label": "有驾 (货运ETC与报销)",
+        "url": "https://youjia.baidu.com/view/articleDetail/10059000324177489965?sa=hao123"
+      }
+    ],
+    "acquisition": "渠道：物流园地推、货车司机/车队老板微信群、挂靠公司/油卡代理商合作；钩子：免费核对 1 台车上月油卡+ETC+运单找异常油耗；转化：按车数 ¥15–¥30/车/月。"
+  },
+  {
+    "id": "U-11",
+    "title": "社区网格员走访语音一键拆填多张不统一报表",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "基层治理/社工",
+    "role": "社区网格员与社工",
+    "painPoint": "上面发的表格格式各不相同，网格员抱怨“如果 AI 工具比照着模板手填还慢就不用”，痛点是同一段走访情况要重复填好几张表。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "不少街道配了泛用 AI 写作但没人教、不好用；缺少“一次口述走访 → 自动按多张 Excel/Word 模板对应字段填空”的极简工具。",
+    "aiSolution": "语音口述一次走访内容 → 按预设的多份本地表格模板精准映射填格 → 人工确认后一键导出多表。",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "小程序/桌面工具",
+    "sources": [
+      {
+        "label": "网易 (网格员台账痛点)",
+        "url": "https://www.163.com/dy/article/LCPTU2SR05149T3G.html"
+      }
+    ],
+    "acquisition": "渠道：社工/网格员小红书与贴吧、承接街道数字治理的小型软件集成商合作；钩子：拿社区真实 3 张不同模板表格现场演示“口述 1 次同时填好 3 张表”；转化：走街道/社区采购小额包或个人轻付费。"
+  },
+  {
+    "id": "U-12",
+    "title": "乡镇农资店手写赊销账拍照转电子回款对账单",
+    "market": "国内",
+    "batch": "国内超细分领域",
+    "industry": "农资/乡村零售",
+    "role": "农药化肥门店老板",
+    "painPoint": "农户春耕秋收习惯赊销，账全记在厚厚的纸质本子上（字迹潦草、同村重名多），年底收账容易扯皮忘收，还需配合农药追溯。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "金蝶智慧记、农销乐等扫码进销存很成熟，但对于习惯写纸本、不会电脑录单的老一代农资店主仍有极高使用门槛。",
+    "aiSolution": "保留纸质赊销本，老板手机拍一页 → 自动识别人名/商品/数量/欠款 → 一键生成发给农户微信的对账图片。",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "微信小程序",
+    "sources": [
+      {
+        "label": "金蝶智慧记 (农资赊销痛点)",
+        "url": "https://www.zhihuiji.cn/intro/zhj-biocide"
+      },
+      {
+        "label": "搜狐 (农资门店落地)",
+        "url": "https://www.sohu.com/a/1090668525_122512982"
+      }
+    ],
+    "acquisition": "渠道：农资批发商/乡镇经销商大会、快手/抖音“农资店老板”圈；钩子：让老板拍 1 页最潦草的纸质赊销本，10 秒变微信清晰对账图；转化：¥199–¥399/年/店（旺季前推销极易成交）。"
+  }
+]
