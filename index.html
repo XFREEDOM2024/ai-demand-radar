@@ -119,6 +119,9 @@
     .tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
     .t-cn { background: #eff6ff; color: #1d4ed8; }
     .t-ov { background: #f3f4f6; color: #374151; }
+    .t-trad { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .t-office { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .t-tool { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
     .t-blank { background: var(--rose-s); color: var(--rose); }
     .t-heavy { background: var(--amber-s); color: var(--amber); }
     .t-glue { background: var(--purple-s); color: var(--purple); }
@@ -128,9 +131,19 @@
       margin: 0; font-size: 13px; color: var(--muted);
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .cbox-custom {
+      margin: 0; font-size: 12px; color: #9a3412; background: #fff7ed; border: 1px solid #ffedd5;
+      padding: 5px 8px; border-radius: 7px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cbox-acq {
+      margin: 0; font-size: 12px; color: var(--green); background: var(--green-s);
+      padding: 5px 8px; border-radius: 7px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .cfoot {
       margin-top: auto; padding-top: 9px; border-top: 1px solid #f1f5f9;
-      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--light);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--light); gap: 6px;
     }
     .twrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -145,9 +158,9 @@
     }
     .backdrop.open { display: flex; }
     .drawer {
-      width: min(540px, 100vw); height: 100%; background: #fff;
+      width: min(560px, 100vw); height: 100%; background: #fff;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); padding: 22px;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 13px;
     }
     .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .dhead h2 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; }
@@ -170,8 +183,8 @@
 <div class="container">
   <header>
     <div>
-      <h1><span class="dot"></span>AI 细分需求雷达库</h1>
-      <p>跨行业挖掘「几乎空白 / 太贵太重 / 缝隙搬砖」的真实长尾痛点 · 点击下方标签即可实时筛选</p>
+      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.0</h1>
+      <p>聚焦「场景化 Skill 敲门 + 深度定制交付」：覆盖传统实业无纸化与白领 B 端深工作流，拒绝单点小工具</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="btnOnlyStar">☆ 仅看收藏 (0)</button>
@@ -186,15 +199,15 @@
     <div class="search-row">
       <div class="sbox">
         <span class="sicon">🔍</span>
-        <input type="text" id="q" placeholder="搜索痛点、行业、角色、关键词（如：标书、回单、生鲜、微信）..." />
+        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围、关键词（如：屠宰、布草、货代、签证、央厨、代账）..." />
       </div>
       <button type="button" class="btn" id="btnClearQ">清空</button>
     </div>
+    <div class="filter-group" id="fgTrack"></div>
+    <div class="filter-group" id="fgCustom"></div>
     <div class="filter-group" id="fgMarket"></div>
     <div class="filter-group" id="fgGap"></div>
-    <div class="filter-group" id="fgPattern"></div>
     <div class="filter-group" id="fgDiff"></div>
-    <div class="filter-group" id="fgScore"></div>
     <div class="filter-group" id="fgSort"></div>
   </section>
 
@@ -220,9 +233,11 @@
     <div class="blk"><div class="blkt">行业与目标角色</div><p id="dRole"></p></div>
     <div class="blk"><div class="blkt">真实痛点与现状</div><p id="dPain"></p></div>
     <div class="blk"><div class="blkt">供给反查结论</div><p id="dSupply"></p></div>
-    <div class="blk" style="background:var(--primary-s);border-color:#bfdbfe"><div class="blkt" style="color:var(--primary)">AI 切入方式</div><p id="dAi"></p></div>
+    <div class="blk" style="background:var(--primary-s);border-color:#bfdbfe"><div class="blkt" style="color:var(--primary)">整体工作流方案</div><p id="dAi"></p></div>
+    <div class="blk" style="background:#eef2ff;border-color:#c7d2fe"><div class="blkt" style="color:#4338ca">敲门砖 Skill（70% 可复用内核 · 仅本地私有）</div><p id="dEntry"></p></div>
+    <div class="blk" style="background:#fff7ed;border-color:#fed7aa"><div class="blkt" style="color:#c2410c">接单后深化定制（30% 高客单交付）</div><p id="dCustom"></p></div>
     <div class="blk" style="background:var(--green-s);border-color:#a7f3d0"><div class="blkt" style="color:var(--green)">如何拓展客户（获客路径）</div><p id="dAcq"></p></div>
-    <div class="blk"><div class="blkt">变现与实现评估</div><p id="dMeta"></p></div>
+    <div class="blk"><div class="blkt">商业与实现评估</div><p id="dMeta"></p></div>
     <div class="blk"><div class="blkt">来源链接</div><div class="srcs" id="dSrc"></div></div>
     <div style="display:flex;gap:8px;margin-top:auto">
       <button type="button" class="btn primary" id="dStar" style="flex:1">☆ 收藏该需求</button>
@@ -256,7 +271,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/Teachers/comments/1sjlhbx/at_my_wits_end_with_ai_cheating_how_are_you_all/"
       }
     ],
-    "acquisition": "渠道：Reddit r/Teachers、r/Professors、Facebook 教师群；钩子：发帖提供“免登录禁粘贴写作链接”免费内测（不打 AI 分只留过程）；转化：按学期向教师或学校订阅。"
+    "acquisition": "渠道：Reddit r/Teachers、r/Professors、Facebook 教师群；钩子：发帖提供“免登录禁粘贴写作链接”免费内测（不打 AI 分只留过程）；转化：按学期向教师或学校订阅。",
+    "track": "白领B端深工作流",
+    "customScore": 3,
+    "ticketRange": "海外参考（偏 SaaS）",
+    "entrySkill": "写作行为日志异常摘要 Skill",
+    "customScope": "需配套在线编辑器与院校 LMS 集成才具采购价值"
   },
   {
     "id": "O-02",
@@ -279,7 +299,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/slp/comments/13ikg10/stutter_analysis_tool/"
       }
     ],
-    "acquisition": "渠道：r/slp、Facebook SLP 临床交流群；钩子：发一段 30 秒演示视频对比人工数音节 vs 自动预标注+微调；转化：按月订阅（HIPAA 合规版）。"
+    "acquisition": "渠道：r/slp、Facebook SLP 临床交流群；钩子：发一段 30 秒演示视频对比人工数音节 vs 自动预标注+微调；转化：按月订阅（HIPAA 合规版）。",
+    "track": "白领B端深工作流",
+    "customScore": 3,
+    "ticketRange": "海外参考（偏专业软件）",
+    "entrySkill": "言语治疗 SSI-4 计分报告模板 Skill",
+    "customScope": "需结合专业音频预处理与康复诊所病历系统部署"
   },
   {
     "id": "O-03",
@@ -302,7 +327,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/projectmanagement/comments/1pcduj4/hourly_ressource_managment_for_short_project_what/"
       }
     ],
-    "acquisition": "渠道：r/projectmanagement、r/IndustrialEngineering、实验室/检修主管论坛；钩子：收集网友 3 个最难排期的案例免费跑出甘特图回复原帖；转化：按项目次费。"
+    "acquisition": "渠道：r/projectmanagement、r/IndustrialEngineering、实验室/检修主管论坛；钩子：收集网友 3 个最难排期的案例免费跑出甘特图回复原帖；转化：按项目次费。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "海外参考 ¥2万–6万",
+    "entrySkill": "高约束设备/人员排期自然语言转求解器 Skill",
+    "customScope": "按工厂/实验室真实约束定制滚动重排、冲突协商与甘特看板交付"
   },
   {
     "id": "O-04",
@@ -325,7 +355,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/nonprofit/comments/1hc63dp/software_for_better_integrating_budget/"
       }
     ],
-    "acquisition": "渠道：r/nonprofit、Google Workspace 插件市场 SEO；钩子：做 60 秒 GIF 演示“改表自动查正文数字矛盾”；转化：Freemium 插件月付。"
+    "acquisition": "渠道：r/nonprofit、Google Workspace 插件市场 SEO；钩子：做 60 秒 GIF 演示“改表自动查正文数字矛盾”；转化：Freemium 插件月付。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "预算表与说明文档数字一致性检查 Skill",
+    "customScope": "单一插件工具，难撑起定制服务客单价"
   },
   {
     "id": "O-05",
@@ -348,7 +383,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/PropertyManagement/comments/1xv1ime/automating_monthly_owner_payout_summaries_without/"
       }
     ],
-    "acquisition": "渠道：r/PropertyManagement、Airbnb 房东社群、BiggerPockets；钩子：免费送一套“业主月报 PDF 生成模板”；转化：按套数订阅。"
+    "acquisition": "渠道：r/PropertyManagement、Airbnb 房东社群、BiggerPockets；钩子：免费送一套“业主月报 PDF 生成模板”；转化：按套数订阅。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "海外参考 ¥1万–3万",
+    "entrySkill": "托管物业工时维修单汇总转业主月报 Skill",
+    "customScope": "按物业分成协议、业主门户与税务模板定制自动结算流"
   },
   {
     "id": "O-06",
@@ -371,7 +411,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/Construction/comments/1iqb442/construction_software_pricing_comparison_based_on/"
       }
     ],
-    "acquisition": "渠道：r/Construction、r/HVAC、YouTube 个体施工频道、五金建材店海报；钩子：强调“不绑会计系统、1 分钟拍照出签名发票”；转化：低价月费。"
+    "acquisition": "渠道：r/Construction、r/HVAC、YouTube 个体施工频道、五金建材店海报；钩子：强调“不绑会计系统、1 分钟拍照出签名发票”；转化：低价月费。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "海外参考 ¥1万–3万",
+    "entrySkill": "施工队现场语音+小票转报价/签收发票模板 Skill",
+    "customScope": "按工种费率与材料加价规则定制移动签收、变更增项确认与 QuickBooks 同步"
   },
   {
     "id": "O-07",
@@ -394,7 +439,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/LawFirm/comments/hsnrh3/is_there_no_good_case_management_software_for/"
       }
     ],
-    "acquisition": "渠道：r/LawFirm、移民律师协会社群、LinkedIn 私信小所合伙人；钩子：免费试用“客户护照/证件缺漏检查”单点功能；转化：按案量或席位付费。"
+    "acquisition": "渠道：r/LawFirm、移民律师协会社群、LinkedIn 私信小所合伙人；钩子：免费试用“客户护照/证件缺漏检查”单点功能；转化：按案量或席位付费。",
+    "track": "白领B端深工作流",
+    "customScore": 5,
+    "ticketRange": "海外参考 ¥3万–8万",
+    "entrySkill": "移民律所收件缺漏/矛盾核查与表格预填 Skill",
+    "customScope": "按不同签证类别建客户进度门户、律师审校节点、多语言催件与文档版本管控"
   },
   {
     "id": "O-08",
@@ -417,7 +467,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/Bookkeeping/comments/1qf1br7/system_for_selfemployedmultiple_streamskeeping/"
       }
     ],
-    "acquisition": "渠道：r/Bookkeeping、r/SideHustle、Etsy 表格模板买家转化；钩子：先在 Etsy 卖低价表格模板引导升级到自动识别小票工具；转化：低价订阅。"
+    "acquisition": "渠道：r/Bookkeeping、r/SideHustle、Etsy 表格模板买家转化；钩子：先在 Etsy 卖低价表格模板引导升级到自动识别小票工具；转化：低价订阅。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "自由职业多收入线记账 Skill",
+    "customScope": "个人消费级记账，定制付费能力极弱"
   },
   {
     "id": "O-09",
@@ -440,7 +495,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/logistics/comments/1yi1ioy/program_for_transferring_info/"
       }
     ],
-    "acquisition": "渠道：r/logistics、r/FreightBrokers、Upwork 挂单接 PDF 转 Excel；钩子：先用 Upwork 接定制单赚第一笔钱并收集样本；转化：转月费 SaaS。"
+    "acquisition": "渠道：r/logistics、r/FreightBrokers、Upwork 挂单接 PDF 转 Excel；钩子：先用 Upwork 接定制单赚第一笔钱并收集样本；转化：转月费 SaaS。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "海外参考 ¥2万–5万",
+    "entrySkill": "非标 PO/BOL 抓取校验与查重入库 Skill",
+    "customScope": "对接承运商 TMS/WMS 字段映射、异常人工确认队列与账单回传"
   },
   {
     "id": "O-10",
@@ -463,7 +523,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/recruiting/comments/1vmfefw/any_simple_way_to_save_linkedin_candidate/"
       }
     ],
-    "acquisition": "渠道：r/recruiting、LinkedIn 独立猎头；钩子：Chrome 商店免费版限每天 20 个简历剪藏+生成 1 份漂亮 Market Map；转化：Pro 版月付。"
+    "acquisition": "渠道：r/recruiting、LinkedIn 独立猎头；钩子：Chrome 商店免费版限每天 20 个简历剪藏+生成 1 份漂亮 Market Map；转化：Pro 版月付。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "猎头候选人 Market Map 汇报模板 Skill",
+    "customScope": "偏单点报告排版，需结合猎头寻访→面试→入职保期全流程 CRM"
   },
   {
     "id": "O-11",
@@ -486,7 +551,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/ecommerce/comments/11vbbia/automating_repetitive_manual_tasks_in_my_shopify/"
       }
     ],
-    "acquisition": "渠道：Shopify App Store SEO（搜 SKU match / transfer）、r/ecommerce；钩子：免费诊断 50 个供应商 SKU 命名匹配率；转化：按店月付。"
+    "acquisition": "渠道：Shopify App Store SEO（搜 SKU match / transfer）、r/ecommerce；钩子：免费诊断 50 个供应商 SKU 命名匹配率；转化：按店月付。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "海外参考 ¥2万–5万",
+    "entrySkill": "供应商杂乱目录 SKU 语义匹配与入库映射 Skill",
+    "customScope": "按商家类目树、毛利定价公式与多仓规则定制自动上架审核流"
   },
   {
     "id": "O-12",
@@ -509,7 +579,12 @@ const DATA = [
         "url": "https://www.reddit.com/r/automation/comments/1u4s5ez/automate_copy_paste_and_you_will_earn_money/"
       }
     ],
-    "acquisition": "渠道：r/automation、IndieHackers、Upwork 自动化需求单；钩子：录屏“把 8 小时复制粘贴变 5 分钟”短视频引流；转化：按脚本/工具买断。"
+    "acquisition": "渠道：r/automation、IndieHackers、Upwork 自动化需求单；钩子：录屏“把 8 小时复制粘贴变 5 分钟”短视频引流；转化：按脚本/工具买断。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "无 API 跨系统本地搬砖脚本生成 Skill",
+    "customScope": "通用技术工具，本身不具备行业壁垒，需结合具体垂直场景做实施交付"
   },
   {
     "id": "C-01",
@@ -536,7 +611,12 @@ const DATA = [
         "url": "https://www.gotab.cn/changelog/bz.html"
       }
     ],
-    "acquisition": "渠道：知乎/CSDN/小红书搜“标书作废标准”，淘宝/闲鱼先挂“¥9.9 标书国标代查”；钩子：新用户免费体检 1 份或只暴露作废数量，付费解锁页码与替代号；转化：按次 ¥9.9–¥19.9 → 设计院年费 ¥699+。"
+    "acquisition": "渠道：知乎/CSDN/小红书搜“标书作废标准”，淘宝/闲鱼先挂“¥9.9 标书国标代查”；钩子：新用户免费体检 1 份或只暴露作废数量，付费解锁页码与替代号；转化：按次 ¥9.9–¥19.9 → 设计院年费 ¥699+。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "标书/设计稿标准号作废核验脚本 Skill",
+    "customScope": "单点检查客户通常不愿单独花大钱定制；仅适合作为招投标全流程服务里的免费附赠钩子"
   },
   {
     "id": "C-02",
@@ -559,7 +639,12 @@ const DATA = [
         "url": "https://developer.cloud.tencent.com/article/2771641"
       }
     ],
-    "acquisition": "渠道：造价师微信群、小红书“造价资料整理”标签、B站造价 UP 主评论区；钩子：用一份脱敏变更单演示“10 分钟拼完 PDF+Excel+扫描件”；转化：按项目包次费或咨询公司年费。"
+    "acquisition": "渠道：造价师微信群、小红书“造价资料整理”标签、B站造价 UP 主评论区；钩子：用一份脱敏变更单演示“10 分钟拼完 PDF+Excel+扫描件”；转化：按项目包次费或咨询公司年费。",
+    "track": "白领B端深工作流",
+    "customScore": 5,
+    "ticketRange": "¥3万–8万/司",
+    "entrySkill": "造价散装变更资料归一与清单差异汇总 Skill",
+    "customScope": "按甲方/咨询所自有清单库与审批模板定制变更台账、过程进度款联动与结算核对内网部署"
   },
   {
     "id": "C-03",
@@ -586,7 +671,12 @@ const DATA = [
         "url": "https://developer.cloud.tencent.com/article/2775103"
       }
     ],
-    "acquisition": "渠道：CAD/建筑工程微信群、知乎土木/机电话题、淘宝代对比图纸服务引流；钩子：免费比对前 3 页图纸输出文字变更清单；转化：按套收费或设计院年框。"
+    "acquisition": "渠道：CAD/建筑工程微信群、知乎土木/机电话题、淘宝代对比图纸服务引流；钩子：免费比对前 3 页图纸输出文字变更清单；转化：按套收费或设计院年框。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥3万–10万/院",
+    "entrySkill": "新旧工程图纸差异标注与文字变更清单整理 Skill",
+    "customScope": "结合设计院出图规范与专业图层规则，定制审图意见流转、变更下发与施工交底协同系统"
   },
   {
     "id": "C-04",
@@ -613,7 +703,12 @@ const DATA = [
         "url": "https://developer.cloud.tencent.com/article/2727113"
       }
     ],
-    "acquisition": "渠道：小红书/抖音“律师助理/卷宗归档”干货号、各地律协青年律师群；钩子：主打“本地离线不出所 + 免费导入你所归档办法生成规则”；转化：单机买断 ¥299–¥699/套。"
+    "acquisition": "渠道：小红书/抖音“律师助理/卷宗归档”干货号、各地律协青年律师群；钩子：主打“本地离线不出所 + 免费导入你所归档办法生成规则”；转化：单机买断 ¥299–¥699/套。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥1.5万–4万/所",
+    "entrySkill": "律所定制规范驱动的本地卷宗 OCR 归档 Skill",
+    "customScope": "按各律所/法院电子卷宗标准定制案件阶段目录、保密权限隔离、内网 NAS 自动归档与移交包"
   },
   {
     "id": "C-05",
@@ -636,7 +731,12 @@ const DATA = [
         "url": "https://cloud.baidu.com/article/12658990"
       }
     ],
-    "acquisition": "渠道：法律实务公众号投稿、律师社群、小红书“开庭准备/质证提纲”；钩子：强调“每条冲突强制带原文页码、零幻觉”，免费试用 1 个小案；转化：按案收费或团队订阅。"
+    "acquisition": "渠道：法律实务公众号投稿、律师社群、小红书“开庭准备/质证提纲”；钩子：强调“每条冲突强制带原文页码、零幻觉”，免费试用 1 个小案；转化：按案收费或团队订阅。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "案卷证据引源矛盾核对 Skill",
+    "customScope": "单独卖工具付费率弱；只有嵌进律所案件协同/庭审准备全流程私有部署时才具客单价"
   },
   {
     "id": "C-06",
@@ -663,7 +763,12 @@ const DATA = [
         "url": "https://www.ai-indeed.com/encyclopedia/14392.html"
       }
     ],
-    "acquisition": "渠道：代账公司老板社群、财税微信群、小红书“会计月底对账”；钩子：先在闲鱼/淘宝接“银行回单批量转 Excel 代整理”，顺手转成工具月卡客户；转化：按户数年费。"
+    "acquisition": "渠道：代账公司老板社群、财税微信群、小红书“会计月底对账”；钩子：先在闲鱼/淘宝接“银行回单批量转 Excel 代整理”，顺手转成工具月卡客户；转化：按户数年费。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "银行回单与发票模糊勾稽对账 Skill",
+    "customScope": "泛财税工具竞争多且难定制差异化；仅适合作为代账所/集团业财定制流里的一个环节"
   },
   {
     "id": "C-07",
@@ -690,7 +795,12 @@ const DATA = [
         "url": "https://m.ciopharma.com/article/explain/2250?from=column&column_id=12"
       }
     ],
-    "acquisition": "渠道：代办《医疗器械经营许可证》中介分销（给 30% 首年分成）、各地 GSP 质管员交流群、小红书发“飞检扣分清单”；钩子：¥199 飞检急救包（帮整理近 3 个月票据）转年费；转化：¥399–¥1,599/年。"
+    "acquisition": "渠道：代办《医疗器械经营许可证》中介分销（给 30% 首年分成）、各地 GSP 质管员交流群、小红书发“飞检扣分清单”；钩子：¥199 飞检急救包（帮整理近 3 个月票据）转年费；转化：¥399–¥1,599/年。",
+    "track": "白领B端深工作流",
+    "customScore": 5,
+    "ticketRange": "¥2万–5万/司",
+    "entrySkill": "医械/药店 GSP 飞检台账与效期预警规则 Skill",
+    "customScope": "按企业经营范围与省市飞检细则定制首营资料审批、温湿度/效期闭环与整改托管服务"
   },
   {
     "id": "C-08",
@@ -717,7 +827,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/902557701_121124012"
       }
     ],
-    "acquisition": "渠道：采购员微信群、知乎/小红书“三方比价表”；钩子：发“微信图片报价单一键转对齐比价 Excel”免费体验 3 次；转化：按次/月卡 ¥29–¥99。"
+    "acquisition": "渠道：采购员微信群、知乎/小红书“三方比价表”；钩子：发“微信图片报价单一键转对齐比价 Excel”免费体验 3 次；转化：按次/月卡 ¥29–¥99。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "多供应商报价单规格对齐比价 Skill",
+    "customScope": "单点表格对比太薄，需并入采购 RFQ→定点→合同→三单匹配全流程才值钱"
   },
   {
     "id": "C-09",
@@ -744,7 +859,12 @@ const DATA = [
         "url": "https://developer.cloud.tencent.com/article/2761757"
       }
     ],
-    "acquisition": "渠道：福步外贸论坛、外贸 SOHO 社群、小红书/抖音“外贸单证防错”；钩子：免费核验 1 套发票+装箱单+合同，标出不一致处；转化：单次/包月 ¥49。"
+    "acquisition": "渠道：福步外贸论坛、外贸 SOHO 社群、小红书/抖音“外贸单证防错”；钩子：免费核验 1 套发票+装箱单+合同，标出不一致处；转化：单次/包月 ¥49。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "外贸单证四件套交叉核验 Skill",
+    "customScope": "单点排错易被货代系统/大模型通用能力覆盖，建议升级为货代全链路结算场景（见 S-07）"
   },
   {
     "id": "C-10",
@@ -771,7 +891,12 @@ const DATA = [
         "url": "https://developer.aliyun.com/article/1657399"
       }
     ],
-    "acquisition": "渠道：连锁餐饮/茶饮店长群、小红书“门店排班表”、劳务外包老板；钩子：免费帮忙诊断 1 家店上月 Excel 排班算错的工时；转化：按门店 ¥29–¥59/月。"
+    "acquisition": "渠道：连锁餐饮/茶饮店长群、小红书“门店排班表”、劳务外包老板；钩子：免费帮忙诊断 1 家店上月 Excel 排班算错的工时；转化：按门店 ¥29–¥59/月。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥2万–6万/连锁",
+    "entrySkill": "复杂跨天排班规则与考勤异常边界核对 Skill",
+    "customScope": "对接钉钉/企微打卡与门店工时预算，定制店长确认流、灵活用工算薪规则与合规风控预警"
   },
   {
     "id": "C-11",
@@ -794,7 +919,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1113675766_122016332"
       }
     ],
-    "acquisition": "渠道：工程资料员贴吧/QQ 群、小红书“竣工验收资料”、建材商渠道转介绍；钩子：先送“当地城建归档缺项自查清单”，再引导拍照生成草稿；转化：按项目 ¥99–¥299。"
+    "acquisition": "渠道：工程资料员贴吧/QQ 群、小红书“竣工验收资料”、建材商渠道转介绍；钩子：先送“当地城建归档缺项自查清单”，再引导拍照生成草稿；转化：按项目 ¥99–¥299。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥2万–6万/项目部",
+    "entrySkill": "工地照片/口述转分部报验草稿与竣工缺项自查 Skill",
+    "customScope": "按省市住建局工程资料规范定制多标段目录模板、监理退改追踪与竣工移交总包"
   },
   {
     "id": "C-12",
@@ -821,7 +951,12 @@ const DATA = [
         "url": "https://c.m.163.com/news/a/LD4R4COJ0556Q22I.html"
       }
     ],
-    "acquisition": "渠道：社区团购团长群、小学家委群、小红书宝妈圈；钩子：免费不限次解析普通接龙，复杂“改单/代报/查漏”收 ¥9.9 会员或接团购广告；转化：工具会员裂变。"
+    "acquisition": "渠道：社区团购团长群、小学家委群、小红书宝妈圈；钩子：免费不限次解析普通接龙，复杂“改单/代报/查漏”收 ¥9.9 会员或接团购广告；转化：工具会员裂变。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "微信群接龙口语化解析 Skill",
+    "customScope": "客单极低、群生态替代品多，仅适合个人学习练手"
   },
   {
     "id": "C-13",
@@ -848,7 +983,12 @@ const DATA = [
         "url": "https://kuku.baidu.com/landing/tscp_doc/864ddbdd57d333e9d2631f63e962b3c7"
       }
     ],
-    "acquisition": "渠道：教培机构校长群、小红书“老师家长反馈话术”、兼职家教群；钩子：免费生成 3 张精致学生反馈卡片（带机构水印可去水印付费）；转化：个人月卡/机构版。"
+    "acquisition": "渠道：教培机构校长群、小红书“老师家长反馈话术”、兼职家教群；钩子：免费生成 3 张精致学生反馈卡片（带机构水印可去水印付费）；转化：个人月卡/机构版。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "作业照片+口述转家长反馈卡 Skill",
+    "customScope": "C 端/小教培付费薄，容易被通用聊天机器人替代"
   },
   {
     "id": "C-14",
@@ -875,7 +1015,12 @@ const DATA = [
         "url": "https://help.aliyun.com/zh/qwenwork/cn-restaurant-core-delivery-expert"
       }
     ],
-    "acquisition": "渠道：抖音/快手餐饮运营直播间、美团/抖店商家交流群、外卖代运营合作；钩子：免费分析 3 条差评截图并给申诉文案；转化：小程序次卡/月卡 ¥19.9–¥49。"
+    "acquisition": "渠道：抖音/快手餐饮运营直播间、美团/抖店商家交流群、外卖代运营合作；钩子：免费分析 3 条差评截图并给申诉文案；转化：小程序次卡/月卡 ¥19.9–¥49。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "外卖/抖店差评归因与申诉文案 Skill",
+    "customScope": "偏轻量文案工具，定制空间小，难以收高额实施费"
   },
   {
     "id": "C-15",
@@ -898,7 +1043,12 @@ const DATA = [
         "url": "https://cloud.tencent.com/developer/article/2702353"
       }
     ],
-    "acquisition": "渠道：小红书/B站“Excel 自动化周报”、V2EX/掘金；钩子：先帮 5 个文职免费定制本地脚本换口碑视频；转化：按流程定制 ¥99–¥399 + 通用工具买断。"
+    "acquisition": "渠道：小红书/B站“Excel 自动化周报”、V2EX/掘金；钩子：先帮 5 个文职免费定制本地脚本换口碑视频；转化：按流程定制 ¥99–¥399 + 通用工具买断。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "固定周报清洗本地脚本生成 Skill",
+    "customScope": "通用办公效率脚本，标准化程度高、无深定制壁垒"
   },
   {
     "id": "C-16",
@@ -925,7 +1075,12 @@ const DATA = [
         "url": "https://v2ex.com/t/698310"
       }
     ],
-    "acquisition": "渠道：V2EX、小红书“打工族月底报销”、企业行政群；钩子：免费查重汇总 20 张发票，按公司专属 Excel 模板填充收费；转化：¥9.9/月 或买断。"
+    "acquisition": "渠道：V2EX、小红书“打工族月底报销”、企业行政群；钩子：免费查重汇总 20 张发票，按公司专属 Excel 模板填充收费；转化：¥9.9/月 或买断。",
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "电子发票按模板自动填报销单 Skill",
+    "customScope": "费控厂商（合思/分贝通等）已覆盖，单点工具无高客单价空间"
   },
   {
     "id": "L-01",
@@ -956,7 +1111,12 @@ const DATA = [
         "url": "https://wangpu.agecms.com/insights/veg-ledger-trial"
       }
     ],
-    "acquisition": "渠道：凌晨 3–5 点直接扫本地 1 个二级蔬菜/粮油批发市场，找微信抄单的老板娘；钩子：现场免费试跑 3 天，帮她把 10 张手写单转成打印分拣单（不改厨师习惯）；转化：¥299/月 或 ¥1,980/年，靠同市场熟人裂变。"
+    "acquisition": "渠道：凌晨 3–5 点直接扫本地 1 个二级蔬菜/粮油批发市场，找微信抄单的老板娘；钩子：现场免费试跑 3 天，帮她把 10 张手写单转成打印分拣单（不改厨师习惯）；转化：¥299/月 或 ¥1,980/年，靠同市场熟人裂变。",
+    "track": "传统实业无纸化",
+    "customScore": 5,
+    "ticketRange": "¥1.5万–5万/家",
+    "entrySkill": "生鲜俗称映射与手写/方言报单解析 Skill（含扣筐规则）",
+    "customScope": "按档口 SKU 别名库、老客户专价表、赊账周期定制微信收单小程序与打印小票/对账单模板，支持老板手机查毛利"
   },
   {
     "id": "L-02",
@@ -987,7 +1147,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1116728447_121123899"
       }
     ],
-    "acquisition": "渠道：再生资源/废品回收协会微信群、地方财税代办中介（帮回收站办反向开票）、抖音“废品站反向开票”；钩子：免费提供 1 份“五流台账合规自查表”+ 拍 3 张磅单体验；转化：¥1,980–¥4,980/年。"
+    "acquisition": "渠道：再生资源/废品回收协会微信群、地方财税代办中介（帮回收站办反向开票）、抖音“废品站反向开票”；钩子：免费提供 1 份“五流台账合规自查表”+ 拍 3 张磅单体验；转化：¥1,980–¥4,980/年。",
+    "track": "传统实业无纸化",
+    "customScore": 5,
+    "ticketRange": "¥2万–6万/站",
+    "entrySkill": "废旧回收磅单与“反向开票”五流资料交叉核验 Skill",
+    "customScope": "对接站点地磅读数与身份证扫描、定制税务五流归档目录与异常磅差审批、多站点老板汇总看板"
   },
   {
     "id": "L-03",
@@ -1014,7 +1179,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1113558706_122966988"
       }
     ],
-    "acquisition": "渠道：各地业委会交流群、小红书/抖音“业委会避坑/追讨公共收益”、物业律师转介绍；钩子：免费生成一份“本小区季度公共收益合规公示海报”；转化：按小区年费 ¥399–¥999。"
+    "acquisition": "渠道：各地业委会交流群、小红书/抖音“业委会避坑/追讨公共收益”、物业律师转介绍；钩子：免费生成一份“本小区季度公共收益合规公示海报”；转化：按小区年费 ¥399–¥999。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥8k–2.5万/小区",
+    "entrySkill": "业委会群聊归档、收支公示海报与法定倒计时 Skill",
+    "customScope": "按本地物业条例与小区公共收益科目定制档案库、线上投票留痕与换届交接包"
   },
   {
     "id": "L-04",
@@ -1045,7 +1215,12 @@ const DATA = [
         "url": "https://segmentfault.com/a/1190000048138164"
       }
     ],
-    "acquisition": "渠道：小红书/抖音“装修避坑”精准截流、公装设计师与小工长微信群；钩子：C 端免费审 1 份报价单标 3 个大坑引流，B 端卖工长“口述出透明报价单”工具；转化：C 端 ¥19.9/次，B 端 ¥199/年。"
+    "acquisition": "渠道：小红书/抖音“装修避坑”精准截流、公装设计师与小工长微信群；钩子：C 端免费审 1 份报价单标 3 个大坑引流，B 端卖工长“口述出透明报价单”工具；转化：C 端 ¥19.9/次，B 端 ¥199/年。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1万–3.5万/装企",
+    "entrySkill": "装修量房报价计算与增项“不含项红线”审校 Skill",
+    "customScope": "结合装企自有材料单价表/工艺标准，定制量房→报价→施工变更签证→分期收款透明协同流"
   },
   {
     "id": "L-05",
@@ -1068,7 +1243,12 @@ const DATA = [
         "url": "https://www.caldera.com/zh/solutions/primecenter-software/large-printshops/"
       }
     ],
-    "acquisition": "渠道：直接扫大学城/写字楼周边图文快印店，或在百度地图搜本地快印店电话/微信；钩子：强调“不用买几万块印前软件，微信文件拖进去 5 秒查出血+报价”；转化：单机买断 ¥199–¥399 或月卡。"
+    "acquisition": "渠道：直接扫大学城/写字楼周边图文快印店，或在百度地图搜本地快印店电话/微信；钩子：强调“不用买几万块印前软件，微信文件拖进去 5 秒查出血+报价”；转化：单机买断 ¥199–¥399 或月卡。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1万–3万/店",
+    "entrySkill": "图文快印 PDF 印前预检、拼版省纸与报价单生成 Skill",
+    "customScope": "接入快印店纸张克重/覆膜/装订阶梯价表，定制微信自助接单→排产→送货对账闭环"
   },
   {
     "id": "L-06",
@@ -1095,7 +1275,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1104471477_123058334"
       }
     ],
-    "acquisition": "渠道：本地汽修厂老板群、抖音“汽修店获客/防客户跑单”、汽配城商家联合推广；钩子：现场让师傅戴油污手套语音开 1 单看车主白话确认页效果；转化：¥99/月/店。"
+    "acquisition": "渠道：本地汽修厂老板群、抖音“汽修店获客/防客户跑单”、汽配城商家联合推广；钩子：现场让师傅戴油污手套语音开 1 单看车主白话确认页效果；转化：¥99/月/店。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1万–3万/店",
+    "entrySkill": "汽修口述故障转维修工单与车主白话确认单 Skill",
+    "customScope": "按门店工时费率、常用配件库、旧件留存与质保条款定制微信接车/施工/回访全流程与老客保养提醒"
   },
   {
     "id": "L-07",
@@ -1122,7 +1307,12 @@ const DATA = [
         "url": "https://guangtao.taobao.com/topic-137030377"
       }
     ],
-    "acquisition": "渠道：产业带地推（汕头、东莞、广州海珠、杭州四季青周边小制衣厂）、抖音制衣老板娘圈；钩子：不买硬件扫码枪，免费帮拍一叠旧手写菲票算清返工重号；转化：¥699–¥1,299/年/厂。"
+    "acquisition": "渠道：产业带地推（汕头、东莞、广州海珠、杭州四季青周边小制衣厂）、抖音制衣老板娘圈；钩子：不买硬件扫码枪，免费帮拍一叠旧手写菲票算清返工重号；转化：¥699–¥1,299/年/厂。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1.5万–4万/厂",
+    "entrySkill": "小制衣厂手写菲票OCR校验、重号查漏与计件汇总 Skill",
+    "customScope": "定制各款工序工价表、返工扣款规则、班组长扫码审核与月底发薪条微信查询端"
   },
   {
     "id": "L-08",
@@ -1149,7 +1339,12 @@ const DATA = [
         "url": "https://m.bjnews.com.cn/detail/1709105774169498.html"
       }
     ],
-    "acquisition": "渠道：小红书/豆瓣民宿房东群、当地民宿协会、保洁阿姨领队合作；钩子：免费试用 1 套房源“退房拍照标准对比清单”；转化：按房源 ¥19/间/月。"
+    "acquisition": "渠道：小红书/豆瓣民宿房东群、当地民宿协会、保洁阿姨领队合作；钩子：免费试用 1 套房源“退房拍照标准对比清单”；转化：按房源 ¥19/间/月。",
+    "track": "传统实业无纸化",
+    "customScore": 3,
+    "ticketRange": "¥8k–2万/房东",
+    "entrySkill": "民宿退房拍照验收标准比对与保洁派单 Skill",
+    "customScope": "按房型样板图、损坏赔付价目表定制多房源排班、保洁计件与耗品补货闭环"
   },
   {
     "id": "L-09",
@@ -1176,7 +1371,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1082682036_121948396"
       }
     ],
-    "acquisition": "渠道：本地美容院/私教工作室老板社群、美团/抖音到店运营服务商转介绍；钩子：用“防职业闭店信任危机+小额透明合约提升成交率”切入，免费出 1 套合约模板；转化：¥299–¥599/年/店。"
+    "acquisition": "渠道：本地美容院/私教工作室老板社群、美团/抖音到店运营服务商转介绍；钩子：用“防职业闭店信任危机+小额透明合约提升成交率”切入，免费出 1 套合约模板；转化：¥299–¥599/年/店。",
+    "track": "传统实业无纸化",
+    "customScore": 3,
+    "ticketRange": "¥6k–2万/店",
+    "entrySkill": "美业/健身短周期透明合约与核销留痕生成 Skill",
+    "customScope": "按门店套餐与退费公式定制电子签约、次卡核销微信推送与客诉取证归档"
   },
   {
     "id": "L-10",
@@ -1199,7 +1399,12 @@ const DATA = [
         "url": "https://m.sohu.com/a/1118845237_122704557"
       }
     ],
-    "acquisition": "渠道：宠物医院院长交流群、兽医专业公众号/小红书、宠粮/疫苗代理商渠道合作；钩子：免费把 3 段诊间录音转成结构化病历+温情护理卡给院长看；转化：¥99–¥199/月/诊所。"
+    "acquisition": "渠道：宠物医院院长交流群、兽医专业公众号/小红书、宠粮/疫苗代理商渠道合作；钩子：免费把 3 段诊间录音转成结构化病历+温情护理卡给院长看；转化：¥99–¥199/月/诊所。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1万–3万/院",
+    "entrySkill": "宠物问诊口述转 SOAP 病历与宠主护理卡 Skill",
+    "customScope": "按医院药品库存、疫苗驱虫方案定制挂号→病历→处方→术后回访微信服务闭环"
   },
   {
     "id": "U-01",
@@ -1226,7 +1431,12 @@ const DATA = [
         "url": "https://bbs.csdn.net/weixin_42548708/article/details/100374800"
       }
     ],
-    "acquisition": "渠道：专利代理师微信群、知乎“专利审查/交底书”、IPRdaily 社群、代理机构流程主管 LinkedIn/脉脉；钩子：发“AI 代写交底书 10 大假大空特征自查表”+ 免费验货 1 份；转化：代理师个人月卡 ¥49 或所级年框 ¥1,980+。"
+    "acquisition": "渠道：专利代理师微信群、知乎“专利审查/交底书”、IPRdaily 社群、代理机构流程主管 LinkedIn/脉脉；钩子：发“AI 代写交底书 10 大假大空特征自查表”+ 免费验货 1 份；转化：代理师个人月卡 ¥49 或所级年框 ¥1,980+。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "专利交底书“防AI废话”追问清单 Skill",
+    "customScope": "单独做检查器偏轻；需绑定专利所案件受理→撰写→OA 答复→期限管理全流程才可收定制费"
   },
   {
     "id": "U-02",
@@ -1253,7 +1463,12 @@ const DATA = [
         "url": "https://www.yun88.com/news/12864.html"
       }
     ],
-    "acquisition": "渠道：会计师事务所项目经理群、CPA 备考/审计实务小红书、闲鱼先接离线底稿整理外包；钩子：强主打“100% 离线不出所，防客户资料上云违规”，提供脱敏函证样例实测；转化：按年审季打包 ¥1,980–¥5,980/所。"
+    "acquisition": "渠道：会计师事务所项目经理群、CPA 备考/审计实务小红书、闲鱼先接离线底稿整理外包；钩子：强主打“100% 离线不出所，防客户资料上云违规”，提供脱敏函证样例实测；转化：按年审季打包 ¥1,980–¥5,980/所。",
+    "track": "白领B端深工作流",
+    "customScore": 5,
+    "ticketRange": "¥3万–8万/所",
+    "entrySkill": "审计“不出所”本地函证核对与底稿索引归档 Skill",
+    "customScope": "全本地私有部署，对接事务所底稿命名规范与质量复核流（发函→跟催→回函核对→替代测试记录）"
   },
   {
     "id": "U-03",
@@ -1276,7 +1491,12 @@ const DATA = [
         "url": "https://erp.91miaoshou.com/blog/tag_55.html"
       }
     ],
-    "acquisition": "渠道：Temu/TikTok 卖家微信群、小红书“欧代/Triman 标签”、货代与贴标工厂转介绍；钩子：免费帮 1 个 SKU 检查欧盟/法国合规标签缺失项并出可打印样稿；转化：按 SKU 或月卡 ¥49–¥149。"
+    "acquisition": "渠道：Temu/TikTok 卖家微信群、小红书“欧代/Triman 标签”、货代与贴标工厂转介绍；钩子：免费帮 1 个 SKU 检查欧盟/法国合规标签缺失项并出可打印样稿；转化：按 SKU 或月卡 ¥49–¥149。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "跨境合规包装标签核查与生成 Skill",
+    "customScope": "易被 ERP/跨境合规平台内置；更适合作为代办合规打包服务工具"
   },
   {
     "id": "U-04",
@@ -1303,7 +1523,12 @@ const DATA = [
         "url": "https://www.dkcnas.cn/cnas-accreditation-full-guide.html"
       }
     ],
-    "acquisition": "渠道：食品/环境/建工检测机构质量负责人群、小红书/知乎“CMA/CNAS 评审迎检”、认可咨询顾问合作分成；钩子：提供“RB/T 214 常见不符合项自查包”+ 免费预审 1 份草稿报告；转化：机构年费 ¥2,980–¥9,800。"
+    "acquisition": "渠道：食品/环境/建工检测机构质量负责人群、小红书/知乎“CMA/CNAS 评审迎检”、认可咨询顾问合作分成；钩子：提供“RB/T 214 常见不符合项自查包”+ 免费预审 1 份草稿报告；转化：机构年费 ¥2,980–¥9,800。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "CMA/CNAS 报告公式复算与自查 Skill",
+    "customScope": "用户明确指出单点复核工具定制性弱、客户不愿单独付费；应嵌进实验室 LIMS 定制或陪检咨询"
   },
   {
     "id": "U-05",
@@ -1326,7 +1551,12 @@ const DATA = [
         "url": "https://www.ycnxy.com/index.php?m=content&c=index&a=show&catid=260&id=732"
       }
     ],
-    "acquisition": "渠道：本地学校后勤/团餐公司群、食材配送商渠道合作、抖音“食堂食安台账”；钩子：帮食堂阿姨现场拍 5 张票证自动导出整套检查表格；转化：按食堂点位 ¥599–¥1,299/年。"
+    "acquisition": "渠道：本地学校后勤/团餐公司群、食材配送商渠道合作、抖音“食堂食安台账”；钩子：帮食堂阿姨现场拍 5 张票证自动导出整套检查表格；转化：按食堂点位 ¥599–¥1,299/年。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1.5万–4万/食堂",
+    "entrySkill": "食堂索证索票与“五专”留样拍照建账迎检 Skill",
+    "customScope": "按教育局/市监局本地模板定制多校区集中台账、供应商证照到期熔断拦截与留样时间追溯"
   },
   {
     "id": "U-06",
@@ -1353,7 +1583,12 @@ const DATA = [
         "url": "https://www.csdn.net/detail/webblog_12958483/70490"
       }
     ],
-    "acquisition": "渠道：硬件创业社群、深圳/苏州 CNC 机械工程师群、淘宝/1688 机加工店客服沟通；钩子：发“因图纸模型版本不一致导致的报废案例”，免费对比 1 套发外协资料包；转化：按次 ¥19.9 或团队月卡 ¥199。"
+    "acquisition": "渠道：硬件创业社群、深圳/苏州 CNC 机械工程师群、淘宝/1688 机加工店客服沟通；钩子：发“因图纸模型版本不一致导致的报废案例”，免费对比 1 套发外协资料包；转化：按次 ¥19.9 或团队月卡 ¥199。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥2万–6万/厂",
+    "entrySkill": "CNC/钣金 2D 图纸修订号+邮件要求+报价冲突核对 Skill",
+    "customScope": "围绕打样 RFQ 全流程定制客户图档库、供应商分级比价、工艺评审流与工程变更追溯"
   },
   {
     "id": "U-07",
@@ -1380,7 +1615,12 @@ const DATA = [
         "url": "https://juejin.cn/post/7703904286589075491"
       }
     ],
-    "acquisition": "渠道：本地物业经理、写字楼商户群、消防器材维保公司合作（买灭火器送台账工具引流）；钩子：免费导出一份“带整改前后对比图的迎检标准 PDF”；转化：单店 ¥99–¥199/年。"
+    "acquisition": "渠道：本地物业经理、写字楼商户群、消防器材维保公司合作（买灭火器送台账工具引流）；钩子：免费导出一份“带整改前后对比图的迎检标准 PDF”；转化：单店 ¥99–¥199/年。",
+    "track": "传统实业无纸化",
+    "customScore": 4,
+    "ticketRange": "¥1万–3万/物业",
+    "entrySkill": "小店/园区消防器材拍照巡检与整改闭环 PDF 台账 Skill",
+    "customScope": "按消防网格与门店分布定制扫码点检路径、隐患工单派发→复检销项→应急迎检总台账"
   },
   {
     "id": "U-08",
@@ -1407,7 +1647,12 @@ const DATA = [
         "url": "https://www.koukoutu.com/copyrightcheck"
       }
     ],
-    "acquisition": "渠道：电商美工微信群、小红书“字体侵权赔钱”、设计工作室与 TP 代运营合作；钩子：免费批量测 5 张主图出四层风险报告+平替免费字体清单；转化：月卡 ¥39–¥99 或工作室年费。"
+    "acquisition": "渠道：电商美工微信群、小红书“字体侵权赔钱”、设计工作室与 TP 代运营合作；钩子：免费批量测 5 张主图出四层风险报告+平替免费字体清单；转化：月卡 ¥39–¥99 或工作室年费。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "广告物料字体/商标/违禁词初筛 Skill",
+    "customScope": "单点排雷客单低且存在免责风险，适合作为设计团队内部插件"
   },
   {
     "id": "U-09",
@@ -1434,7 +1679,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1104044280_122389575"
       }
     ],
-    "acquisition": "渠道：抖音/小红书“交通事故理赔”评论区截流、专做人损的律师助理合作、医院病案室周边渠道；钩子：免费帮分类核对 10 张医疗票据；转化：按案次 ¥29.9–¥99，或导流给合作律所收佣金。"
+    "acquisition": "渠道：抖音/小红书“交通事故理赔”评论区截流、专做人损的律师助理合作、医院病案室周边渠道；钩子：免费帮分类核对 10 张医疗票据；转化：按案次 ¥29.9–¥99，或导流给合作律所收佣金。",
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "伤残/交通事故票据分类汇总 Skill",
+    "customScope": "单次低频、C 端付费分散；只有卖给律所/人伤代理机构做案件全流程管理才成立"
   },
   {
     "id": "U-10",
@@ -1461,7 +1711,12 @@ const DATA = [
         "url": "https://youjia.baidu.com/view/articleDetail/10059000324177489965?sa=hao123"
       }
     ],
-    "acquisition": "渠道：物流园地推、货车司机/车队老板微信群、挂靠公司/油卡代理商合作；钩子：免费核对 1 台车上月油卡+ETC+运单找异常油耗；转化：按车数 ¥15–¥30/车/月。"
+    "acquisition": "渠道：物流园地推、货车司机/车队老板微信群、挂靠公司/油卡代理商合作；钩子：免费核对 1 台车上月油卡+ETC+运单找异常油耗；转化：按车数 ¥15–¥30/车/月。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥1.5万–4万/车队",
+    "entrySkill": "车队油卡/ETC/纸质路桥票与运单油耗异常核对 Skill",
+    "customScope": "对接司机报销小程序、运单调度与车队卡台账，定制异常审批、司机绩效奖惩与月底结算流"
   },
   {
     "id": "U-11",
@@ -1484,7 +1739,12 @@ const DATA = [
         "url": "https://www.163.com/dy/article/LCPTU2SR05149T3G.html"
       }
     ],
-    "acquisition": "渠道：社工/网格员小红书与贴吧、承接街道数字治理的小型软件集成商合作；钩子：拿社区真实 3 张不同模板表格现场演示“口述 1 次同时填好 3 张表”；转化：走街道/社区采购小额包或个人轻付费。"
+    "acquisition": "渠道：社工/网格员小红书与贴吧、承接街道数字治理的小型软件集成商合作；钩子：拿社区真实 3 张不同模板表格现场演示“口述 1 次同时填好 3 张表”；转化：走街道/社区采购小额包或个人轻付费。",
+    "track": "白领B端深工作流",
+    "customScore": 4,
+    "ticketRange": "¥2万–8万/街道",
+    "entrySkill": "网格员一次走访口述映射填报多份本地报表 Skill",
+    "customScope": "按街道/社区几十套异构台账定制字段词典、重点人群跟进工单闭环与政务内网部署"
   },
   {
     "id": "U-12",
@@ -1511,7 +1771,12 @@ const DATA = [
         "url": "https://www.sohu.com/a/1090668525_122512982"
       }
     ],
-    "acquisition": "渠道：农资批发商/乡镇经销商大会、快手/抖音“农资店老板”圈；钩子：让老板拍 1 页最潦草的纸质赊销本，10 秒变微信清晰对账图；转化：¥199–¥399/年/店（旺季前推销极易成交）。"
+    "acquisition": "渠道：农资批发商/乡镇经销商大会、快手/抖音“农资店老板”圈；钩子：让老板拍 1 页最潦草的纸质赊销本，10 秒变微信清晰对账图；转化：¥199–¥399/年/店（旺季前推销极易成交）。",
+    "track": "传统实业无纸化",
+    "customScore": 3,
+    "ticketRange": "¥6k–2万/店",
+    "entrySkill": "农资店手写赊销本识别与农户对账图生成 Skill",
+    "customScope": "按村组人名重名库、季节性赊销规则与农药追溯码定制进销存与年底清欠提醒流"
   },
   {
     "id": "D-01",
@@ -1538,7 +1803,12 @@ const DATA = [
         "label": "居家养老 (留痕6要素)",
         "url": "https://www.jjyl1.com/Home/News/show-37338"
       }
-    ]
+    ],
+    "track": "传统实业无纸化",
+    "customScore": 5,
+    "ticketRange": "¥2万–8万/院",
+    "entrySkill": "长护险交接班口述拆解 6 要素合规留痕 Skill",
+    "customScope": "按各地医保局抽查表头定制护理员语音小程序、异常事件督办升级、排班工时与医保结算报送流"
   },
   {
     "id": "D-02",
@@ -1565,7 +1835,12 @@ const DATA = [
         "label": "达斯特 (小微填报焦虑)",
         "url": "https://dustertech.com/news/12706.html"
       }
-    ]
+    ],
+    "track": "传统实业无纸化",
+    "customScore": 5,
+    "ticketRange": "¥1.5万–5万/厂",
+    "entrySkill": "小微产废出库本+危废联单核对与排污年报封装 Skill",
+    "customScope": "按企业工艺产废清单与省市排污平台格式定制月度预警、第三方处置商合同对齐与陪检托管服务"
   },
   {
     "id": "D-03",
@@ -1592,7 +1867,12 @@ const DATA = [
         "label": "大冷总管 (责任界定)",
         "url": "https://www.dalengzongguan.com/blogs/cross-border-cold-chain-temp-fluctuation"
       }
-    ]
+    ],
+    "track": "传统实业无纸化",
+    "customScore": 5,
+    "ticketRange": "¥2万–6万/车队",
+    "entrySkill": "冷链温控曲线+装卸照+签收单断链证据链归档 Skill",
+    "customScope": "对接冷链温度记录仪/IoT 告警、司机装卸打卡小程序、门店异常拒收赔付定责协同流"
   },
   {
     "id": "D-04",
@@ -1619,7 +1899,12 @@ const DATA = [
         "label": "网易 (合规使用提醒)",
         "url": "https://www.163.com/dy/article/LETHCNCT0556Q3W6.html"
       }
-    ]
+    ],
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "中医处方反畏预审与煎服白话卡 Skill",
+    "customScope": "单点卡片偏轻，需集成进小中医馆抓药库存、复诊随访与熬药配送全流程才具定制价值"
   },
   {
     "id": "D-05",
@@ -1646,7 +1931,12 @@ const DATA = [
         "label": "Radnova (方案沟通痛点)",
         "url": "https://www.radnova.com/case/bl4vo3ob/"
       }
-    ]
+    ],
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "口腔术后随访护理卡与话术 Skill",
+    "customScope": "单点话术易被企微 SCRM 替代，仅适合做诊所全生命周期私域方案的附带模块"
   },
   {
     "id": "D-06",
@@ -1673,7 +1963,12 @@ const DATA = [
         "label": "汽车之家 (学时无效痛点)",
         "url": "https://www.autohome.com.cn/ask/26329296.html"
       }
-    ]
+    ],
+    "track": "单点轻工具（参考）",
+    "customScore": 1,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "驾校学时表格排查与催办话术 Skill",
+    "customScope": "单一 Excel 查表太轻，客户通常不愿单独买定制服务"
   },
   {
     "id": "D-07",
@@ -1700,6 +1995,419 @@ const DATA = [
         "label": "好播复盘 (违禁词与复盘)",
         "url": "https://www.haoboai.cn/learn"
       }
+    ],
+    "track": "单点轻工具（参考）",
+    "customScore": 2,
+    "ticketRange": "不主推（单点工具）",
+    "entrySkill": "直播间脚本/弹幕违禁词复盘 Skill",
+    "customScope": "通用违禁词工具泛滥，缺乏深流程壁垒"
+  },
+  {
+    "id": "S-01",
+    "title": "生猪/畜禽屠宰场「入场—检疫—过磅—出肉」全链路无纸化台账与追溯流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "畜禽屠宰/肉品加工",
+    "role": "屠宰场厂长、驻场检疫配合员、过磅结算财务",
+    "painPoint": "2026年12月多地集中曝光病死猪流入屠宰场事件后，监管强查入场查验、耳标、宰前检疫、异常拒收、“两证两章”与连续进销台账。中小定点屠宰场信息化普遍落后，各环节靠手工填纸质工单和磅单，出事或抽检时台账断档、极难自证。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大型肉企动辄投入百万级 ERP+溯源硬件，中小屠宰场买不起且大龄工人不会操作复杂电脑界面；市场上极缺“不改工人写纸/拍照习惯、先做台账电子化再按场子定制流转”的轻量方案。",
+    "aiSolution": "保留入场、检疫、过磅各工位纸质/语音习惯 → 拍工单/耳标/检疫证 → AI 自动串联单批次生猪“进场头数—检疫结果—出肉重量—出厂证号”，标出断档或异常连续签发，生成可随时迎检与对账的电子台账。",
+    "entrySkill": "屠宰场工单拍照识别、耳标/检疫证一致性校验与连续追溯台账 Skill（带异常预警）",
+    "customScope": "接单后定制：本场工单表头与出肉率结算公式、驻场兽医微信签字节点、地磅读数/闸机摄像头对接、地方监管平台数据上报适配及本地内网部署。",
+    "customScore": 5,
+    "ticketRange": "¥3万–12万/场",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 工位小程序/私有部署",
+    "acquisition": "渠道：各省畜牧兽医/定点屠宰协会群、县级农牧监管培训会、地磅与冷库设备商转介绍；钩子：拿屠宰场近3天纸质检疫/过磅单，免费跑出一份“查验连续性风险体检+电子化演示样表”；转化：先按单工位轻量电子化试点（¥5k–1万），跑通后签全场定制部署与年度维护。",
+    "sources": [
+      {
+        "label": "搜狐·华资观点：屠宰查验记录重于口头不知情（2026-12）",
+        "url": "https://www.sohu.com/a/1116281061_121726420"
+      },
+      {
+        "label": "网易·秦安屠宰病猪提级调查（2026-12）",
+        "url": "https://m.163.com/dy/article/LET3J73B05526B7P.html"
+      },
+      {
+        "label": "新浪·两证两章核查要点（2026-12）",
+        "url": "https://www.sina.cn/news/detail/5376763962329827.html"
+      }
+    ]
+  },
+  {
+    "id": "S-02",
+    "title": "中小养殖场「兽药采购—免疫—休药期—出栏检疫」合规档案与预警流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "畜禽/水产养殖",
+    "role": "养殖场场主、饲养员、驻场兽医",
+    "painPoint": "县镇农业部门常态化专项核查兽药采购记录、用药登记及休药期执行情况，很多养殖场硬件达标，却在海关评审或抽查时栽在用药、消杀、疫病监测和流向台账缺漏、填写不规范上。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大集团（如头部农牧企业）自建昂贵牧场系统，中小规模养殖场仍靠纸本记录，工人文化程度有限，极易漏记休药期导致出栏受阻或被罚。",
+    "aiSolution": "饲养员拍药瓶/手写记录或口述“哪栋舍用了什么药” → 自动登记药品批号、对象与用量 → 自动计算休药期解锁日期并在出栏申请前强制核验预警，一键导出迎检档案包。",
+    "entrySkill": "养殖场用药/消杀语音拍照建账与休药期冲突预警 Skill",
+    "customScope": "接单后定制：栋舍/栏位/批次编码体系、当地畜牧局直补与免疫申报表格式、饲料兽药库存成本联动、多场区老板手机监管看板。",
+    "customScore": 5,
+    "ticketRange": "¥1.5万–5万/场",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 微信小程序",
+    "acquisition": "渠道：兽药/饲料经销商渠道绑定、乡镇畜牧站合规培训、养殖合作社微信群；钩子：拍场里一页旧用药本，免费生成一份规范电子台账+休药期漏填清单；转化：先做单场年度台账合规托管，再转定制部署卖给合作社/饲料厂批量赋能下游。",
+    "sources": [
+      {
+        "label": "桃源县政府·养殖用药安全与休药期专项检查（2026-12）",
+        "url": "https://www.taoyuan.gov.cn/zwdt/xzdt/content_78232473"
+      },
+      {
+        "label": "搜狐·养殖场疫病监测/消杀/流向台账评审痛点（2026-11）",
+        "url": "https://www.sohu.com/a/1108384315_123028997"
+      }
+    ]
+  },
+  {
+    "id": "S-03",
+    "title": "酒店/民宿布草洗涤厂「收脏—分拣—出洁—破损赔付—月结对账」全流程闭环",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "布草洗涤/酒店供应链",
+    "role": "洗涤厂厂长、送货司机、酒店客房部主管、财务",
+    "painPoint": "布草品类杂、周转快，目前大量中小水洗厂和民宿仍靠淘宝热卖的二联/三联复写纸质交接单记账，凌晨手写漏记两床毛巾就扯皮赔款，月底手工台账常对不上数。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "RFID 芯片布草方案改造硬件成本极高，中小洗涤厂根本回不了本；通用进销存又管不了“返洗、破损、串货、客户不同单价、欠件滚存”。",
+    "aiSolution": "保留司机收送手写单或快速勾选习惯 → 拍照/录入自动按酒店、品类归集收脏/出洁/返洗/破损 → 实时计算每家酒店未归还欠件与破损扣款 → 月底自动生成双方确认对账单。",
+    "entrySkill": "布草交接三联单拍照解析、欠件滚存核算与月结对账 Skill",
+    "customScope": "接单后定制：各酒店合同阶梯洗价与丢失赔付规则、司机送货路线与计件提成、蓝牙便携小票打印、客户微信确认签收门户与财务开票对接。",
+    "customScore": 5,
+    "ticketRange": "¥1.5万–6万/厂",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 司机/酒店微信端",
+    "acquisition": "渠道：洗涤设备与洗涤化料供应商转介绍、各地洗染行业协会、酒店民宿房东群；钩子：免费把该厂近一周手写三联单整理成电子对账单，直接帮老板找出漏收或算错的欠件；转化：按服务酒店数量收费或买断定制版。",
+    "sources": [
+      {
+        "label": "傲蓝软件·酒店布草手工台账对不上数痛点（2026-12）",
+        "url": "https://www.aolan.net/bucaoxidi/a5046.html"
+      },
+      {
+        "label": "淘宝·精品民宿仍在手写三联布草交接单（2026-11）",
+        "url": "https://guangtao.taobao.com/topic-197070197.html"
+      }
+    ]
+  },
+  {
+    "id": "S-04",
+    "title": "混凝土搅拌站「调度—过磅—司机签收—退灰泵送—工地月结」无纸化对账流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "建材/混凝土搅拌站",
+    "role": "搅拌站调度、地磅员、罐车司机、对账财务",
+    "painPoint": "传统搅拌站常出现调度不知工地进度、物料损耗失控、过磅漏洞与签收单散落导致月底财务对账崩溃，供料方量、工地签收方量、退灰量与泵送费扯皮不断。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "重型商砼 ERP 实施周期长、价格高且一线司机不愿学复杂 App，大量县城中小站仍停留在纸质签收单+月底拼 Excel 阶段。",
+    "aiSolution": "司机每车拍照上传工地签字签收单 → AI 自动关联车次/配合比/供料与签收差异/退灰记录 → 异常磅差与超时压车自动标红 → 月底按工地一键出含退灰/泵送明细的结算单。",
+    "entrySkill": "商砼纸质签收单识别、供签差异核对与工地月结明细生成 Skill",
+    "customScope": "接单后定制：本站配合比与阶梯运距价格公式、地磅软件导出对接、司机趟数工资自动核算、工地甲方在线确认对账链接与回款账期预警。",
+    "customScore": 5,
+    "ticketRange": "¥3万–10万/站",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 司机端小程序/内网部署",
+    "acquisition": "渠道：区域砂石/水泥/外加剂业务员、地磅维修商、搅拌站老板老乡圈；钩子：拿某个扯皮工地一个月纸质签收单免费对一次账，找出方量差异和漏算泵送费；转化：单工地试跑后签全站定制与年度运维。",
+    "sources": [
+      {
+        "label": "搭贝·混凝土搅拌站签收单电子化与月结案例（2026-09）",
+        "url": "https://www.dabeicloud.com/api/thinktank/1560/view"
+      },
+      {
+        "label": "CSDN·传统搅拌站调度与对账痛点（2026-05）",
+        "url": "https://blog.csdn.net/2408_89741967/article/details/161507935"
+      },
+      {
+        "label": "B站·搅拌站防治过磅作弊减少材料损失",
+        "url": "https://www.bilibili.com/video/BV1ASC3YHEGH/"
+      }
+    ]
+  },
+  {
+    "id": "S-05",
+    "title": "全屋定制/门窗家具厂「三次复尺—非标拆单 BOM—车间返工—安装验收」闭环",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "定制家居/门窗制造",
+    "role": "量尺设计师、拆单员、车间主管、安装师傅",
+    "painPoint": "全屋定制与门窗从量尺→设计→生产→安装每步隔着时间差，误差一路向下传递；老板最怕“车间做错板、仓库发错五金、到场尺寸不对返工、订单成本超支”，且前后端软件割裂、特殊订单占比走高。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大牌定制软件昂贵且对轻高定/外贸特殊工艺适配差，30人级小厂买完 10 万+ ERP 却因组织落地难变成摆设，现场仍靠微信群发图和人工拆单。",
+    "aiSolution": "把量尺记录、业主签字确认图、特殊工艺邮件、BOM 清单与安装反馈照片统一串在同一订单流里 → 在下单生产前自动核查尺寸复尺差异/板材五金漏项 → 返工与增补单自动留痕归因并核算订单真实毛利。",
+    "entrySkill": "定制家居量尺-图纸-BOM 变更核验与返工责任归档 Skill",
+    "customScope": "接单后定制：工厂自有板材/五金编码与工艺扣尺规则、与现有拆单软件导入表对接、安装师傅微信打卡验收与售后补板流、订单成本超支预警。",
+    "customScore": 5,
+    "ticketRange": "¥3万–10万/厂",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 订单协同工作台",
+    "acquisition": "渠道：佛山/东莞/成都/苏州家具产业带老板群、板材五金经销商、拆单员抖音/小红书社群；钩子：拿厂里最近一笔返工亏钱订单免费复盘，产出防错检查模板与 BOM 核验样例；转化：按订单流定制轻协同方案（远低于 12 万 ERP 踩坑成本）。",
+    "sources": [
+      {
+        "label": "网易·定制家具尺寸全错与签字扯皮（2026-10）",
+        "url": "https://www.163.com/dy/article/L9MVF56B0556ODCG.html"
+      },
+      {
+        "label": "网易·定制家居人工拆单 BOM 三大坑（2026-12）",
+        "url": "https://www.163.com/dy/article/LEMI9V0105389D6O.html"
+      },
+      {
+        "label": "搜狐·门窗测量与安装全周期痛点（2026-12）",
+        "url": "https://www.sohu.com/a/1118228837_122846632"
+      },
+      {
+        "label": "CSDN·小企业 12 万买 ERP 失败真相（2026-10）",
+        "url": "https://bbs.csdn.net/weixin_30983353/article/details/100479908"
+      }
+    ]
+  },
+  {
+    "id": "S-06",
+    "title": "电镀/小型污水处理站「药剂点检—设施运行—环评批复一致性」陪检台账流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "传统实业无纸化",
+    "industry": "表面处理/电镀/环保运维",
+    "role": "环保主管、污水站操作工、厂长",
+    "painPoint": "电镀环评审批与执法核查极其严格，不仅查现场排放，还要把“生产台账（产能/镀种/工艺）、环保设施运行记录、药剂投加、危废库记录”全部对照环评批复逐项核对，纸质点检表极易漏填造假被重罚。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "大型园区在线监测只管排放口数值，中小电镀/表面处理厂日常的“台账—工艺—环评批复一致性”全靠环保员或外部顾问手工拼凑。",
+    "aiSolution": "操作工拍照/语音提交每班加药与设备点检 → AI 自动对齐该厂环评批复里的产能上限/镀种/药剂单耗基准 → 异常偏离立即预警，自动封装成可陪检的月度合规台账包。",
+    "entrySkill": "电镀/污水站纸质点检表数字化与环评批复一致性自查 Skill",
+    "customScope": "接单后定制：按本厂环评批复 PDF 与排污许可证提炼专属校验红线、多车间扫码点检路线、第三方运维单位打卡考核与年度陪检代管。",
+    "customScore": 5,
+    "ticketRange": "¥2万–8万/厂",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 点检小程序/私有部署",
+    "acquisition": "渠道：第三方环评/环保管家顾问合作分成、工业电镀园区管委会、废水处理药剂供应商；钩子：上传该厂环评批复关键页+一周点检表，免费出具一次“停产处罚风险排查单”；转化：首单定制搭建 + 按年收环保合规陪检维护费。",
+    "sources": [
+      {
+        "label": "电镀环评批复与生产台账核查清单（2025-12）",
+        "url": "https://www.cjhsbc.com/news/202.html"
+      },
+      {
+        "label": "生态环境部·电镀污染源源强核算技术指南",
+        "url": "https://www.mee.gov.cn/ywgz/fgbz/bz/bzwb/wrfzjszc/201812/W020181206525098430197.pdf"
+      }
+    ]
+  },
+  {
+    "id": "S-07",
+    "title": "中小国际货代「报价—订舱—杂费挂账—分公司轧差—应收催收」单票利润闭环",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "国际货代/跨境物流",
+    "role": "货代操作员、海外分公司、财务总监、老板",
+    "painPoint": "船东/承运商费率格式各异，传统 Excel 记账极易漏收杂费、错付重复付；跨分公司代垫运费、汇率时间差导致月底“内部烂账”扯皮，客户对账确认拖到下月10号直接拖慢回款。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "通用货代 SaaS 难贴合各家复杂的利润留存、代收代付、内部汇率协同与客户账单确认习惯，中小型货代仍靠操作员和财务在微信/邮件里人工拼单票利润。",
+    "aiSolution": "串联“非标运价单/邮件附件→每票费用挂账（防漏收附加费）→跨分公司代垫双向确认→轧差结算单→客户带凭证对账单与逾期催收”全流程，每票实时算清毛利与异常汇差。",
+    "entrySkill": "货代非标运价/账单抽取、单票利润漏项检查与内部轧差对账 Skill",
+    "customScope": "接单后定制：企业自有分公司/海外代理分润与汇率规则、金蝶/用友或现有货代系统数据导入、客户在线确认账单门户、业务员提成按回款联动核算。",
+    "customScore": 5,
+    "ticketRange": "¥3万–12万/司",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 财务协同定制系统",
+    "acquisition": "渠道：深圳/上海/宁波/青岛货代圈、JCtrans 交流群、外贸物流财务总监社群；钩子：拿过去一个月 20 票历史账单与船东水单免费跑一次，直接帮老板揪出漏收杂费和单票亏钱点；转化：按公司业务规则定制实施与私有部署。",
+    "sources": [
+      {
+        "label": "人人都是产品经理·货代跨分公司内部结算烂账实战",
+        "url": "https://www.woshipm.com/share/6311764.html"
+      },
+      {
+        "label": "人人都是产品经理·货代费用管理漏收错付痛点",
+        "url": "https://www.woshipm.com/share/6307676.html"
+      },
+      {
+        "label": "人人都是产品经理·货代应收确认慢拖累回款",
+        "url": "https://www.woshipm.com/share/6308270.html"
+      },
+      {
+        "label": "TradeTech·货代非标费率管理与报价错误",
+        "url": "https://site.tradetech.net/zh-CN/freight-rate-management-for-freight-forwarders/"
+      }
+    ]
+  },
+  {
+    "id": "S-08",
+    "title": "工程总包/分包「形象进度—现场签证—背靠背结算—质保金追索」全周期证据链",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "建筑工程/装饰公装",
+    "role": "项目经理、商务造价员、公司法务、老板",
+    "painPoint": "项目周期长、参与方多，工程增量常因口头指令没补签签证，完工后甲方以部分分项需整改为由拒办结算、扣压工程款与质保金；真正起诉追款时发现合同、进度、签证、聊天记录全散在个人手机里。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "广联达等造价软件重算量计价，OA 只管审批不管“合同条款—现场签证有效性—背靠背付款条件—质保期到期催收”的跨年动态证据链。",
+    "aiSolution": "按项目归集合同关键条款、进度申报、现场增减签证（缺失签字/工程量立即预警）、整改闭环与沟通留痕 → 实时对比分包已付/甲方回款“背靠背”差额 → 竣工与质保到期前自动生成完整追款证据包。",
+    "entrySkill": "工程合同+签证有效性预审与追款证据链打包 Skill",
+    "customScope": "接单后定制：企业自有合同审批红线、施工员微信现场签证快速归档小程序、分包背靠背支付台账、多项目现金流与质保金到期催收看板。",
+    "customScore": 5,
+    "ticketRange": "¥3万–10万/司",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 项目台账工作台",
+    "acquisition": "渠道：建工律师事务所联合转介绍、各地装饰/总包协会、项目经理人脉圈；钩子：挑 1 个卡在结算或尾款的项目，免费做一轮签证漏洞与证据链体检；转化：单项目救火整理收费 ¥5k–1万，顺势切入全公司定制流程部署。",
+    "sources": [
+      {
+        "label": "搜狐·工程款追索签证与对账证据整理实务（2026-12）",
+        "url": "https://www.sohu.com/a/1108621195_122981722"
+      },
+      {
+        "label": "搜狐·工程增量无签证扣压工程款与质保金纠纷（2026-12）",
+        "url": "https://www.sohu.com/a/1109670913_122830768"
+      }
+    ]
+  },
+  {
+    "id": "S-09",
+    "title": "劳务派遣/蓝领外包「多厂考勤—差异化社保—逐项账单—发薪结算」协同流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "人力资源/劳务派遣",
+    "role": "派遣公司驻厂主管、结算专员、财务、用工企业 HR",
+    "painPoint": "用工企业核对派遣费用已从年末粗放对账转向月度逐项核对；一家派遣公司对接几十家工厂，每家工价（小时工/返费/夜班补贴/餐补）、社保公积金缴纳地与考勤表格式全不一样，每月靠人工拼表算薪极易错付漏收。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大牌 HR SaaS 面向白领固定薪资设计，根本适配不了蓝领“跨厂借调、返费阶梯、打卡补录、工伤停工留薪、甲乙方月度逐项对账”的非标规则。",
+    "aiSolution": "导入各厂异构考勤导出表与合同单价/返费规则 → 自动清洗异常工时与离职截点 → 一键同步算出“向甲方收的逐项结算账单”与“给工人发的实发薪资+社保明细”，差异自动标出供驻厂与 HR 双向确认。",
+    "entrySkill": "多厂非标考勤清洗、派遣逐项账单与返费算薪核对 Skill",
+    "customScope": "接单后定制：按不同甲方工厂配置计费/返费/社保公式、工人微信查薪与电子签名确认、离职退保提醒、银行代发盘格式及工伤理赔档案协同。",
+    "customScore": 5,
+    "ticketRange": "¥2万–8万/司",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 结算协同系统/私有部署",
+    "acquisition": "渠道：昆山/苏州/东莞/郑州人力资源产业园、劳务派遣老板群、社保代理同行；钩子：拿该司最麻烦的 1 家工厂上月考勤和账单，免费对比跑出差异与算错风险；转化：按结算人数规模收定制部署费 + 月度/年度维护。",
+    "sources": [
+      {
+        "label": "搜狐·派遣结算从粗放转向月度逐项核对（2026-12）",
+        "url": "https://www.sohu.com/a/1113392677_122830962"
+      },
+      {
+        "label": "灯塔云·劳务派遣出勤/绩效/社保算薪痛点（2025-10）",
+        "url": "https://www.98cms.com/news-164.html"
+      }
+    ]
+  },
+  {
+    "id": "S-10",
+    "title": "连锁餐饮中央厨房「实际用量预测—加工出成损耗—配送实收差异—日结盘点」流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "连锁餐饮/中央厨房",
+    "role": "央厨厂长、采购、门店店长、餐饮财务",
+    "painPoint": "央厨、门店与财务往往“核的不是同一笔账”：门店报货带着怕断货多报的水分，加工损耗没有落到品类和班组，缺斤少两等到月底盘点才发现少了三箱，毛利黑洞严重。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大型连锁供应链系统实施动辄数十万，10–50 家门店的区域中小连锁买不起也不适用，依然靠微信群报货+Excel 汇总。",
+    "aiSolution": "抓取门店 POS 真实消耗与盘点记录 → 自动挤掉报货水分给出建议排产 → 记录央厨各班组投入产出率（出成损耗）与门店实收拍照差异 → 每日/每周向老板推送三方对齐的损耗与毛利清单。",
+    "entrySkill": "央厨-门店报货差异清洗、加工出成损耗分析与日结对账 Skill",
+    "customScope": "接单后定制：菜品 BOM 与标准出成率库、对接门店现有收银/POS 导出、冷链配送签收小程序、供应商浮动菜价审批及月底三方盘点对账闭环。",
+    "customScore": 5,
+    "ticketRange": "¥3万–10万/连锁",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 微信报货/损耗协同端",
+    "acquisition": "渠道：地方餐饮协会、餐饮食材批发供应链联盟、抖音餐饮老板社群；钩子：拿该连锁 1 周的门店报货单+采购单+销售表免费做“虚报水分与损耗黑洞诊断”；转化：先做核心 SKU 试点，再铺全品类定制。",
+    "sources": [
+      {
+        "label": "搜狐·中央厨房/门店/财务核的不是同一笔账（2026-11）",
+        "url": "https://www.sohu.com/a/1108094751_121610719"
+      },
+      {
+        "label": "搜狐·央厨按报货量生产算不准须先盘实际用量（2026-11）",
+        "url": "https://www.sohu.com/a/1105605046_469630"
+      }
+    ]
+  },
+  {
+    "id": "S-11",
+    "title": "产业园/商业物业「非标租赁合同—免租递增—公摊水电核算—留痕催缴法务包」流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "产业园/商业物业运营",
+    "role": "招商运营、财务出纳、物业经理、法务",
+    "painPoint": "商业与产业园租户合同充满非标免租期、递增条款与装修补贴；公摊水电费计算不透明频发拒缴甚至断电纠纷。如今越来越多物业不再靠大喇叭/断电强催，而是需要整理完整合同履约记录、服务台账与书面催缴证据以备法务途径。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大牌商管系统费用高昂，中小园区与写字楼托管方靠人工台账算免租和抄表分摊，漏收递增或一旦打官司拿不出连续催缴留痕。",
+    "aiSolution": "解析全部非标租赁合同关键节点（免租期/递增日/押金/公摊规则）→ 导入抄表与维修工单 → 自动算出透明可核验的水电公摊账单（附依据防争议）→ 对逾期租户自动归集履约服务台账+书面催告记录生成法务证据包。",
+    "entrySkill": "非标租赁合同条款提取、公摊水电核算依据与催缴证据包 Skill",
+    "customScope": "接单后定制：园区专属分摊算法、智能水电表导出/抄表小程序对接、微信账单确认与开票、招商空置预警与续约/退租验房押金扣除全流程。",
+    "customScore": 4,
+    "ticketRange": "¥2万–8万/园区",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 运营结算定制平台",
+    "acquisition": "渠道：地方产业园/孵化器联盟、写字楼二房东/资管社群、物业法律顾问转介绍；钩子：拿 5 份非标租约+上月水电总表免费试跑出“漏收递增排查+透明公摊单样例”；转化：单园区买断定制+年维护。",
+    "sources": [
+      {
+        "label": "腾讯新闻·商办租户公摊电费争议与断电纠纷（2025-12）",
+        "url": "https://news.qq.com/rain/a/20251205A06M4M00"
+      },
+      {
+        "label": "搜狐·物业催缴转向履约记录与书面留痕（2026-11）",
+        "url": "https://timeline.sohu.com/news/AIpP8gWhxm"
+      }
+    ]
+  },
+  {
+    "id": "S-12",
+    "title": "代理记账/财税所「签约接单—催票派单—多渠道收款核对—风险复核—续费交接」流",
+    "market": "国内",
+    "batch": "深度定制场景",
+    "track": "白领B端深工作流",
+    "industry": "财税服务/代理记账",
+    "role": "代账所老板、外勤会计、主管会计、续费客服",
+    "painPoint": "代账行业单价卷、客户多渠道收款混杂（支付宝/微信/银行/平台结算/预付尾款），每月催票、审原始凭证、复核错漏、内部交接账套归属与到期续费极易掉链子，换人离职常导致资料交接混乱与老客流失。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "市面记账软件只解决“做账报税”步骤，解决不了每家代账所自己的“多渠道对账核验+微信催票话术+离职交接留痕+老板级风险复核+高阶财税咨询转化”闭环。",
+    "aiSolution": "串联签约建档、按客户业务模型自动生成每月个性化催票清单、整合多渠道流水与合同发票做异常初审、交接账套缺漏清单与到期续费健康度预警。",
+    "entrySkill": "代账多渠道收款核验、客户个性化催票清单与换人交接审计 Skill",
+    "customScope": "接单后定制：对接代账所现有金蝶/账无忧等导出数据、企微客户群自动提醒与服务月报推送、多级主管复核权限、高价值合规风险线索筛选（帮代账所向上卖顾问单）。",
+    "customScore": 4,
+    "ticketRange": "¥2万–6万/所",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 企微/内部工作流定制",
+    "acquisition": "渠道：全国代理记账行业协会、代账老板抖音/私董会社群、财税顾问转介绍；钩子：拿该所最难管的 10 个混收款客户做一轮月度资料缺口体检+自动生成给老板看的专业风险月报样例；转化：按所里账套数收定制搭建费+年维护。",
+    "sources": [
+      {
+        "label": "方舟企服·代账多渠道收款合同/流水/发票核对复杂（2026-11）",
+        "url": "https://www.fangzhouqitan.cn/knowledge/accounting-fee"
+      },
+      {
+        "label": "岱福·代账机构查人/交接/账套归属痛点清单（2026-12）",
+        "url": "https://www.daifucaigu.com/insight-bookkeeping-agency-selection-checklist.html"
+      }
     ]
   }
 ];
@@ -1720,12 +2428,12 @@ const starred = new Set(Array.isArray(initialStars) ? initialStars : []);
 
 const state = {
   q: "",
+  track: "",
+  customMode: "all",
   market: "",
   gap: "",
-  pattern: "",
   diff: "",
-  minScore: 0,
-  sort: "score",
+  sort: "custom",
   onlyStar: false,
   mode: "cards"
 };
@@ -1735,6 +2443,7 @@ const dRank = { "低": 1, "中": 2, "高": 3 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const gCls = (g) => g === "几乎空白" ? "t-blank" : g === "太贵太重" ? "t-heavy" : "t-glue";
+const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-tool";
 
 function toast(msg) {
   const el = $("toast");
@@ -1746,15 +2455,16 @@ function toast(msg) {
 
 function renderStats() {
   const t = DATA.length;
-  const cn = DATA.filter((x) => x.market === "国内").length;
-  const b = DATA.filter((x) => x.supplyGapType === "几乎空白").length;
-  const h = DATA.filter((x) => x.monetizationScore >= 5).length;
-  const e = DATA.filter((x) => x.monetizationScore >= 4 && x.difficulty === "低").length;
+  const trad = DATA.filter((x) => x.track === "传统实业无纸化").length;
+  const office = DATA.filter((x) => x.track === "白领B端深工作流").length;
+  const tool = DATA.filter((x) => x.track === "单点轻工具（参考）").length;
+  const c5 = DATA.filter((x) => (x.customScore || 0) >= 5).length;
+  const c4 = DATA.filter((x) => (x.customScore || 0) >= 4).length;
   $("stats").innerHTML = `
-    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
-    <div class="stat"><div class="stat-l">几乎空白</div><div class="stat-v" style="color:var(--rose)">${b}</div><div class="stat-s">单点缺口明显</div></div>
-    <div class="stat"><div class="stat-l">5 分高付费</div><div class="stat-v" style="color:var(--amber)">${h}</div><div class="stat-s">怕罚钱 / 怕废标</div></div>
-    <div class="stat"><div class="stat-l">高价值低难度</div><div class="stat-v" style="color:var(--green)">${e}</div><div class="stat-s">变现 ≥4 且易做 MVP</div></div>
+    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">传统实业 ${trad} · 白领B端 ${office}</div></div>
+    <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:#c2410c">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
+    <div class="stat"><div class="stat-l">可定制场景</div><div class="stat-v" style="color:var(--primary)">${c4}</div><div class="stat-s">定制价值 ≥4（可接定制单）</div></div>
+    <div class="stat"><div class="stat-l">单点轻工具（参考）</div><div class="stat-v" style="color:var(--light)">${tool}</div><div class="stat-s">已降级标记，不主推</div></div>
   `;
   $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
   $("btnOnlyStar").classList.toggle("active", state.onlyStar);
@@ -1768,9 +2478,7 @@ function renderChipGroup(elId, label, options, key) {
   }).join("");
   el.querySelectorAll("button.chip").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const k = btn.dataset.key;
-      const v = btn.dataset.val;
-      state[k] = k === "minScore" ? Number(v) : v;
+      state[btn.dataset.key] = btn.dataset.val;
       renderAllFilters();
       renderList();
     });
@@ -1778,6 +2486,20 @@ function renderChipGroup(elId, label, options, key) {
 }
 
 function renderAllFilters() {
+  renderChipGroup("fgTrack", "赛道", [
+    { label: "全部", value: "" },
+    { label: "传统实业无纸化", value: "传统实业无纸化" },
+    { label: "白领B端深工作流", value: "白领B端深工作流" },
+    { label: "单点轻工具（参考）", value: "单点轻工具（参考）" }
+  ], "track");
+
+  renderChipGroup("fgCustom", "定制分", [
+    { label: "全部", value: "all" },
+    { label: "5分（高客单深定制）", value: "5" },
+    { label: "4分及以上（推荐）", value: "4+" },
+    { label: "≤2分（仅参考）", value: "low" }
+  ], "customMode");
+
   renderChipGroup("fgMarket", "市场", [
     { label: "全部", value: "" },
     { label: "国内（主攻）", value: "国内" },
@@ -1791,30 +2513,16 @@ function renderAllFilters() {
     { label: "缝隙搬砖", value: "缝隙搬砖" }
   ], "gap");
 
-  renderChipGroup("fgPattern", "规律", [
-    { label: "全部", value: "" },
-    { label: "输入端脏", value: "输入端脏" },
-    { label: "合规留痕", value: "合规留痕" },
-    { label: "输出端翻译", value: "输出端翻译" },
-    { label: "流程胶水", value: "流程胶水" },
-    { label: "单点创新", value: "单点创新" }
-  ], "pattern");
-
   renderChipGroup("fgDiff", "难度", [
     { label: "全部", value: "" },
-    { label: "低（易做 MVP）", value: "低" },
+    { label: "低", value: "低" },
     { label: "中", value: "中" },
     { label: "高", value: "高" }
   ], "diff");
 
-  renderChipGroup("fgScore", "变现分", [
-    { label: "全部", value: 0 },
-    { label: "5 分（极高）", value: 5 },
-    { label: "4 分及以上", value: 4 }
-  ], "minScore");
-
   renderChipGroup("fgSort", "排序", [
-    { label: "变现优先", value: "score" },
+    { label: "定制价值优先", value: "custom" },
+    { label: "变现分优先", value: "score" },
     { label: "难度低→高", value: "diff" },
     { label: "按编号", value: "id" }
   ], "sort");
@@ -1823,23 +2531,32 @@ function renderAllFilters() {
 function getFiltered() {
   const q = state.q.trim().toLowerCase();
   const list = DATA.filter((x) => {
+    const cs = Number(x.customScore || 0);
     if (state.onlyStar && !starred.has(x.id)) return false;
+    if (state.track && x.track !== state.track) return false;
+    if (state.customMode === "5" && cs < 5) return false;
+    if (state.customMode === "4+" && cs < 4) return false;
+    if (state.customMode === "low" && cs > 2) return false;
     if (state.market && x.market !== state.market) return false;
     if (state.gap && x.supplyGapType !== state.gap) return false;
-    if (state.pattern && x.gapPattern !== state.pattern) return false;
     if (state.diff && x.difficulty !== state.diff) return false;
-    if (x.monetizationScore < state.minScore) return false;
     if (q) {
-      const hay = [x.id, x.title, x.industry, x.role, x.painPoint, x.supplyStatus, x.aiSolution, x.acquisition, x.gapPattern, x.mvpForm, x.batch].join(" ").toLowerCase();
+      const hay = [
+        x.id, x.title, x.track, x.industry, x.role, x.painPoint, x.supplyStatus,
+        x.aiSolution, x.entrySkill, x.customScope, x.ticketRange, x.acquisition,
+        x.gapPattern, x.mvpForm, x.batch
+      ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  if (state.sort === "score") {
-    list.sort((a, b) => b.monetizationScore - a.monetizationScore || dRank[a.difficulty] - dRank[b.difficulty] || a.id.localeCompare(b.id));
+  if (state.sort === "custom") {
+    list.sort((a, b) => (b.customScore || 0) - (a.customScore || 0) || b.monetizationScore - a.monetizationScore || (b.batch === "深度定制场景" ? 1 : 0) - (a.batch === "深度定制场景" ? 1 : 0) || a.id.localeCompare(b.id));
+  } else if (state.sort === "score") {
+    list.sort((a, b) => b.monetizationScore - a.monetizationScore || (b.customScore || 0) - (a.customScore || 0) || dRank[a.difficulty] - dRank[b.difficulty] || a.id.localeCompare(b.id));
   } else if (state.sort === "diff") {
-    list.sort((a, b) => dRank[a.difficulty] - dRank[b.difficulty] || b.monetizationScore - a.monetizationScore || a.id.localeCompare(b.id));
+    list.sort((a, b) => dRank[a.difficulty] - dRank[b.difficulty] || (b.customScore || 0) - (a.customScore || 0) || a.id.localeCompare(b.id));
   } else {
     list.sort((a, b) => a.id.localeCompare(b.id));
   }
@@ -1863,17 +2580,19 @@ function openDrawer(x) {
   $("dId").textContent = `${x.id} · ${x.batch}`;
   $("dTitle").textContent = x.title;
   $("dTags").innerHTML = `
+    <span class="tag ${tCls(x.track)}">${esc(x.track || "未分类")}</span>
     <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
     <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
-    <span class="tag t-pat">${esc(x.gapPattern)}</span>
-    <span class="tag t-form">${esc(x.mvpForm)}</span>
+    <span class="tag t-form">${esc(x.ticketRange || "待评估")}</span>
   `;
   $("dRole").textContent = `${x.industry} · ${x.role}`;
   $("dPain").textContent = x.painPoint;
   $("dSupply").textContent = x.supplyStatus;
   $("dAi").textContent = x.aiSolution;
+  $("dEntry").textContent = x.entrySkill || "待补充";
+  $("dCustom").textContent = x.customScope || "待补充";
   $("dAcq").textContent = x.acquisition || "待补充";
-  $("dMeta").textContent = `变现潜力：${x.monetizationScore} / 5　·　难度：${x.difficulty}　·　推荐形态：${x.mvpForm}`;
+  $("dMeta").textContent = `定制价值：${x.customScore || "-"} / 5　·　参考客单：${x.ticketRange || "-"}　·　变现分：${x.monetizationScore} / 5　·　难度：${x.difficulty}　·　形态：${x.mvpForm}`;
   $("dSrc").innerHTML = x.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(s.label)}</a>`).join("");
   $("dStar").textContent = starred.has(x.id) ? "★ 已收藏（点击取消）" : "☆ 收藏该需求";
   $("backdrop").classList.add("open");
@@ -1899,33 +2618,32 @@ function renderList() {
         </div>
         <h3>${esc(x.title)}</h3>
         <div class="tags">
-          <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
+          <span class="tag ${tCls(x.track)}">${esc(x.track || "未分类")}</span>
           <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
-          <span class="tag t-pat">${esc(x.gapPattern)}</span>
-          <span class="tag t-form">${esc(x.mvpForm)}</span>
+          <span class="tag t-form">${esc(x.ticketRange || "-")}</span>
         </div>
         <p class="cdesc">${esc(x.painPoint)}</p>
-        ${x.acquisition ? `<p style="margin:0;font-size:12px;color:var(--green);background:var(--green-s);padding:5px 8px;border-radius:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"><strong>拓客：</strong>${esc(x.acquisition)}</p>` : ""}
+        ${x.customScope ? `<p class="cbox-custom"><strong>定制：</strong>${esc(x.customScope)}</p>` : ""}
+        ${x.acquisition ? `<p class="cbox-acq"><strong>拓客：</strong>${esc(x.acquisition)}</p>` : ""}
         <div class="cfoot">
-          <span>难度：<strong>${esc(x.difficulty)}</strong></span>
-          <span style="color:#f59e0b;font-weight:600">变现 ${"★".repeat(x.monetizationScore)}<span style="color:#e5e7eb">${"★".repeat(5 - x.monetizationScore)}</span></span>
+          <span>难度：<strong>${esc(x.difficulty)}</strong> · ${esc(x.market)}</span>
+          <span style="color:#c2410c;font-weight:700">定制 ${"★".repeat(x.customScore || 0)}<span style="color:#e5e7eb">${"★".repeat(5 - (x.customScore || 0))}</span></span>
         </div>
       </article>
     `).join("")}</div>`;
   } else {
     $("content").innerHTML = `<div class="twrap"><table>
-      <thead><tr><th>ID</th><th>需求名称</th><th>市场</th><th>行业 / 角色</th><th>缺口</th><th>规律</th><th>变现</th><th>难度</th><th>形态</th></tr></thead>
+      <thead><tr><th>ID</th><th>需求名称</th><th>赛道</th><th>行业</th><th>定制分</th><th>参考客单</th><th>缺口</th><th>难度</th></tr></thead>
       <tbody>${list.map((x) => `
         <tr data-id="${esc(x.id)}">
           <td><span class="idb">${esc(x.id)}</span></td>
           <td><strong>${esc(x.title)}</strong></td>
-          <td><span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span></td>
-          <td style="color:var(--muted)">${esc(x.industry)} / ${esc(x.role)}</td>
+          <td><span class="tag ${tCls(x.track)}">${esc(x.track || "-")}</span></td>
+          <td style="color:var(--muted)">${esc(x.industry)}</td>
+          <td><strong style="color:#c2410c">${x.customScore || "-"}/5</strong></td>
+          <td style="white-space:nowrap">${esc(x.ticketRange || "-")}</td>
           <td><span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span></td>
-          <td><span class="tag t-pat">${esc(x.gapPattern)}</span></td>
-          <td><strong>${x.monetizationScore}/5</strong></td>
           <td>${esc(x.difficulty)}</td>
-          <td>${esc(x.mvpForm)}</td>
         </tr>
       `).join("")}</tbody>
     </table></div>`;
@@ -1965,8 +2683,8 @@ $("btnOnlyStar").addEventListener("click", () => { state.onlyStar = !state.onlyS
 $("vCards").addEventListener("click", () => { state.mode = "cards"; renderList(); });
 $("vTable").addEventListener("click", () => { state.mode = "table"; renderList(); });
 $("btnReset").addEventListener("click", () => {
-  state.q = ""; state.market = ""; state.gap = ""; state.pattern = "";
-  state.diff = ""; state.minScore = 0; state.sort = "score"; state.onlyStar = false;
+  state.q = ""; state.track = ""; state.customMode = "all"; state.market = "";
+  state.gap = ""; state.diff = ""; state.sort = "custom"; state.onlyStar = false;
   $("q").value = "";
   renderStats(); renderAllFilters(); renderList();
   toast("已重置筛选");
@@ -1977,7 +2695,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("backdro
 $("dStar").addEventListener("click", () => { if (curItem) toggleStar(curItem.id); });
 $("dCopy").addEventListener("click", async () => {
   if (!curItem) return;
-  const text = `[${curItem.id}] ${curItem.title}\n市场：${curItem.market} | ${curItem.industry}/${curItem.role}\n痛点：${curItem.painPoint}\n供给：${curItem.supplyGapType} - ${curItem.supplyStatus}\nAI方案：${curItem.aiSolution}\n获客拓展：${curItem.acquisition || "待补充"}\n评估：变现${curItem.monetizationScore}/5 · 难度${curItem.difficulty} · ${curItem.mvpForm}`;
+  const text = `[${curItem.id}] ${curItem.title}\n赛道：${curItem.track} | 定制分：${curItem.customScore}/5 | 参考客单：${curItem.ticketRange}\n市场：${curItem.market} | ${curItem.industry}/${curItem.role}\n痛点：${curItem.painPoint}\n供给：${curItem.supplyGapType} - ${curItem.supplyStatus}\n整体方案：${curItem.aiSolution}\n敲门砖Skill：${curItem.entrySkill || "待补充"}\n深化定制：${curItem.customScope || "待补充"}\n获客拓展：${curItem.acquisition || "待补充"}`;
   try {
     await navigator.clipboard.writeText(text);
     toast("已复制到剪贴板");
@@ -1989,7 +2707,7 @@ $("btnJson").addEventListener("click", () => {
   downloadFile("ai-demands-filtered.json", JSON.stringify(getFiltered(), null, 2), "application/json;charset=utf-8");
 });
 $("btnCsv").addEventListener("click", () => {
-  const cols = ["id", "title", "market", "batch", "industry", "role", "supplyGapType", "gapPattern", "monetizationScore", "difficulty", "mvpForm", "painPoint", "supplyStatus", "aiSolution", "acquisition"];
+  const cols = ["id", "title", "track", "customScore", "ticketRange", "market", "batch", "industry", "role", "supplyGapType", "monetizationScore", "difficulty", "mvpForm", "painPoint", "supplyStatus", "aiSolution", "entrySkill", "customScope", "acquisition"];
   const csv = "\uFEFF" + [cols.join(","), ...getFiltered().map((x) => cols.map((c) => `"${String(x[c] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
   downloadFile("ai-demands-filtered.csv", csv, "text/csv;charset=utf-8");
 });

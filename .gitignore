@@ -1,0 +1,14 @@
+# 私有 Skill 与本地交付产物（严禁同步到 GitHub 公开仓库）
+.agents/skills/
+.agent/skills/
+skills/
+private_skills/
+*.skill
+
+# 本地环境与临时文件
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/

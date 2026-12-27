@@ -16,55 +16,66 @@ def build_markdown(items):
     total = len(items)
     cn_count = sum(1 for x in items if x["market"] == "国内")
     ov_count = sum(1 for x in items if x["market"] == "海外")
-    blank_count = sum(1 for x in items if x["supplyGapType"] == "几乎空白")
+    trad_count = sum(1 for x in items if x.get("track") == "传统实业无纸化")
+    office_count = sum(1 for x in items if x.get("track") == "白领B端深工作流")
+    tool_count = sum(1 for x in items if x.get("track") == "单点轻工具（参考）")
+    custom5_count = sum(1 for x in items if x.get("customScore", 0) >= 5)
 
     lines = [
-        "# AI 细分需求雷达库",
+        "# AI 细分需求雷达库（v2.0 · 深度定制导向）",
         "",
-        f"> 当前共收录 **{total}** 条经过供给反查的真实细分需求：国内 **{cn_count}** 条（主攻）、海外 **{ov_count}** 条（可本地化参考）；其中「几乎空白」**{blank_count}** 条。",
-        "> 统一数据源：[demands.json](../data/demands.json)（新增条目后运行 `python3 scripts/build.py` 即可同步更新文档与网页）",
+        f"> 当前共收录 **{total}** 条真实需求：国内 **{cn_count}** 条（主攻）、海外 **{ov_count}** 条（参考）。",
+        f"> 按定制模式分层：**传统实业无纸化 {trad_count} 条** · **白领 B 端深工作流 {office_count} 条** · **单点轻工具（仅参考）{tool_count} 条**；其中「**定制分 5 / 高客单**」**{custom5_count}** 条。",
+        "> 统一数据源：[demands.json](../data/demands.json)（更新后运行 `python3 scripts/build.py && cp web/index.html index.html` 同步文档与网页）",
         "",
-        "## 一、 跨行业三大黄金缝隙规律",
+        "## 一、 v2.0 筛单标准：拒绝单点小工具，聚焦「Skill 切入 + 深化定制」",
         "",
-        "1. **输入端脏**：手写拍照单、方言语音、满手油污不便打字、五花八门的微信聊天记录/PDF/扫描件。",
-        "2. **输出端翻译**：把专业行话/晦涩报价单/复杂账目，翻译成给外行（业主、车主、宠主、家长、客户）看得懂、信得过的透明卡片。",
-        "3. **合规留痕端**：飞检台账、反向开票五流、业委会法定双渠道公示、标书国标有效性——**怕罚钱、怕废标、怕被告**的需求付费意愿最硬。",
+        "1. **工作流够深**：覆盖多角色、多阶段闭环（接单/入场 → 查验/流转 → 异常留痕 → 结算/迎检归档），不是一次性小工具。",
+        "2. **定制壁垒高**：各家客户的表格、单价/返费/扣尺公式、合规批复、微信与内网习惯各异，通用 SaaS 难贴合，可收定制实施费 + 年维护费。",
+        "3. **双线并进**：**传统实业无纸化**（如屠宰场、养殖场、布草洗涤、搅拌站、定制家具、电镀污水）+ **白领 B 端深工作流**（如货代单票利润、工程签证证据链、劳务派遣算薪、央厨损耗、产业园公摊催缴、代账协同）。",
+        "4. **隐私约定**：后续开发的行业 Skill **仅本地/私有保存，不同步至公开 GitHub 仓库**。",
         "",
     ]
 
     batches = [
-        ("国内每日增量", "## 二、 国内每日增量（持续挖掘）"),
-        ("国内高频办公/B端", "## 三、 国内高频办公 / B 端需求"),
+        ("深度定制场景", "## 二、 深度定制场景（v2.0 精选双线）"),
+        ("国内每日增量", "## 三、 国内每日增量（持续挖掘）"),
         ("国内冷门线下/B端", "## 四、 国内冷门线下 / 传统 B 端需求"),
-        ("国内超细分领域", "## 五、 国内超细分领域需求"),
-        ("海外跨行业", "## 六、 海外跨行业需求（可本地化参考）"),
+        ("国内高频办公/B端", "## 五、 国内高频办公 / B 端需求"),
+        ("国内超细分领域", "## 六、 国内超细分领域需求"),
+        ("海外跨行业", "## 七、 海外跨行业需求（可本地化参考）"),
     ]
 
     for batch_name, heading in batches:
         subset = [x for x in items if x["batch"] == batch_name]
         if not subset:
             continue
+        subset.sort(key=lambda z: (-z.get("customScore", 0), -z.get("monetizationScore", 0), z["id"]))
         lines.append(f"{heading}（{len(subset)} 条）")
         lines.append("")
-        lines.append("| ID | 需求名称 | 行业 / 角色 | 缺口类型 | 缝隙规律 | 变现 | 难度 | 推荐形态 | 来源 |")
-        lines.append("| :--- | :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |")
+        lines.append("| ID | 需求名称 | 赛道 | 行业 | 定制分 | 参考客单 | 难度 | 缺口 | 来源 |")
+        lines.append("| :--- | :--- | :--- | :--- | :---: | :--- | :---: | :--- | :--- |")
         for x in subset:
             src = " · ".join(f"[{s['label']}]({s['url']})" for s in x["sources"])
             lines.append(
-                f"| `{x['id']}` | **{x['title']}** | {x['industry']} / {x['role']} | {x['supplyGapType']} | {x['gapPattern']} | {x['monetizationScore']}/5 | {x['difficulty']} | {x['mvpForm']} | {src} |"
+                f"| `{x['id']}` | **{x['title']}** | {x.get('track','-')} | {x['industry']} | {x.get('customScore','-')}/5 | {x.get('ticketRange','-')} | {x['difficulty']} | {x['supplyGapType']} | {src} |"
             )
         lines.append("")
         for x in subset:
             src = " · ".join(f"[{s['label']}]({s['url']})" for s in x["sources"])
             lines.append(f"### `{x['id']}` {x['title']}")
-            lines.append(f"- **行业与角色**：{x['industry']} · {x['role']}")
+            lines.append(f"- **赛道与角色**：`{x.get('track','-')}` · {x['industry']} · {x['role']}")
             lines.append(f"- **痛点现状**：{x['painPoint']}")
             lines.append(f"- **供给反查**：`{x['supplyGapType']}` — {x['supplyStatus']}")
-            lines.append(f"- **AI 切入方式**：{x['aiSolution']}")
+            lines.append(f"- **整体方案**：{x['aiSolution']}")
+            if x.get("entrySkill"):
+                lines.append(f"- **敲门砖 Skill（70% 可复用内核）**：{x['entrySkill']}")
+            if x.get("customScope"):
+                lines.append(f"- **接单后深化定制（30% 高客单交付）**：{x['customScope']}")
             if x.get("acquisition"):
                 lines.append(f"- **如何拓展客户**：{x['acquisition']}")
             lines.append(
-                f"- **评估**：变现潜力 **{x['monetizationScore']}/5** · 实现难度 **{x['difficulty']}** · 推荐形态 `{x['mvpForm']}` · 来源：{src}"
+                f"- **评估**：定制价值 **{x.get('customScore','-')}/5** · 参考客单 `{x.get('ticketRange','-')}` · 变现 **{x['monetizationScore']}/5** · 难度 **{x['difficulty']}** · 形态 `{x['mvpForm']}` · 来源：{src}"
             )
             lines.append("")
 

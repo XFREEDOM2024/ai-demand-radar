@@ -119,6 +119,9 @@
     .tag { font-size: 11px; padding: 2px 7px; border-radius: 6px; font-weight: 500; white-space: nowrap; }
     .t-cn { background: #eff6ff; color: #1d4ed8; }
     .t-ov { background: #f3f4f6; color: #374151; }
+    .t-trad { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+    .t-office { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
+    .t-tool { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
     .t-blank { background: var(--rose-s); color: var(--rose); }
     .t-heavy { background: var(--amber-s); color: var(--amber); }
     .t-glue { background: var(--purple-s); color: var(--purple); }
@@ -128,9 +131,19 @@
       margin: 0; font-size: 13px; color: var(--muted);
       display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
+    .cbox-custom {
+      margin: 0; font-size: 12px; color: #9a3412; background: #fff7ed; border: 1px solid #ffedd5;
+      padding: 5px 8px; border-radius: 7px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .cbox-acq {
+      margin: 0; font-size: 12px; color: var(--green); background: var(--green-s);
+      padding: 5px 8px; border-radius: 7px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
     .cfoot {
       margin-top: auto; padding-top: 9px; border-top: 1px solid #f1f5f9;
-      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--light);
+      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--light); gap: 6px;
     }
     .twrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow-x: auto; box-shadow: var(--shadow); }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -145,9 +158,9 @@
     }
     .backdrop.open { display: flex; }
     .drawer {
-      width: min(540px, 100vw); height: 100%; background: #fff;
+      width: min(560px, 100vw); height: 100%; background: #fff;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16); padding: 22px;
-      overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+      overflow-y: auto; display: flex; flex-direction: column; gap: 13px;
     }
     .dhead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
     .dhead h2 { margin: 6px 0 0; font-size: 18px; line-height: 1.35; }
@@ -170,8 +183,8 @@
 <div class="container">
   <header>
     <div>
-      <h1><span class="dot"></span>AI 细分需求雷达库</h1>
-      <p>跨行业挖掘「几乎空白 / 太贵太重 / 缝隙搬砖」的真实长尾痛点 · 点击下方标签即可实时筛选</p>
+      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.0</h1>
+      <p>聚焦「场景化 Skill 敲门 + 深度定制交付」：覆盖传统实业无纸化与白领 B 端深工作流，拒绝单点小工具</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="btnOnlyStar">☆ 仅看收藏 (0)</button>
@@ -186,15 +199,15 @@
     <div class="search-row">
       <div class="sbox">
         <span class="sicon">🔍</span>
-        <input type="text" id="q" placeholder="搜索痛点、行业、角色、关键词（如：标书、回单、生鲜、微信）..." />
+        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围、关键词（如：屠宰、布草、货代、签证、央厨、代账）..." />
       </div>
       <button type="button" class="btn" id="btnClearQ">清空</button>
     </div>
+    <div class="filter-group" id="fgTrack"></div>
+    <div class="filter-group" id="fgCustom"></div>
     <div class="filter-group" id="fgMarket"></div>
     <div class="filter-group" id="fgGap"></div>
-    <div class="filter-group" id="fgPattern"></div>
     <div class="filter-group" id="fgDiff"></div>
-    <div class="filter-group" id="fgScore"></div>
     <div class="filter-group" id="fgSort"></div>
   </section>
 
@@ -220,9 +233,11 @@
     <div class="blk"><div class="blkt">行业与目标角色</div><p id="dRole"></p></div>
     <div class="blk"><div class="blkt">真实痛点与现状</div><p id="dPain"></p></div>
     <div class="blk"><div class="blkt">供给反查结论</div><p id="dSupply"></p></div>
-    <div class="blk" style="background:var(--primary-s);border-color:#bfdbfe"><div class="blkt" style="color:var(--primary)">AI 切入方式</div><p id="dAi"></p></div>
+    <div class="blk" style="background:var(--primary-s);border-color:#bfdbfe"><div class="blkt" style="color:var(--primary)">整体工作流方案</div><p id="dAi"></p></div>
+    <div class="blk" style="background:#eef2ff;border-color:#c7d2fe"><div class="blkt" style="color:#4338ca">敲门砖 Skill（70% 可复用内核 · 仅本地私有）</div><p id="dEntry"></p></div>
+    <div class="blk" style="background:#fff7ed;border-color:#fed7aa"><div class="blkt" style="color:#c2410c">接单后深化定制（30% 高客单交付）</div><p id="dCustom"></p></div>
     <div class="blk" style="background:var(--green-s);border-color:#a7f3d0"><div class="blkt" style="color:var(--green)">如何拓展客户（获客路径）</div><p id="dAcq"></p></div>
-    <div class="blk"><div class="blkt">变现与实现评估</div><p id="dMeta"></p></div>
+    <div class="blk"><div class="blkt">商业与实现评估</div><p id="dMeta"></p></div>
     <div class="blk"><div class="blkt">来源链接</div><div class="srcs" id="dSrc"></div></div>
     <div style="display:flex;gap:8px;margin-top:auto">
       <button type="button" class="btn primary" id="dStar" style="flex:1">☆ 收藏该需求</button>
@@ -252,12 +267,12 @@ const starred = new Set(Array.isArray(initialStars) ? initialStars : []);
 
 const state = {
   q: "",
+  track: "",
+  customMode: "all",
   market: "",
   gap: "",
-  pattern: "",
   diff: "",
-  minScore: 0,
-  sort: "score",
+  sort: "custom",
   onlyStar: false,
   mode: "cards"
 };
@@ -267,6 +282,7 @@ const dRank = { "低": 1, "中": 2, "高": 3 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const gCls = (g) => g === "几乎空白" ? "t-blank" : g === "太贵太重" ? "t-heavy" : "t-glue";
+const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-tool";
 
 function toast(msg) {
   const el = $("toast");
@@ -278,15 +294,16 @@ function toast(msg) {
 
 function renderStats() {
   const t = DATA.length;
-  const cn = DATA.filter((x) => x.market === "国内").length;
-  const b = DATA.filter((x) => x.supplyGapType === "几乎空白").length;
-  const h = DATA.filter((x) => x.monetizationScore >= 5).length;
-  const e = DATA.filter((x) => x.monetizationScore >= 4 && x.difficulty === "低").length;
+  const trad = DATA.filter((x) => x.track === "传统实业无纸化").length;
+  const office = DATA.filter((x) => x.track === "白领B端深工作流").length;
+  const tool = DATA.filter((x) => x.track === "单点轻工具（参考）").length;
+  const c5 = DATA.filter((x) => (x.customScore || 0) >= 5).length;
+  const c4 = DATA.filter((x) => (x.customScore || 0) >= 4).length;
   $("stats").innerHTML = `
-    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
-    <div class="stat"><div class="stat-l">几乎空白</div><div class="stat-v" style="color:var(--rose)">${b}</div><div class="stat-s">单点缺口明显</div></div>
-    <div class="stat"><div class="stat-l">5 分高付费</div><div class="stat-v" style="color:var(--amber)">${h}</div><div class="stat-s">怕罚钱 / 怕废标</div></div>
-    <div class="stat"><div class="stat-l">高价值低难度</div><div class="stat-v" style="color:var(--green)">${e}</div><div class="stat-s">变现 ≥4 且易做 MVP</div></div>
+    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">传统实业 ${trad} · 白领B端 ${office}</div></div>
+    <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:#c2410c">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
+    <div class="stat"><div class="stat-l">可定制场景</div><div class="stat-v" style="color:var(--primary)">${c4}</div><div class="stat-s">定制价值 ≥4（可接定制单）</div></div>
+    <div class="stat"><div class="stat-l">单点轻工具（参考）</div><div class="stat-v" style="color:var(--light)">${tool}</div><div class="stat-s">已降级标记，不主推</div></div>
   `;
   $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
   $("btnOnlyStar").classList.toggle("active", state.onlyStar);
@@ -300,9 +317,7 @@ function renderChipGroup(elId, label, options, key) {
   }).join("");
   el.querySelectorAll("button.chip").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const k = btn.dataset.key;
-      const v = btn.dataset.val;
-      state[k] = k === "minScore" ? Number(v) : v;
+      state[btn.dataset.key] = btn.dataset.val;
       renderAllFilters();
       renderList();
     });
@@ -310,6 +325,20 @@ function renderChipGroup(elId, label, options, key) {
 }
 
 function renderAllFilters() {
+  renderChipGroup("fgTrack", "赛道", [
+    { label: "全部", value: "" },
+    { label: "传统实业无纸化", value: "传统实业无纸化" },
+    { label: "白领B端深工作流", value: "白领B端深工作流" },
+    { label: "单点轻工具（参考）", value: "单点轻工具（参考）" }
+  ], "track");
+
+  renderChipGroup("fgCustom", "定制分", [
+    { label: "全部", value: "all" },
+    { label: "5分（高客单深定制）", value: "5" },
+    { label: "4分及以上（推荐）", value: "4+" },
+    { label: "≤2分（仅参考）", value: "low" }
+  ], "customMode");
+
   renderChipGroup("fgMarket", "市场", [
     { label: "全部", value: "" },
     { label: "国内（主攻）", value: "国内" },
@@ -323,30 +352,16 @@ function renderAllFilters() {
     { label: "缝隙搬砖", value: "缝隙搬砖" }
   ], "gap");
 
-  renderChipGroup("fgPattern", "规律", [
-    { label: "全部", value: "" },
-    { label: "输入端脏", value: "输入端脏" },
-    { label: "合规留痕", value: "合规留痕" },
-    { label: "输出端翻译", value: "输出端翻译" },
-    { label: "流程胶水", value: "流程胶水" },
-    { label: "单点创新", value: "单点创新" }
-  ], "pattern");
-
   renderChipGroup("fgDiff", "难度", [
     { label: "全部", value: "" },
-    { label: "低（易做 MVP）", value: "低" },
+    { label: "低", value: "低" },
     { label: "中", value: "中" },
     { label: "高", value: "高" }
   ], "diff");
 
-  renderChipGroup("fgScore", "变现分", [
-    { label: "全部", value: 0 },
-    { label: "5 分（极高）", value: 5 },
-    { label: "4 分及以上", value: 4 }
-  ], "minScore");
-
   renderChipGroup("fgSort", "排序", [
-    { label: "变现优先", value: "score" },
+    { label: "定制价值优先", value: "custom" },
+    { label: "变现分优先", value: "score" },
     { label: "难度低→高", value: "diff" },
     { label: "按编号", value: "id" }
   ], "sort");
@@ -355,23 +370,32 @@ function renderAllFilters() {
 function getFiltered() {
   const q = state.q.trim().toLowerCase();
   const list = DATA.filter((x) => {
+    const cs = Number(x.customScore || 0);
     if (state.onlyStar && !starred.has(x.id)) return false;
+    if (state.track && x.track !== state.track) return false;
+    if (state.customMode === "5" && cs < 5) return false;
+    if (state.customMode === "4+" && cs < 4) return false;
+    if (state.customMode === "low" && cs > 2) return false;
     if (state.market && x.market !== state.market) return false;
     if (state.gap && x.supplyGapType !== state.gap) return false;
-    if (state.pattern && x.gapPattern !== state.pattern) return false;
     if (state.diff && x.difficulty !== state.diff) return false;
-    if (x.monetizationScore < state.minScore) return false;
     if (q) {
-      const hay = [x.id, x.title, x.industry, x.role, x.painPoint, x.supplyStatus, x.aiSolution, x.acquisition, x.gapPattern, x.mvpForm, x.batch].join(" ").toLowerCase();
+      const hay = [
+        x.id, x.title, x.track, x.industry, x.role, x.painPoint, x.supplyStatus,
+        x.aiSolution, x.entrySkill, x.customScope, x.ticketRange, x.acquisition,
+        x.gapPattern, x.mvpForm, x.batch
+      ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
 
-  if (state.sort === "score") {
-    list.sort((a, b) => b.monetizationScore - a.monetizationScore || dRank[a.difficulty] - dRank[b.difficulty] || a.id.localeCompare(b.id));
+  if (state.sort === "custom") {
+    list.sort((a, b) => (b.customScore || 0) - (a.customScore || 0) || b.monetizationScore - a.monetizationScore || (b.batch === "深度定制场景" ? 1 : 0) - (a.batch === "深度定制场景" ? 1 : 0) || a.id.localeCompare(b.id));
+  } else if (state.sort === "score") {
+    list.sort((a, b) => b.monetizationScore - a.monetizationScore || (b.customScore || 0) - (a.customScore || 0) || dRank[a.difficulty] - dRank[b.difficulty] || a.id.localeCompare(b.id));
   } else if (state.sort === "diff") {
-    list.sort((a, b) => dRank[a.difficulty] - dRank[b.difficulty] || b.monetizationScore - a.monetizationScore || a.id.localeCompare(b.id));
+    list.sort((a, b) => dRank[a.difficulty] - dRank[b.difficulty] || (b.customScore || 0) - (a.customScore || 0) || a.id.localeCompare(b.id));
   } else {
     list.sort((a, b) => a.id.localeCompare(b.id));
   }
@@ -395,17 +419,19 @@ function openDrawer(x) {
   $("dId").textContent = `${x.id} · ${x.batch}`;
   $("dTitle").textContent = x.title;
   $("dTags").innerHTML = `
+    <span class="tag ${tCls(x.track)}">${esc(x.track || "未分类")}</span>
     <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
     <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
-    <span class="tag t-pat">${esc(x.gapPattern)}</span>
-    <span class="tag t-form">${esc(x.mvpForm)}</span>
+    <span class="tag t-form">${esc(x.ticketRange || "待评估")}</span>
   `;
   $("dRole").textContent = `${x.industry} · ${x.role}`;
   $("dPain").textContent = x.painPoint;
   $("dSupply").textContent = x.supplyStatus;
   $("dAi").textContent = x.aiSolution;
+  $("dEntry").textContent = x.entrySkill || "待补充";
+  $("dCustom").textContent = x.customScope || "待补充";
   $("dAcq").textContent = x.acquisition || "待补充";
-  $("dMeta").textContent = `变现潜力：${x.monetizationScore} / 5　·　难度：${x.difficulty}　·　推荐形态：${x.mvpForm}`;
+  $("dMeta").textContent = `定制价值：${x.customScore || "-"} / 5　·　参考客单：${x.ticketRange || "-"}　·　变现分：${x.monetizationScore} / 5　·　难度：${x.difficulty}　·　形态：${x.mvpForm}`;
   $("dSrc").innerHTML = x.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${esc(s.label)}</a>`).join("");
   $("dStar").textContent = starred.has(x.id) ? "★ 已收藏（点击取消）" : "☆ 收藏该需求";
   $("backdrop").classList.add("open");
@@ -431,33 +457,32 @@ function renderList() {
         </div>
         <h3>${esc(x.title)}</h3>
         <div class="tags">
-          <span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span>
+          <span class="tag ${tCls(x.track)}">${esc(x.track || "未分类")}</span>
           <span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span>
-          <span class="tag t-pat">${esc(x.gapPattern)}</span>
-          <span class="tag t-form">${esc(x.mvpForm)}</span>
+          <span class="tag t-form">${esc(x.ticketRange || "-")}</span>
         </div>
         <p class="cdesc">${esc(x.painPoint)}</p>
-        ${x.acquisition ? `<p style="margin:0;font-size:12px;color:var(--green);background:var(--green-s);padding:5px 8px;border-radius:7px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden"><strong>拓客：</strong>${esc(x.acquisition)}</p>` : ""}
+        ${x.customScope ? `<p class="cbox-custom"><strong>定制：</strong>${esc(x.customScope)}</p>` : ""}
+        ${x.acquisition ? `<p class="cbox-acq"><strong>拓客：</strong>${esc(x.acquisition)}</p>` : ""}
         <div class="cfoot">
-          <span>难度：<strong>${esc(x.difficulty)}</strong></span>
-          <span style="color:#f59e0b;font-weight:600">变现 ${"★".repeat(x.monetizationScore)}<span style="color:#e5e7eb">${"★".repeat(5 - x.monetizationScore)}</span></span>
+          <span>难度：<strong>${esc(x.difficulty)}</strong> · ${esc(x.market)}</span>
+          <span style="color:#c2410c;font-weight:700">定制 ${"★".repeat(x.customScore || 0)}<span style="color:#e5e7eb">${"★".repeat(5 - (x.customScore || 0))}</span></span>
         </div>
       </article>
     `).join("")}</div>`;
   } else {
     $("content").innerHTML = `<div class="twrap"><table>
-      <thead><tr><th>ID</th><th>需求名称</th><th>市场</th><th>行业 / 角色</th><th>缺口</th><th>规律</th><th>变现</th><th>难度</th><th>形态</th></tr></thead>
+      <thead><tr><th>ID</th><th>需求名称</th><th>赛道</th><th>行业</th><th>定制分</th><th>参考客单</th><th>缺口</th><th>难度</th></tr></thead>
       <tbody>${list.map((x) => `
         <tr data-id="${esc(x.id)}">
           <td><span class="idb">${esc(x.id)}</span></td>
           <td><strong>${esc(x.title)}</strong></td>
-          <td><span class="tag ${x.market === "国内" ? "t-cn" : "t-ov"}">${esc(x.market)}</span></td>
-          <td style="color:var(--muted)">${esc(x.industry)} / ${esc(x.role)}</td>
+          <td><span class="tag ${tCls(x.track)}">${esc(x.track || "-")}</span></td>
+          <td style="color:var(--muted)">${esc(x.industry)}</td>
+          <td><strong style="color:#c2410c">${x.customScore || "-"}/5</strong></td>
+          <td style="white-space:nowrap">${esc(x.ticketRange || "-")}</td>
           <td><span class="tag ${gCls(x.supplyGapType)}">${esc(x.supplyGapType)}</span></td>
-          <td><span class="tag t-pat">${esc(x.gapPattern)}</span></td>
-          <td><strong>${x.monetizationScore}/5</strong></td>
           <td>${esc(x.difficulty)}</td>
-          <td>${esc(x.mvpForm)}</td>
         </tr>
       `).join("")}</tbody>
     </table></div>`;
@@ -497,8 +522,8 @@ $("btnOnlyStar").addEventListener("click", () => { state.onlyStar = !state.onlyS
 $("vCards").addEventListener("click", () => { state.mode = "cards"; renderList(); });
 $("vTable").addEventListener("click", () => { state.mode = "table"; renderList(); });
 $("btnReset").addEventListener("click", () => {
-  state.q = ""; state.market = ""; state.gap = ""; state.pattern = "";
-  state.diff = ""; state.minScore = 0; state.sort = "score"; state.onlyStar = false;
+  state.q = ""; state.track = ""; state.customMode = "all"; state.market = "";
+  state.gap = ""; state.diff = ""; state.sort = "custom"; state.onlyStar = false;
   $("q").value = "";
   renderStats(); renderAllFilters(); renderList();
   toast("已重置筛选");
@@ -509,7 +534,7 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("backdro
 $("dStar").addEventListener("click", () => { if (curItem) toggleStar(curItem.id); });
 $("dCopy").addEventListener("click", async () => {
   if (!curItem) return;
-  const text = `[${curItem.id}] ${curItem.title}\n市场：${curItem.market} | ${curItem.industry}/${curItem.role}\n痛点：${curItem.painPoint}\n供给：${curItem.supplyGapType} - ${curItem.supplyStatus}\nAI方案：${curItem.aiSolution}\n获客拓展：${curItem.acquisition || "待补充"}\n评估：变现${curItem.monetizationScore}/5 · 难度${curItem.difficulty} · ${curItem.mvpForm}`;
+  const text = `[${curItem.id}] ${curItem.title}\n赛道：${curItem.track} | 定制分：${curItem.customScore}/5 | 参考客单：${curItem.ticketRange}\n市场：${curItem.market} | ${curItem.industry}/${curItem.role}\n痛点：${curItem.painPoint}\n供给：${curItem.supplyGapType} - ${curItem.supplyStatus}\n整体方案：${curItem.aiSolution}\n敲门砖Skill：${curItem.entrySkill || "待补充"}\n深化定制：${curItem.customScope || "待补充"}\n获客拓展：${curItem.acquisition || "待补充"}`;
   try {
     await navigator.clipboard.writeText(text);
     toast("已复制到剪贴板");
@@ -521,7 +546,7 @@ $("btnJson").addEventListener("click", () => {
   downloadFile("ai-demands-filtered.json", JSON.stringify(getFiltered(), null, 2), "application/json;charset=utf-8");
 });
 $("btnCsv").addEventListener("click", () => {
-  const cols = ["id", "title", "market", "batch", "industry", "role", "supplyGapType", "gapPattern", "monetizationScore", "difficulty", "mvpForm", "painPoint", "supplyStatus", "aiSolution", "acquisition"];
+  const cols = ["id", "title", "track", "customScore", "ticketRange", "market", "batch", "industry", "role", "supplyGapType", "monetizationScore", "difficulty", "mvpForm", "painPoint", "supplyStatus", "aiSolution", "entrySkill", "customScope", "acquisition"];
   const csv = "\uFEFF" + [cols.join(","), ...getFiltered().map((x) => cols.map((c) => `"${String(x[c] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
   downloadFile("ai-demands-filtered.csv", csv, "text/csv;charset=utf-8");
 });
