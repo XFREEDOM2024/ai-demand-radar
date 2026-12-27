@@ -121,7 +121,7 @@
     .t-ov { background: #f3f4f6; color: #374151; }
     .t-trad { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
     .t-office { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-    .t-tool { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+    .t-shop { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
     .t-blank { background: var(--rose-s); color: var(--rose); }
     .t-heavy { background: var(--amber-s); color: var(--amber); }
     .t-glue { background: var(--purple-s); color: var(--purple); }
@@ -183,8 +183,8 @@
 <div class="container">
   <header>
     <div>
-      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.0</h1>
-      <p>聚焦「场景化 Skill 敲门 + 深度定制交付」：覆盖传统实业无纸化与白领 B 端深工作流，拒绝单点小工具</p>
+      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.1</h1>
+      <p>聚焦「场景化 Skill 敲门 + 发散定制交付」：传统实业无纸化 · 白领 B 端深工作流 · 个体户实体店铺</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="btnOnlyStar">☆ 仅看收藏 (0)</button>
@@ -199,7 +199,7 @@
     <div class="search-row">
       <div class="sbox">
         <span class="sicon">🔍</span>
-        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围、关键词（如：屠宰、布草、货代、签证、央厨、代账）..." />
+        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围（如：屠宰、布草、干洗、五金、眼镜、货代、卤味）..." />
       </div>
       <button type="button" class="btn" id="btnClearQ">清空</button>
     </div>
@@ -282,7 +282,7 @@ const dRank = { "低": 1, "中": 2, "高": 3 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const gCls = (g) => g === "几乎空白" ? "t-blank" : g === "太贵太重" ? "t-heavy" : "t-glue";
-const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-tool";
+const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-shop";
 
 function toast(msg) {
   const el = $("toast");
@@ -297,11 +297,12 @@ function renderStats() {
   const cn = DATA.filter((x) => x.market === "国内").length;
   const trad = DATA.filter((x) => x.track === "传统实业无纸化").length;
   const office = DATA.filter((x) => x.track === "白领B端深工作流").length;
+  const shop = DATA.filter((x) => x.track === "个体户实体店铺").length;
   const c5 = DATA.filter((x) => (x.customScore || 0) >= 5).length;
   $("stats").innerHTML = `
     <div class="stat"><div class="stat-l">精选场景总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
-    <div class="stat"><div class="stat-l">传统实业无纸化</div><div class="stat-v" style="color:#c2410c">${trad}</div><div class="stat-s">纸质工单/台账电子化</div></div>
-    <div class="stat"><div class="stat-l">白领 B 端深工作流</div><div class="stat-v" style="color:var(--primary)">${office}</div><div class="stat-s">多角色协同/结算闭环</div></div>
+    <div class="stat"><div class="stat-l">传统实业 / 白领B端</div><div class="stat-v" style="color:#c2410c">${trad} / ${office}</div><div class="stat-s">大场景深度定制</div></div>
+    <div class="stat"><div class="stat-l">个体户实体店铺</div><div class="stat-v" style="color:#0e7490">${shop}</div><div class="stat-s">小切口发散定制</div></div>
     <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:var(--green)">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
   `;
   $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
@@ -327,7 +328,8 @@ function renderAllFilters() {
   renderChipGroup("fgTrack", "赛道", [
     { label: "全部", value: "" },
     { label: "传统实业无纸化", value: "传统实业无纸化" },
-    { label: "白领B端深工作流", value: "白领B端深工作流" }
+    { label: "白领B端深工作流", value: "白领B端深工作流" },
+    { label: "个体户实体店铺", value: "个体户实体店铺" }
   ], "track");
 
   renderChipGroup("fgCustom", "定制分", [

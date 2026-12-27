@@ -121,7 +121,7 @@
     .t-ov { background: #f3f4f6; color: #374151; }
     .t-trad { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
     .t-office { background: #eef2ff; color: #4338ca; border: 1px solid #c7d2fe; }
-    .t-tool { background: #f3f4f6; color: #6b7280; border: 1px solid #e5e7eb; }
+    .t-shop { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; }
     .t-blank { background: var(--rose-s); color: var(--rose); }
     .t-heavy { background: var(--amber-s); color: var(--amber); }
     .t-glue { background: var(--purple-s); color: var(--purple); }
@@ -183,8 +183,8 @@
 <div class="container">
   <header>
     <div>
-      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.0</h1>
-      <p>聚焦「场景化 Skill 敲门 + 深度定制交付」：覆盖传统实业无纸化与白领 B 端深工作流，拒绝单点小工具</p>
+      <h1><span class="dot"></span>AI 细分需求雷达库 · v2.1</h1>
+      <p>聚焦「场景化 Skill 敲门 + 发散定制交付」：传统实业无纸化 · 白领 B 端深工作流 · 个体户实体店铺</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="btnOnlyStar">☆ 仅看收藏 (0)</button>
@@ -199,7 +199,7 @@
     <div class="search-row">
       <div class="sbox">
         <span class="sicon">🔍</span>
-        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围、关键词（如：屠宰、布草、货代、签证、央厨、代账）..." />
+        <input type="text" id="q" placeholder="搜索痛点、行业、定制范围（如：屠宰、布草、干洗、五金、眼镜、货代、卤味）..." />
       </div>
       <button type="button" class="btn" id="btnClearQ">清空</button>
     </div>
@@ -1701,6 +1701,282 @@ const DATA = [
         "url": "https://www.daifucaigu.com/insight-bookkeeping-agency-selection-checklist.html"
       }
     ]
+  },
+  {
+    "id": "M-01",
+    "title": "干洗店/皮具护理铺「收衣瑕疵确认—防丢挂衣—取衣留痕—储值回访」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "干洗/洗护/改衣修鞋",
+    "role": "夫妻店老板、前台收衣员",
+    "painPoint": "顾客取衣回家才发现缩水/破损/串色，没有书面瑕疵确认与保值精洗约定就扯皮赔大钱；旺季衣物堆成山容易挂错漏取，手工本记储值卡也常对不上。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "连锁洗衣 SaaS 绑定总部和重硬件扫码枪，社区个体干洗店嫌贵嫌麻烦，依旧靠手写小票和肉眼记瑕疵。",
+    "aiSolution": "小切口：收衣拍照防扯皮 → 自动标出领口磨损/掉色/真丝羊绒高危风险并生成保值精洗确认页；顾客微信签字后入档，并自动串联挂衣号、取衣通知与储值余次。",
+    "entrySkill": "收衣瑕疵拍照识别、高危面料提醒与洗护确认单生成 Skill",
+    "customScope": "发散定制：按店里价目表与赔付折旧规则定制电子取衣凭证、换季衣物寄存到期提醒、储值余额微信推送、奢侈品包鞋精护前后对比相册（帮小店卖高客单精洗）、社区团购取送预约。",
+    "customScore": 4,
+    "ticketRange": "¥3k–1.5万/店",
+    "gapPattern": "合规留痕",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 微信收衣小程序",
+    "acquisition": "渠道：社区团长与周边物业合作、洗涤化料与设备维修商转介绍、本地生活老板交流群；钩子：免费送一套“防洗坏赔付确认卡”样例，拿店里一件大衣现场演示拍照出单；转化：基础版低价铺店，再按精护展示/寄存/储值定制加购。",
+    "sources": [
+      {
+        "label": "洗染行业赔付标准与 4 步防纠纷指南（2026-12）",
+        "url": "https://www.mangomiao.com/articles/dry-cleaning-damage-compensation-prevention/"
+      },
+      {
+        "label": "湖北司法厅·洗衣店洗坏赔偿案例（2025-05）",
+        "url": "https://sft.hubei.gov.cn/sfxz/ztzl/pfyfzlzdgz/yasf/202505/t20250530_5674564.shtml"
+      },
+      {
+        "label": "新浪·干洗缩水保值精洗与赔付要点（2026-12）",
+        "url": "https://www.sina.cn/news/article/comos_nketuwe3710394.html"
+      }
+    ]
+  },
+  {
+    "id": "M-02",
+    "title": "五金建材/水暖夫妻店「杂 SKU 折算—工地挂账领料—退货冲红—签字对账」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "五金建材/水暖电料",
+    "role": "夫妻店老板、看店伙计、装修工地电工",
+    "painPoint": "上万种规格配件长得都一样，进价随时变，按吨进按根卖全靠心算容易算错；工地熟客拿货签条子挂账，多拿的退回来忘了“退货冲红”，月底算成糊涂账甚至收不回款。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "通用进销存要求建完上万个 SKU 条码才能开单，夫妻店根本没精力录入；业务员手算折算和纸质欠条依然普遍。",
+    "aiSolution": "小切口：免建码语音/手写单开账 → 自动识别商品俗称并按预设公式做“箱/盒/根/吨”折算 → 挂到对应工地/电工名下，退货强制走冲红单据留痕。",
+    "entrySkill": "五金俗称识别、多单位折算与工地挂账/退货冲红核对 Skill",
+    "customScope": "发散定制：按店里常用厂家阶梯价与老客熟价定制报价表、蓝牙小票打印领料签字单、水电工带单返点自动结算、滞销积压品预警与补货清单、月底一键发微信对账催款卡。",
+    "customScore": 4,
+    "ticketRange": "¥5k–2万/店",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 5,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 老板手机挂账小程序",
+    "acquisition": "渠道：区域建材市场/五金一条街地推、管材/线缆批发业务员转介绍；钩子：拿该店最乱的一个工地本子，免费录入整理出一份带退货冲红明细的微信对账单；转化：帮老板多追回一笔漏记账就很容易成交。",
+    "sources": [
+      {
+        "label": "五金店按规格建品、退货冲红与按单领料（2026-10）",
+        "url": "https://www.shengx2.com/article/308.html"
+      },
+      {
+        "label": "秒账·建材五金规格/进价/工地月结挂账（2026-12）",
+        "url": "https://www.bizgo.com/article/692"
+      },
+      {
+        "label": "搜狐·五金批发手工单位折算痛点（2026-11）",
+        "url": "https://www.sohu.com/a/1098151289_123007622"
+      }
+    ]
+  },
+  {
+    "id": "M-03",
+    "title": "眼镜店/视光小店「验光档案电子化—定制镜片跟单—复查随访—复购提醒」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "眼镜验配/社区视光",
+    "role": "眼镜店老板、验光师、店员",
+    "painPoint": "很多独立眼镜店至今仍在淘宝买手写验光单与视力复查本，尤其是青少年离焦镜片和定制参数镜片需要长期建档复查、核对加工一致性，靠纸本翻抽屉极易流失老客。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "连锁视光 ERP 面向多门店且操作繁琐，街边单店用不起，顾客配完镜就断联，错过高毛利复查与换镜窗口。",
+    "aiSolution": "小切口：拍手写验光单一键转电子视光档案 → 自动区分现片与定制镜片参数并生成取镜核对单 → 记录度数变化趋势曲线。",
+    "entrySkill": "验光单/处方拍照归档、定制镜片核对与复查提醒文案 Skill",
+    "customScope": "发散定制：定制儿童近视防控家长微信趋势卡、3/6/12 个月复查自动微信提醒、工厂车房片下单跟单看板、隐形/护理液周期复购券、镜架终身调校售后档案。",
+    "customScore": 4,
+    "ticketRange": "¥5k–2万/店",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 视光客户微信档案",
+    "acquisition": "渠道：镜片/镜架区域代理商捆绑赠送或分成、本地独立眼镜店老板社群；钩子：把该店 10 张旧纸质验光单免费生成“家长看得懂的视力变化卡片”样例；转化：按门店定制上线+年维护，顺便拓展周边学校渠道合作。",
+    "sources": [
+      {
+        "label": "搜狐·离焦镜片验配与复查档案痛点（2026-12）",
+        "url": "https://www.sohu.com/a/1118108333_123073890"
+      },
+      {
+        "label": "凤凰网·现片与定制镜片参数绑定核对（2026-12）",
+        "url": "https://hebei.ifeng.com/c/8yk1p9B0OkO"
+      },
+      {
+        "label": "淘宝·眼镜店手写验光单/复查记录本热卖",
+        "url": "https://www.taobao.com/list/item/OUtMODNBbktXTUovNFNLTWRIT3RTZz09.htm"
+      }
+    ]
+  },
+  {
+    "id": "M-04",
+    "title": "社区卤味/熟食夫妻店「命名口径统一—三方次日对账—单品毛利损耗复盘」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "卤味熟食/社区小吃",
+    "role": "夫妻店老板、店员",
+    "painPoint": "收银机装了，但小票/库存/盘点表命名不统一（鸭脖/卤鸭脖/散装鸭脖）、称重与按份混用、熟客微信下单漏录、现金+扫码+外卖平台结算晚上对不上账，也说不清哪款赚钱哪款天天剩。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "常规收银 SaaS 只管收钱，没人帮小店老板做“统一商品口径 + 次日三方对账 + 每日剩货倒推备货”的轻量闭环。",
+    "aiSolution": "小切口：每天打烊汇总外卖结算单+扫码账单+现金实盘+群预订聊天 → 自动对齐统一商品名口径、揪出漏录和差异笔数 → 输出一眼看懂的单品毛利与明日建议备货量。",
+    "entrySkill": "熟食门店多渠道次日对账、命名清洗与单品毛利损耗复盘 Skill",
+    "customScope": "发散定制：按门店配方成本核算每斤出成率、熟客微信预订自提拼单单据、晚市 7 点临期打折朋友圈/群自动文案、周度“亏损活动排查表”、扩开二店前的标准化数据底盘。",
+    "customScore": 4,
+    "ticketRange": "¥3k–1.2万/店",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 微信日结小助手",
+    "acquisition": "渠道：社区商业街面访、餐饮食材冻品批发商、抖音同城小店老板社群；钩子：帮老板把昨天外卖+扫码+现金免费对一次账，找出“钱对不上/哪样亏钱”；转化：先做周度对账陪跑，再卖定制轻门店工具包。",
+    "sources": [
+      {
+        "label": "CSDN·卤味熟食店命名混乱与次日对账法实战（2026-12）",
+        "url": "https://www.csdn.net/detail/weixin_32487557/338413"
+      }
+    ]
+  },
+  {
+    "id": "M-05",
+    "title": "街边烟酒店/茶庄「熟客赊账账期—寄存酒茶核销—团购礼盒与老客激活」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "烟酒茶零售/礼品团购",
+    "role": "烟酒店/茶庄老板",
+    "painPoint": "传统烟酒店受团购萎缩与价格透明冲击，大量依靠熟客与单位赊账导致账期拖垮现金流；同时转向微信预订、熟客群和即时配送自救，但老客存酒/存茶、偏好口味和节日礼盒对账仍全靠脑记和纸本。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "常规收银软件只管扫码零售，管不了“熟客赊账账期管理 + 人情委婉催款 + 寄存酒茶拍照核销 + 礼盒拆组库存”。",
+    "aiSolution": "小切口：微信截图/口述记下“某总拿了6箱酒挂账/存了2饼茶” → 自动建账期、到期提醒并生成体面委婉的对账单 → 寄存拍照贴码，取走核销防扯皮。",
+    "entrySkill": "烟酒茶赊账账期管理、寄存核销卡与老客节日回访 Skill",
+    "customScope": "发散定制：老客偏好与送礼关系档案（中秋/春节自动出精准清单）、企业团购多批次拆单对账开票、散茶/礼盒自由拼装库存扣减、同城闪送签收凭证留痕。",
+    "customScore": 4,
+    "ticketRange": "¥4k–1.5万/店",
+    "gapPattern": "流程胶水",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 老板私域微信管家",
+    "acquisition": "渠道：区域酒类/茶叶批发商渠道合作、本地商会与茶友会；钩子：帮老板把微信聊天和纸本里的未收欠款整理成“超期账期排行+体面催款话术卡”；转化：单店定制部署，或按批发商渠道打包给下游终端店。",
+    "sources": [
+      {
+        "label": "虎嗅·被赊账拖垮的烟酒店",
+        "url": "https://m.huxiu.com/article/2915782.html"
+      },
+      {
+        "label": "虎嗅·烟酒店转向微信预订与熟客团购自救（2026-08）",
+        "url": "https://www.huxiu.com/article/4886551.html"
+      },
+      {
+        "label": "搜狐·街边烟酒店熟客生存现状（2026-11）",
+        "url": "https://www.sohu.com/a/1101184561_121124363"
+      }
+    ]
+  },
+  {
+    "id": "M-06",
+    "title": "电动车维修/换电小店「电池以旧换新留痕—报价算账—质保卡—上门救援派单」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "电动车维修/换电门店",
+    "role": "修车铺老板、维修学徒",
+    "painPoint": "存量两轮/新能源车过保后大量涌向街边维修店，电池以旧换新价格浮动大、铅酸与锂电售后规则复杂、各地补贴不一，算不清账甚至赔本；没有电子编码留痕，半年后电池故障易扯皮是不是本家换的。",
+    "supplyGapType": "几乎空白",
+    "supplyStatus": "街边修车铺几乎完全无信息化，换电池全靠记号笔写日期，更没有以旧换新报价核算和旧电池流向台账。",
+    "aiSolution": "小切口：换电池时拍新旧电池码与车牌 → 自动核算折旧差价+补贴并生成带日期的电子质保卡发给车主微信 → 自动记录旧电瓶回收去向。",
+    "entrySkill": "电动车电池以旧换新报价算账、编码留痕与电子质保卡 Skill",
+    "customScope": "发散定制：绑定本地铅酸/锂电当日回收价与品牌售后规则、上门补胎/搭电派单与计件、废旧电池环保联单台账对接、老客 1 年电池检测保养自动提醒。",
+    "customScore": 3,
+    "ticketRange": "¥3k–1万/店",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 4,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 微信小程序",
+    "acquisition": "渠道：电池批发商与废旧电瓶回收商合作、本地骑手站周边门店；钩子：免费给店里定制一张“扫码查质保电子卡”模板，顺带帮他防同行冒充索赔；转化：按店买断或通过电池批发商批量推广。",
+    "sources": [
+      {
+        "label": "搜狐·维修店卖锂电为何易赔钱的算账痛点（2026-12）",
+        "url": "https://www.sohu.com/a/1115402580_121250600"
+      },
+      {
+        "label": "汽车之家·过保电动车涌向街边维修店（2026-12）",
+        "url": "https://ai.autohome.com.cn/qa/433024e7935695218ca17496"
+      },
+      {
+        "label": "汽车之家·以旧换新地区补贴差异（2026-12）",
+        "url": "https://ai.autohome.com.cn/qa/455cc28872f79d3153f8a46e"
+      }
+    ]
+  },
+  {
+    "id": "M-07",
+    "title": "独立鲜花店/私房花艺「节日爆单汇总—花材备货估量—纪念日复购提醒」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "鲜花零售/花艺工作室",
+    "role": "花店主理人、兼职花艺师",
+    "painPoint": "每逢情人节/520/三八节微信和美团订单爆发，聊天记录抄单极易漏送写错贺卡；鲜切花进货“全靠赌”，进多烂掉进少爆单缺货。",
+    "supplyGapType": "缝隙搬砖",
+    "supplyStatus": "大花店靠多门店消化库存，个体花店无轻量化工具把聊天预订自动汇总成“花材总采购量+配送时间波峰+纪念日客户库”。",
+    "aiSolution": "小切口：节日粘贴/导入微信预订+美团导出 → 自动拆解花束配方、按时段汇总配花单/总采购枝数与贺卡文案校验 → 骑手出发前拍实拍图防差评。",
+    "entrySkill": "花店节日预订解析、花材采购汇总与贺卡校对 Skill",
+    "customScope": "发散定制：定制店里爆款花束 BOM 成本表、按客户历史订单沉淀“送礼对象/纪念日/色系偏好”并提前 7 天微信提醒复购、企业周花订阅配送日历、节日兼职计件结算。",
+    "customScore": 3,
+    "ticketRange": "¥3k–1万/店",
+    "gapPattern": "输入端脏",
+    "monetizationScore": 3,
+    "difficulty": "低",
+    "mvpForm": "Skill 内核 + 节日接单助手",
+    "acquisition": "渠道：小红书/抖音花店主理人社群、鲜花批发市场摊主合作；钩子：在 214/38/520 前两周免费提供“一键算花材采购单+贺卡错字检查”体验；转化：节前卖爆单救火包，节后转化定制老客纪念日复购系统。",
+    "sources": [
+      {
+        "label": "界面·鲜花店节日进货全靠赌与库存损耗",
+        "url": "https://www.jiemian.com/article/11199290.html"
+      },
+      {
+        "label": "CBNData·鲜花店 520 爆单履约痛点",
+        "url": "https://www.cbndata.com/information/275932"
+      },
+      {
+        "label": "中青报·鲜花消费每逢佳节必爆单",
+        "url": "https://zqb.cyol.com/html/2021-03/16/nw.D110000zgqnb_20210316_3-05.htm"
+      }
+    ]
+  },
+  {
+    "id": "M-08",
+    "title": "婚纱礼服馆/小型摄影工作室「报价透明确认—档期防撞—45天选片交付流」",
+    "market": "国内",
+    "batch": "个体户实体店铺",
+    "track": "个体户实体店铺",
+    "industry": "婚纱摄影/礼服租赁",
+    "role": "工作室主理人、礼服师、修图师、客服",
+    "painPoint": "行业差评集中于礼服分区加价、妆造耗材、精修超张等隐形消费争议；拍完后从选片→精修→相册制作周期长达 30–45 天，客人催片、档期撞车、改图返工全靠微信群接力易延误婚期。",
+    "supplyGapType": "太贵太重",
+    "supplyStatus": "大型影楼 ERP 昂贵且重营销，独立小工作室靠 Excel 记档期和个人微信跟进，缺透明确认与跨岗位交付倒计时。",
+    "aiSolution": "小切口：谈单时按套餐自动生成白纸黑字的透明确认卡（列明分区加价/耗材/精修超张单价与不含项）→ 一键拆解倒排 45 天档期、洗纱与修图节点并自动提醒客户按时选片确认。",
+    "entrySkill": "婚拍套餐透明确认单、档期防撞校验与交付倒计时 Skill",
+    "customScope": "发散定制：礼服编码/租借档期/干洗缓冲联动表、客户在线批注选片精修清单（防反复口头改图）、印厂相册下单跟单、老带新转介绍佣金核算与婚礼当天跟妆协同。",
+    "customScore": 4,
+    "ticketRange": "¥6k–2.5万/店",
+    "gapPattern": "输出端翻译",
+    "monetizationScore": 4,
+    "difficulty": "中",
+    "mvpForm": "Skill 内核 + 工作室交付协同端",
+    "acquisition": "渠道：小红书独立摄影/婚纱馆主理人私信、本地婚庆司仪/跟妆师联盟；钩子：把该店现有套餐报价单改写成一份“零套路高信任透明确认卡”发给老板；转化：定制整套档期与选片交付协同，提升好评率并降返工。",
+    "sources": [
+      {
+        "label": "凤凰网·婚拍礼服分区加价等隐形消费坑（2026-10）",
+        "url": "https://feng.ifeng.com/c/8x2C3L7bhtb"
+      },
+      {
+        "label": "库库AI·婚拍选片/精修/相册 30 天档期痛点（2026-12）",
+        "url": "https://kuku.baidu.com/landing/tscp_doc/b1df0f5ecb60383cb6a992944d4a7cca"
+      }
+    ]
   }
 ];
 
@@ -1735,7 +2011,7 @@ const dRank = { "低": 1, "中": 2, "高": 3 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const gCls = (g) => g === "几乎空白" ? "t-blank" : g === "太贵太重" ? "t-heavy" : "t-glue";
-const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-tool";
+const tCls = (t) => t === "传统实业无纸化" ? "t-trad" : t === "白领B端深工作流" ? "t-office" : "t-shop";
 
 function toast(msg) {
   const el = $("toast");
@@ -1750,11 +2026,12 @@ function renderStats() {
   const cn = DATA.filter((x) => x.market === "国内").length;
   const trad = DATA.filter((x) => x.track === "传统实业无纸化").length;
   const office = DATA.filter((x) => x.track === "白领B端深工作流").length;
+  const shop = DATA.filter((x) => x.track === "个体户实体店铺").length;
   const c5 = DATA.filter((x) => (x.customScore || 0) >= 5).length;
   $("stats").innerHTML = `
     <div class="stat"><div class="stat-l">精选场景总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
-    <div class="stat"><div class="stat-l">传统实业无纸化</div><div class="stat-v" style="color:#c2410c">${trad}</div><div class="stat-s">纸质工单/台账电子化</div></div>
-    <div class="stat"><div class="stat-l">白领 B 端深工作流</div><div class="stat-v" style="color:var(--primary)">${office}</div><div class="stat-s">多角色协同/结算闭环</div></div>
+    <div class="stat"><div class="stat-l">传统实业 / 白领B端</div><div class="stat-v" style="color:#c2410c">${trad} / ${office}</div><div class="stat-s">大场景深度定制</div></div>
+    <div class="stat"><div class="stat-l">个体户实体店铺</div><div class="stat-v" style="color:#0e7490">${shop}</div><div class="stat-s">小切口发散定制</div></div>
     <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:var(--green)">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
   `;
   $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
@@ -1780,7 +2057,8 @@ function renderAllFilters() {
   renderChipGroup("fgTrack", "赛道", [
     { label: "全部", value: "" },
     { label: "传统实业无纸化", value: "传统实业无纸化" },
-    { label: "白领B端深工作流", value: "白领B端深工作流" }
+    { label: "白领B端深工作流", value: "白领B端深工作流" },
+    { label: "个体户实体店铺", value: "个体户实体店铺" }
   ], "track");
 
   renderChipGroup("fgCustom", "定制分", [
