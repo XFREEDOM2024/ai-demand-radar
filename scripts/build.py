@@ -18,14 +18,13 @@ def build_markdown(items):
     ov_count = sum(1 for x in items if x["market"] == "海外")
     trad_count = sum(1 for x in items if x.get("track") == "传统实业无纸化")
     office_count = sum(1 for x in items if x.get("track") == "白领B端深工作流")
-    tool_count = sum(1 for x in items if x.get("track") == "单点轻工具（参考）")
     custom5_count = sum(1 for x in items if x.get("customScore", 0) >= 5)
 
     lines = [
         "# AI 细分需求雷达库（v2.0 · 深度定制导向）",
         "",
-        f"> 当前共收录 **{total}** 条真实需求：国内 **{cn_count}** 条（主攻）、海外 **{ov_count}** 条（参考）。",
-        f"> 按定制模式分层：**传统实业无纸化 {trad_count} 条** · **白领 B 端深工作流 {office_count} 条** · **单点轻工具（仅参考）{tool_count} 条**；其中「**定制分 5 / 高客单**」**{custom5_count}** 条。",
+        f"> 当前共收录 **{total}** 条精选深度需求：国内 **{cn_count}** 条（主攻）、海外 **{ov_count}** 条（参考）。",
+        f"> 双线分布：**传统实业无纸化 {trad_count} 条** · **白领 B 端深工作流 {office_count} 条**；其中「**定制分 5 / 高客单**」**{custom5_count}** 条（已清除不主推的单点轻工具）。",
         "> 统一数据源：[demands.json](../data/demands.json)（更新后运行 `python3 scripts/build.py && cp web/index.html index.html` 同步文档与网页）",
         "",
         "## 一、 v2.0 筛单标准：拒绝单点小工具，聚焦「Skill 切入 + 深化定制」",

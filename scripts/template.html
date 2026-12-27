@@ -294,16 +294,15 @@ function toast(msg) {
 
 function renderStats() {
   const t = DATA.length;
+  const cn = DATA.filter((x) => x.market === "国内").length;
   const trad = DATA.filter((x) => x.track === "传统实业无纸化").length;
   const office = DATA.filter((x) => x.track === "白领B端深工作流").length;
-  const tool = DATA.filter((x) => x.track === "单点轻工具（参考）").length;
   const c5 = DATA.filter((x) => (x.customScore || 0) >= 5).length;
-  const c4 = DATA.filter((x) => (x.customScore || 0) >= 4).length;
   $("stats").innerHTML = `
-    <div class="stat"><div class="stat-l">需求总数</div><div class="stat-v">${t}</div><div class="stat-s">传统实业 ${trad} · 白领B端 ${office}</div></div>
-    <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:#c2410c">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
-    <div class="stat"><div class="stat-l">可定制场景</div><div class="stat-v" style="color:var(--primary)">${c4}</div><div class="stat-s">定制价值 ≥4（可接定制单）</div></div>
-    <div class="stat"><div class="stat-l">单点轻工具（参考）</div><div class="stat-v" style="color:var(--light)">${tool}</div><div class="stat-s">已降级标记，不主推</div></div>
+    <div class="stat"><div class="stat-l">精选场景总数</div><div class="stat-v">${t}</div><div class="stat-s">国内 ${cn} · 海外 ${t - cn}</div></div>
+    <div class="stat"><div class="stat-l">传统实业无纸化</div><div class="stat-v" style="color:#c2410c">${trad}</div><div class="stat-s">纸质工单/台账电子化</div></div>
+    <div class="stat"><div class="stat-l">白领 B 端深工作流</div><div class="stat-v" style="color:var(--primary)">${office}</div><div class="stat-s">多角色协同/结算闭环</div></div>
+    <div class="stat"><div class="stat-l">高客单深定制</div><div class="stat-v" style="color:var(--green)">${c5}</div><div class="stat-s">定制价值 5/5（优先打磨）</div></div>
   `;
   $("btnOnlyStar").textContent = `${state.onlyStar ? "★" : "☆"} 仅看收藏 (${starred.size})`;
   $("btnOnlyStar").classList.toggle("active", state.onlyStar);
@@ -328,15 +327,13 @@ function renderAllFilters() {
   renderChipGroup("fgTrack", "赛道", [
     { label: "全部", value: "" },
     { label: "传统实业无纸化", value: "传统实业无纸化" },
-    { label: "白领B端深工作流", value: "白领B端深工作流" },
-    { label: "单点轻工具（参考）", value: "单点轻工具（参考）" }
+    { label: "白领B端深工作流", value: "白领B端深工作流" }
   ], "track");
 
   renderChipGroup("fgCustom", "定制分", [
     { label: "全部", value: "all" },
     { label: "5分（高客单深定制）", value: "5" },
-    { label: "4分及以上（推荐）", value: "4+" },
-    { label: "≤2分（仅参考）", value: "low" }
+    { label: "4分及以上", value: "4+" }
   ], "customMode");
 
   renderChipGroup("fgMarket", "市场", [
@@ -375,7 +372,6 @@ function getFiltered() {
     if (state.track && x.track !== state.track) return false;
     if (state.customMode === "5" && cs < 5) return false;
     if (state.customMode === "4+" && cs < 4) return false;
-    if (state.customMode === "low" && cs > 2) return false;
     if (state.market && x.market !== state.market) return false;
     if (state.gap && x.supplyGapType !== state.gap) return false;
     if (state.diff && x.difficulty !== state.diff) return false;
